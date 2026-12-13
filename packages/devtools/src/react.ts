@@ -9,6 +9,7 @@ import type {
   SimulcastDevtoolsPanelOptions,
 } from "@priemskiyyy/simulcast-devtools";
 import { useRealtimeClient } from "@priemskiyyy/simulcast-react";
+import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 
 export type SimulcastDevtoolsProps = Omit<SimulcastDevtoolsOptions, "client">;
 
@@ -65,7 +66,7 @@ export const SimulcastDevtools = ({
 };
 
 type PanelHostProps = {
-  panel: DevtoolsPanel;
+  panel: Pick<DevtoolsPanel, "mount" | "unmount">;
   theme: DevtoolsTheme | undefined;
 };
 
@@ -136,7 +137,10 @@ export const SimulcastDevtoolsPanel = ({
 export const simulcastDevtoolsPlugin = (
   options: SimulcastDevtoolsPanelOptions,
 ) => {
-  const panel = new DevtoolsPanel(options);
+  const panel = getPluginPanel(
+    options.client,
+    () => new DevtoolsPanel(options),
+  );
 
   return {
     id: "simulcast",

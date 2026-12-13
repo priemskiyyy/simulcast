@@ -1,6 +1,7 @@
 import { SimulcastDevtoolsPanel } from "src/SimulcastDevtoolsPanel";
 import type { SimulcastDevtoolsPanelOptions } from "src/SimulcastDevtoolsPanel";
 import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
+import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 
 /**
  * The inspector as a TanStack Devtools plugin for `TanStackDevtoolsCore`. It
@@ -18,7 +19,10 @@ import type { DevtoolsTheme } from "src/types/DevtoolsTheme";
 export const simulcastDevtoolsPlugin = (
   options: SimulcastDevtoolsPanelOptions,
 ) => {
-  const panel = new SimulcastDevtoolsPanel(options);
+  const panel = getPluginPanel(
+    options.client,
+    () => new SimulcastDevtoolsPanel(options),
+  );
 
   return {
     id: "simulcast",

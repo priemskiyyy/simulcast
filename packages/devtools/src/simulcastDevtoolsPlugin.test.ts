@@ -39,3 +39,30 @@ test("renders the inspector in a TanStack Devtools pane with the shell's theme a
   shell.unmount();
   expect(host.parentElement).toBeNull();
 });
+
+test("a plugin created again for the same client keeps one inspector in the pane", async () => {
+  const { client } = createClient();
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true },
+    plugins: [{ ...simulcastDevtoolsPlugin({ client }), defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host } = await waitForPluginPane("simulcast");
+
+  const next = simulcastDevtoolsPlugin({ client });
+  const render = vi.fn(next.render);
+
+  shell.setConfig({ plugins: [{ ...next, render, defaultOpen: true }] });
+  await vi.waitFor(() => {
+    expect(render).toHaveBeenCalled();
+  });
+
+  const pane = document.querySelector('[data-testid="plugin-pane-simulcast"]');
+
+  expect([
+    ...(pane?.querySelectorAll("[data-simulcast-devtools]") ?? []),
+  ]).toEqual([host]);
+  shell.unmount();
+});

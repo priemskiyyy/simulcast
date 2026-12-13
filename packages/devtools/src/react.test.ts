@@ -1,5 +1,5 @@
 import { act, cleanup, render } from "@testing-library/react";
-import { StrictMode, createElement } from "react";
+import { Fragment, StrictMode, createElement } from "react";
 import { renderToString } from "react-dom/server";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
@@ -115,6 +115,31 @@ test("the plugin renders the panel in a TanStack Devtools pane with the shell's 
   expect(shadow.textContent).toContain("message-created");
   view.unmount();
   expect(host.isConnected).toBe(false);
+});
+
+test("a plugin created again on every render keeps its panel", async () => {
+  stubResizeObserver();
+  const { client } = createClient();
+  const Shell = ({ title }: { title: string }) =>
+    createElement(
+      Fragment,
+      null,
+      createElement("h1", null, title),
+      createElement(TanStackDevtools, {
+        config: { defaultOpen: true },
+        plugins: [
+          { ...simulcastDevtoolsPlugin({ client }), defaultOpen: true },
+        ],
+      }),
+    );
+  const view = render(createElement(Shell, { title: "Inbox" }));
+  const { host } = await waitForPluginPane("simulcast");
+
+  view.rerender(createElement(Shell, { title: "Settings" }));
+  await act(async () => {});
+
+  expect(host.isConnected).toBe(true);
+  expect((await waitForPluginPane("simulcast")).host).toBe(host);
 });
 
 test("closing the plugin's tab unmounts the panel and reopening it mounts it again", async () => {
