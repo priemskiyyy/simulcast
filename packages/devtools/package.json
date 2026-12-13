@@ -1,7 +1,7 @@
 {
   "name": "@priemskiyyy/simulcast-devtools",
   "version": "0.4.0",
-  "description": "Devtools for simulcast: a framework-independent inspector for the realtime connection, channel subscriptions, and events of any adapter, with React, Vue, Solid, and Svelte wrappers.",
+  "description": "Devtools for simulcast: a framework-independent inspector for the realtime connection, channel subscriptions, and events of any adapter, with React, Vue, Solid, and Svelte wrappers and a TanStack Devtools plugin.",
   "type": "module",
   "license": "MIT",
   "repository": {
@@ -70,11 +70,14 @@
     "@priemskiyyy/simulcast-react": "workspace:*",
     "@priemskiyyy/simulcast-solid": "workspace:*",
     "@priemskiyyy/simulcast-svelte": "workspace:*",
-    "@priemskiyyy/simulcast-vue": "workspace:*"
+    "@priemskiyyy/simulcast-vue": "workspace:*",
+    "@tanstack/devtools": "0.17.0",
+    "@tanstack/react-devtools": "0.10.15"
   },
   "keywords": [
     "realtime",
     "devtools",
+    "tanstack-devtools",
     "inspector",
     "debugging",
     "websocket",

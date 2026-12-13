@@ -1,5 +1,6 @@
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
+import { vi } from "vitest";
 
 export const createClient = () => {
   const { adapter, connections } = createMockAdapter();
@@ -35,4 +36,32 @@ export const getDevtoolsHost = (container: ParentNode) => {
   }
 
   return { host, shadow: host.shadowRoot };
+};
+
+export const stubResizeObserver = () => {
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    },
+  );
+};
+
+export const waitForPluginPane = async (pluginId: string) => {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    const pane = document.querySelector(
+      `[data-testid="plugin-pane-${pluginId}"]`,
+    );
+    const host = pane?.querySelector("[data-simulcast-devtools]");
+
+    if (host instanceof HTMLElement && host.shadowRoot !== null) {
+      return { host, shadow: host.shadowRoot };
+    }
+
+    await new Promise((resolve) => setTimeout(resolve, 10));
+  }
+
+  throw new Error(`Timed out waiting for the ${pluginId} pane to render`);
 };

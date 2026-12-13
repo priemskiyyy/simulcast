@@ -1,0 +1,41 @@
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { simulcastDevtoolsPlugin } from "src/simulcastDevtoolsPlugin";
+import {
+  createClient,
+  stubResizeObserver,
+  waitForPluginPane,
+} from "src/testing/fixtures";
+
+beforeEach(() => {
+  stubResizeObserver();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  document.body.replaceChildren();
+  localStorage.clear();
+});
+
+test("renders the inspector in a TanStack Devtools pane with the shell's theme and unmounts it with the pane", async () => {
+  const { client, publish } = createClient();
+  const plugin: TanStackDevtoolsPlugin = simulcastDevtoolsPlugin({ client });
+  const shell = new TanStackDevtoolsCore({
+    config: { defaultOpen: true, theme: "light" },
+    plugins: [{ ...plugin, defaultOpen: true }],
+  });
+
+  shell.mount(document.body.appendChild(document.createElement("div")));
+
+  const { host, shadow } = await waitForPluginPane("simulcast");
+
+  expect(host.dataset.theme).toBe("light");
+  client.connect();
+  client.channel("rooms:one").subscribe(() => {});
+  await publish("rooms:one", "message-created");
+  expect(shadow.textContent).toContain("rooms:one");
+  expect(shadow.textContent).toContain("message-created");
+  shell.unmount();
+  expect(host.parentElement).toBeNull();
+});
