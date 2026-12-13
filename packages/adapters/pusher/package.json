@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/pusher-adapter"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -51,7 +52,8 @@
     "pubsub",
     "typescript",
     "simulcast",
-    "subscriptions"
+    "subscriptions",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/simulcast/"
 }
