@@ -1,9 +1,8 @@
-import { createComponent, createSignal } from "solid-js";
-import type { Accessor, Setter } from "solid-js";
+import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
 import type { RealtimeClient } from "@priemskiyyy/simulcast";
 import { Devtools } from "src/components/Devtools";
-import { EventLog } from "src/utils/EventLog";
+import { createRecordingSource } from "src/utils/createRecordingSource";
 
 export type SimulcastDevtoolsOptions = {
   client: RealtimeClient;
@@ -27,12 +26,8 @@ export type SimulcastDevtoolsOptions = {
  * ```
  */
 export class SimulcastDevtools {
-  #client: Accessor<RealtimeClient>;
-  #setClient: Setter<RealtimeClient>;
-  #maxEvents: Accessor<number>;
-  #setMaxEvents: Setter<number>;
+  #recording: ReturnType<typeof createRecordingSource>;
   #initialIsOpen: boolean;
-  #log: EventLog;
   #dispose: (() => void) | null = null;
 
   constructor({
@@ -40,14 +35,8 @@ export class SimulcastDevtools {
     initialIsOpen = false,
     maxEvents = 200,
   }: SimulcastDevtoolsOptions) {
-    const [currentClient, setClient] = createSignal(client);
-    const [currentMaxEvents, setMaxEvents] = createSignal(maxEvents);
-    this.#client = currentClient;
-    this.#setClient = setClient;
-    this.#maxEvents = currentMaxEvents;
-    this.#setMaxEvents = setMaxEvents;
+    this.#recording = createRecordingSource(client, maxEvents);
     this.#initialIsOpen = initialIsOpen;
-    this.#log = new EventLog(maxEvents);
   }
 
   /** Renders into `element` through a shadow root and starts recording. Throws when already mounted. */
@@ -62,10 +51,8 @@ export class SimulcastDevtools {
     this.#dispose = render(
       () =>
         createComponent(Devtools, {
-          client: this.#client,
-          maxEvents: this.#maxEvents,
+          ...this.#recording.source,
           initialIsOpen: this.#initialIsOpen,
-          log: this.#log,
         }),
       root,
     );
@@ -83,10 +70,10 @@ export class SimulcastDevtools {
 
   /** Points the inspector at another client, for example after the endpoint changed. */
   setClient = (client: RealtimeClient) => {
-    this.#setClient(() => client);
+    this.#recording.setClient(client);
   };
 
   setMaxEvents = (maxEvents: number) => {
-    this.#setMaxEvents(maxEvents);
+    this.#recording.setMaxEvents(maxEvents);
   };
 }

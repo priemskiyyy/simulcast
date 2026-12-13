@@ -1,23 +1,15 @@
-import {
-  createEffect,
-  createMemo,
-  createSignal,
-  onCleanup,
-  untrack,
-} from "solid-js";
-import type { Accessor } from "solid-js";
-import type { RealtimeClient } from "@priemskiyyy/simulcast";
+import { createEffect, createMemo, createSignal, untrack } from "solid-js";
 import { z } from "zod";
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
-import { useObservableValue } from "src/hooks/useObservableValue";
+import { useRecording } from "src/hooks/useRecording";
 import { useStoredValue } from "src/hooks/useStoredValue";
 import { styles } from "src/styles";
 import type { PanelPosition } from "src/types/PanelPosition";
+import type { RecordingSource } from "src/types/RecordingSource";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { devtoolsReducer, initialDevtoolsState } from "src/utils/devtoolsState";
 import type { DevtoolsAction } from "src/utils/devtoolsState";
-import type { EventLog } from "src/utils/EventLog";
 
 const DEFAULT_SIZE = { bottom: 420, right: 520 } satisfies Record<
   PanelPosition,
@@ -30,11 +22,8 @@ const preferencesSchema = z.object({
   width: z.number().int().positive().optional(),
 });
 
-export type DevtoolsProps = {
-  client: Accessor<RealtimeClient>;
-  maxEvents: Accessor<number>;
+export type DevtoolsProps = RecordingSource & {
   initialIsOpen: boolean;
-  log: EventLog;
 };
 
 /** The shadow-root application: records while mounted and renders the launcher or the panel. */
@@ -47,11 +36,9 @@ export const Devtools = (props: DevtoolsProps) => {
   const [state, setState] = createSignal(
     initialDevtoolsState(preferences().isOpen ?? props.initialIsOpen),
   );
-  const snapshot = useObservableValue(() => props.client().diagnostics);
-  const events = useObservableValue(() => props.log);
   const panel = createMemo(() => state().panel);
   const recording = createMemo(() => state().recording);
-  const isPaused = createMemo(() => recording().isPaused);
+  const { snapshot, events } = useRecording(props, recording);
   const position = createMemo(() => preferences().position ?? "bottom");
   const size = createMemo(() => {
     const { height, width } = preferences();
@@ -83,23 +70,6 @@ export const Devtools = (props: DevtoolsProps) => {
     const next: PanelPosition = position() === "bottom" ? "right" : "bottom";
     setPreferences({ ...preferences(), position: next });
   };
-
-  createEffect(() => {
-    props.log.setLimit(props.maxEvents());
-  });
-
-  createEffect(() => {
-    if (isPaused()) {
-      return;
-    }
-
-    const { diagnostics } = props.client();
-    onCleanup(
-      diagnostics.events.subscribe((event) =>
-        props.log.add(event, recording().capturePayloads),
-      ),
-    );
-  });
 
   // Only the panel state is tracked here; reading the preferences would re-run this on its own write.
   createEffect(() => {

@@ -1,10 +1,8 @@
 import type { RealtimeSnapshot } from "@priemskiyyy/simulcast";
-import { ChannelList } from "src/components/Channels/ChannelList";
-import { PanelHeader } from "src/components/Panel/PanelHeader";
+import { Inspector } from "src/components/Inspector";
+import { PanelControls } from "src/components/Panel/PanelControls";
 import { ResizeHandle } from "src/components/Panel/ResizeHandle";
-import { Timeline } from "src/components/Timeline/Timeline";
 import { useAutoFocus } from "src/hooks/useAutoFocus";
-import { useEventFilters } from "src/hooks/useEventFilters";
 import type { PanelPosition } from "src/types/PanelPosition";
 import type { DevtoolsState } from "src/utils/devtoolsState";
 import type { RecordedEvent } from "src/utils/EventLog";
@@ -28,7 +26,6 @@ type DevtoolsPanelProps = {
 
 export const DevtoolsPanel = (props: DevtoolsPanelProps) => {
   const focusOnMount = useAutoFocus(props.autoFocus);
-  const filters = useEventFilters(() => props.events);
 
   const handleKeyDown = (event: KeyboardEvent) => {
     if (event.key !== "Escape") {
@@ -58,33 +55,22 @@ export const DevtoolsPanel = (props: DevtoolsPanelProps) => {
         size={props.size}
         onSizeChange={(size) => props.onSizeChange(size)}
       />
-      <PanelHeader
+      <Inspector
         snapshot={props.snapshot}
-        position={props.position}
-        onDock={() => props.onDock()}
-        onClose={() => props.onClose()}
-      />
-      <div class="body">
-        <ChannelList
-          channels={props.snapshot.channels}
-          selectedChannel={filters.filters().channel}
-          onSelect={(channel) => filters.update({ channel })}
+        events={props.events}
+        recording={props.recording}
+        onTogglePause={() => props.onTogglePause()}
+        onCapturePayloadsChange={(enabled) =>
+          props.onCapturePayloadsChange(enabled)
+        }
+        onClear={() => props.onClear()}
+      >
+        <PanelControls
+          position={props.position}
+          onDock={() => props.onDock()}
+          onClose={() => props.onClose()}
         />
-        <Timeline
-          events={props.events}
-          recording={props.recording}
-          filters={filters}
-          onTogglePause={() => props.onTogglePause()}
-          onCapturePayloadsChange={(enabled) =>
-            props.onCapturePayloadsChange(enabled)
-          }
-          onClear={() => props.onClear()}
-        >
-          <Timeline.Toolbar />
-          <Timeline.Kinds />
-          <Timeline.Rows emptyState={<Timeline.Empty />} />
-        </Timeline>
-      </div>
+      </Inspector>
     </aside>
   );
 };
