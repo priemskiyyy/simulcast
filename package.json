@@ -40,6 +40,7 @@
     "@supabase/realtime-js": "2.116.0",
     "@sveltejs/package": "2.5.8",
     "@sveltejs/vite-plugin-svelte": "7.3.0",
+    "@tanstack/intent": "0.5.7",
     "@testing-library/dom": "10.4.2",
     "@testing-library/react": "16.3.3",
     "@testing-library/svelte": "5.4.2",
