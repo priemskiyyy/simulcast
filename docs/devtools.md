@@ -1,5 +1,5 @@
 ---
-description: "Install the Simulcast browser inspector to view connection state, channel listeners, subscription errors, and publication history."
+description: "Install the Simulcast browser inspector to view connection state, channel listeners, subscription errors, and publication history, on its own or as a TanStack Devtools plugin."
 ---
 
 # Devtools
@@ -101,6 +101,48 @@ Every wrapper accepts `initialIsOpen` and `maxEvents`. The core class adds
 `setClient(client)` for applications that replace their client, and `unmount()`.
 Mounting a second time throws; recorded events survive an unmount and reappear
 on the next mount.
+
+## TanStack Devtools
+
+If the application already uses [TanStack Devtools](https://tanstack.com/devtools),
+add Simulcast as a plugin instead of mounting a second panel. The plugin renders
+the inspector in a TanStack pane and follows the shell's light or dark theme.
+The shell usually renders outside `RealtimeProvider`, so the plugin takes the
+client and `maxEvents` directly.
+
+::: code-group
+
+```tsx [React]
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { simulcastDevtoolsPlugin } from "@priemskiyyy/simulcast-devtools/react";
+
+<TanStackDevtools plugins={[simulcastDevtoolsPlugin({ client: realtime })]} />;
+```
+
+```ts [Anywhere]
+import { TanStackDevtoolsCore } from "@tanstack/devtools";
+import { simulcastDevtoolsPlugin } from "@priemskiyyy/simulcast-devtools";
+
+new TanStackDevtoolsCore({
+  plugins: [simulcastDevtoolsPlugin({ client: realtime })],
+}).mount(document.body);
+```
+
+:::
+
+In Vue, Solid, Svelte, or plain TypeScript, pass the plugin from the package
+root to `TanStackDevtoolsCore`. Spread the plugin and add `defaultOpen: true` to
+open the Simulcast tab first. Closing the tab unmounts the inspector and stops
+recording; the events recorded before reappear when the tab opens again.
+
+To place the inspector in a page of your own, use `SimulcastDevtoolsPanel`. It
+fills its container, has no launcher, close button, docking, or resizing, and
+records like the floating panel. `mount(container, { theme })` takes an
+optional `theme` of `"light"` or `"dark"` and follows the system colour scheme
+without one. Calling it again on the same container restyles the panel in
+place; another container moves it there. The class also has `setClient`,
+`setMaxEvents`, and `unmount()`. React gets a `SimulcastDevtoolsPanel` component
+that reads the client from `RealtimeProvider` and takes `theme` and `maxEvents`.
 
 ## Inspect channels
 
