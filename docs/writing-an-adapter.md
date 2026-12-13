@@ -47,8 +47,9 @@ reports `recovered: false`.
   through the observer afterwards. Providers that connect inside their
   constructor fit this; providers that connect asynchronously report the
   transition when it happens.
-- **One subscription per demanded channel.** The runtime calls `subscribe` at
-  most once per channel on a connection. Never deduplicate in the adapter.
+- **One subscription per demanded channel.** The runtime keeps at most one
+  subscription per channel on a connection, and calls `subscribe` again only
+  after releasing the previous one. Never deduplicate in the adapter.
 - **Map states by meaning.** `connecting` and `subscribing` mean the provider
   keeps trying on its own; `disconnected` and `unsubscribed` mean it stopped.
   Keep the map in `utils/constants/connectionStates.ts` as a `Record` over the

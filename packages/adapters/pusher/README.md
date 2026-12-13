@@ -19,7 +19,7 @@ const realtime = new RealtimeClient({
     key: PUSHER_KEY,
     options: {
       cluster: "eu",
-      channelAuthorization: { endpoint: "/pusher/auth" },
+      channelAuthorization: { endpoint: "/pusher/auth", transport: "ajax" },
     },
   }),
 });
