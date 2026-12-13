@@ -19,7 +19,13 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/realtime-client",
+    "skills/typed-events",
+    "skills/presence-and-native-apis",
+    "skills/write-adapter",
+    "skills/test-realtime",
+    "skills/migrate-to-simulcast"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -55,7 +61,8 @@
     "typescript",
     "simulcast",
     "react-native",
-    "expo"
+    "expo",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/simulcast/",
   "peerDependencies": {
