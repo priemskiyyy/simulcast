@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/vue-realtime"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -53,7 +54,8 @@
     "typed-events",
     "typescript",
     "ssr",
-    "simulcast"
+    "simulcast",
+    "tanstack-intent"
   ],
   "homepage": "https://priemskiyyy.github.io/simulcast/"
 }
