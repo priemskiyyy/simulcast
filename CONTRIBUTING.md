@@ -44,3 +44,7 @@ See [the coverage matrix](tests/providers/README.md) for assertions, setup links
 ## Browser tests
 
 Docker is required. Run `pnpm exec playwright install chromium firefox webkit` once, then `pnpm test:browser`. The suite starts its own Centrifugo container and test servers, and removes them on exit. Ports 4173–4178 must be free.
+
+## Skills
+
+Each package's `skills/` folder ships in its npm package and teaches coding agents to use it, through [TanStack Intent](https://tanstack.com/intent). `pnpm check` validates the skills and type-checks their examples against the sources. A change to an API or behavior a skill describes updates that skill in the same commit. Record the outcome with `pnpm exec intent maintainer review --updated "<what changed>"`, or `--unchanged "<why>"` when no skill needed a change, so `pnpm exec intent maintainer check` passes.

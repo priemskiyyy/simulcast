@@ -435,6 +435,18 @@
       "evidence": [
         "Changed: packages/adapters/pusher/README.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
       ]
+    },
+    "source:CONTRIBUTING.md": {
+      "fingerprint": "89297954e7c7e8138a7877da885db2f6e1a70f7c80dc0c0a7afb62d2c723cd1a",
+      "snapshot": {
+        "CONTRIBUTING.md": "9b43d9cb431b27c5d50278a613c00fdb57f98a454164e183ec9ce41c2a4ceafe"
+      },
+      "head": "1ebaa8bf2663eadc51aaa20b058ede639372bab5",
+      "outcome": "no-change",
+      "reason": "Contributor guide and check script only; no skill teaches them",
+      "evidence": [
+        "Changed: CONTRIBUTING.md at 1ebaa8bf2663eadc51aaa20b058ede639372bab5"
+      ]
     }
   }
 }
