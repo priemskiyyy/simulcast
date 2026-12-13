@@ -13,7 +13,8 @@
     "dist",
     "config.schema.json",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/generate-event-hooks"
   ],
   "main": "./dist/index.mjs",
   "types": "./dist/index.d.mts",
@@ -46,7 +47,8 @@
     "typescript",
     "typed-events",
     "simulcast",
-    "subscriptions"
+    "subscriptions",
+    "tanstack-intent"
   ],
   "dependencies": {
     "@effect/cli": "0.77.1",
