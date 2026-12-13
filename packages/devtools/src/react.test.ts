@@ -142,6 +142,33 @@ test("a plugin created again on every render keeps its panel", async () => {
   expect((await waitForPluginPane("simulcast")).host).toBe(host);
 });
 
+test("a plugin for another client replaces the panel", async () => {
+  stubResizeObserver();
+  const { client } = createClient();
+  const { client: nextClient } = createClient();
+  const Shell = ({ current }: { current: RealtimeClient }) =>
+    createElement(TanStackDevtools, {
+      config: { defaultOpen: true },
+      plugins: [
+        { ...simulcastDevtoolsPlugin({ client: current }), defaultOpen: true },
+      ],
+    });
+  const view = render(createElement(Shell, { current: client }));
+  const { host } = await waitForPluginPane("simulcast");
+
+  view.rerender(createElement(Shell, { current: nextClient }));
+  await vi.waitFor(() => {
+    const pane = document.querySelector(
+      '[data-testid="plugin-pane-simulcast"]',
+    );
+
+    expect(host.isConnected).toBe(false);
+    expect(
+      pane?.querySelectorAll("[data-simulcast-devtools]") ?? [],
+    ).toHaveLength(1);
+  });
+});
+
 test("closing the plugin's tab unmounts the panel and reopening it mounts it again", async () => {
   stubResizeObserver();
   const { client } = createClient();
