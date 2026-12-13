@@ -1,0 +1,795 @@
+library:
+  name: simulcast-workspace
+  version: 0.4.0
+  repository: https://github.com/priemskiyyy/simulcast
+  description: One realtime client with shared channel subscriptions, framework bindings and adapters for realtime providers.
+  primary_framework: framework-agnostic
+domains:
+  - name: Running realtime
+    slug: runtime
+    description: The client, its session, channel demand, status observables, diagnostics and failures.
+  - name: Typing payloads and events
+    slug: typed-events
+    description: Parsers at the channel boundary, wire formats, event maps, decoders and generated event hooks.
+  - name: Realtime in components
+    slug: framework-bindings
+    description: The React, Vue, Solid and Svelte bindings over one client.
+  - name: Connecting providers
+    slug: providers
+    description: Adapters for provider SDKs and protocols, native provider APIs and presence, and writing new adapters.
+  - name: Testing realtime code
+    slug: testing
+    description: Deterministic tests that drive the real runtime and bindings through the mock adapter.
+  - name: Inspecting realtime traffic
+    slug: tooling
+    description: The devtools inspector and the diagnostics it reads.
+  - name: Adopting Simulcast
+    slug: adoption
+    description: Moving an application from direct provider SDK calls to Simulcast, and between providers.
+skills:
+  - name: realtime-client
+    slug: realtime-client
+    domain: runtime
+    description: "Use when creating or driving the Simulcast realtime runtime (@priemskiyyy/simulcast) outside components: new RealtimeClient({ adapter }), connect and its cleanup, replacing a session on sign-in or account switch, realtime.channel(name).subscribe and unsubscribing, channel status, connection state and native observables, detached channels, reconnects and the recovered flag, refetching after a gap, handler and subscription errors, diagnostics, token callbacks, and one client per request on a server. For components, use the framework skills (react-realtime, vue-realtime, solid-realtime, svelte-realtime)."
+    packages:
+      - "@priemskiyyy/simulcast"
+    tasks:
+      - Create the client and own its session
+      - Subscribe to channels and release them
+      - Observe connection, channel and native state without creating demand
+      - Handle failures, reconnects and missed publications
+    covers: []
+    failure_modes:
+      - mistake: One connected client shared by server requests
+        mechanism: A client holds mutable connection and channel state.
+        source: docs/server-rendering.md#isolate-requests
+        priority: CRITICAL
+        status: active
+      - mistake: Creating a client per component or per call
+        mechanism: Every call opens another native connection, and nothing shares subscriptions across clients.
+        source: docs/troubleshooting.md#i-see-duplicate-connections-in-development
+        priority: HIGH
+        status: active
+      - mistake: Losing the unsubscribe function
+        mechanism: A dropped unsubscribe keeps the native subscription open for the client's lifetime and the handler running after its owner is gone.
+        source: docs/client.md#channels
+        priority: HIGH
+        status: active
+      - mistake: Expecting a status observer to subscribe
+        mechanism: "`channel(name).status.subscribe` and the framework status hooks only watch."
+        source: docs/troubleshooting.md#a-channel-stays-detached
+        priority: HIGH
+        status: active
+      - mistake: Reading the value from the listener argument
+        mechanism: Listeners receive no argument (under `strict` this does not compile), and `subscribe` does not replay.
+        source: src/types/ObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Inventing session methods or several owners
+        mechanism: "`realtime.disconnect()`, `realtime.dispose()` and `realtime.reconnect()` do not exist."
+        source: src/utils/RealtimeClient.ts
+        priority: HIGH
+        status: active
+      - mistake: Treating `connected` as "every channel is delivering"
+        mechanism: "`connected` describes the connection."
+        source: docs/troubleshooting.md#connected-but-no-messages-arrive
+        priority: MEDIUM
+        status: active
+      - mistake: Expecting missed publications to be replayed
+        mechanism: Simulcast is a lifecycle layer, not a cache.
+        source: docs/error-handling.md#recovering-missed-publications
+        priority: MEDIUM
+        status: active
+      - mistake: Closing over a token in adapter options
+        mechanism: "`centrifugo({ transport, options: { token: currentToken } })` keeps sending the token that existed when the adapter was created."
+        source: docs/sessions.md#credentials
+        priority: MEDIUM
+        status: active
+  - name: typed-events
+    slug: typed-events
+    domain: typed-events
+    description: "Use when typing or validating Simulcast realtime payloads: the parse option of useChannel with Zod, Valibot, ArkType or a hand-written parser, why the useChannel<T> generic does not validate, decoding JSON text from SSE or WebSocket and MQTT byte payloads, skipping malformed messages, an event map of channel and payload types, createChannelEventHooks and useChannelEvent, event decoders for providers without event names such as Centrifugo and MQTT, and createChannelEventMatcher outside components. For generating named hooks from the map, use generate-event-hooks."
+    packages:
+      - "@priemskiyyy/simulcast"
+    tasks:
+      - Validate publication payloads with parsers
+      - Decode wire formats before validation
+      - Declare event maps and route events with a decoder
+    covers: []
+    failure_modes:
+      - mistake: Treating the generic as validation
+        mechanism: The generic is a type assertion; a missing `id` reaches `save` as `undefined`.
+        source: docs/parsing.md
+        priority: HIGH
+        status: active
+      - mistake: Returning `null` from `parse` to skip a message
+        mechanism: The parser's return value always reaches the handler, so this widens every payload to `Message | null` and pushes the check into each handler.
+        source: docs/parsing.md#choose-a-malformed-message-policy
+        priority: HIGH
+        status: active
+      - mistake: Validating encoded data directly
+        mechanism: "`{ parse: MessageSchema.parse }` on an SSE channel or an MQTT topic rejects every message: the data is a string or a byte buffer, not an object."
+        source: docs/parsing.md#decode-the-wire-format-first
+        priority: HIGH
+        status: active
+      - mistake: An event map without a decoder on Centrifugo or MQTT
+        mechanism: "`createChannelEventHooks<Events>()` with no `decode` matches on `publication.event`, which these adapters never set, so handlers never run and nothing reports why."
+        source: src/utils/internal/decodeProviderEvent.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting a parser failure to reach the channel status or an error boundary
+        mechanism: A throwing parser is reported through a microtask, not through `status.error` and not through React error boundaries.
+        source: docs/error-handling.md#where-failures-surface
+        priority: HIGH
+        status: active
+      - mistake: Creating the event hook inside a component
+        mechanism: "`createChannelEventHooks` belongs in a module."
+        source: docs/recipes.md#one-decoder-for-several-channels
+        priority: MEDIUM
+        status: active
+      - mistake: Casting `publication.data`
+        mechanism: "`publication.data as Message` hides the same gap as the generic."
+        source: src/types/RealtimePublication.ts
+        priority: MEDIUM
+        status: active
+  - name: presence-and-native-apis
+    slug: presence-and-native-apis
+    domain: providers
+    description: "Use when a Simulcast application needs what Simulcast does not normalize: presence (who is online, join and leave events, member lists), publishing, history, RPC or client events. Covers realtime.native and realtime.channel(name).native, useNativeConnection, useNativeChannel and useChannelDemand, rebinding provider listeners when a session is replaced, Centrifugo presence and join/leave, Pusher presence channels, Ably presence, Supabase presence settings and Phoenix presence events, without opening a second SDK connection."
+    packages:
+      - "@priemskiyyy/simulcast"
+    tasks:
+      - Read presence through the provider's native subscription
+      - Publish, read history and call RPC through the native client
+      - Keep a channel open for native observation
+    covers: []
+    failure_modes:
+      - mistake: A second SDK connection for presence or publishing
+        mechanism: A second client doubles connections and authentication, ignores session replacement and sign-out, and never shows up in devtools.
+        source: docs/adapters.md#what-simulcast-normalizes
+        priority: HIGH
+        status: active
+      - mistake: Creating a native subscription for a channel Simulcast owns
+        mechanism: '`centrifuge.newSubscription("rooms:1")` throws `Subscription to the channel rooms:1 already exists` when Simulcast holds that channel, and if your code creates it first, Simulcast''s own subscribe throws instead.'
+        source: packages/adapters/pusher/src/pusher.ts
+        priority: HIGH
+        status: active
+      - mistake: Observing a native subscription without demand
+        mechanism: '`useNativeChannel("rooms:1")` alone stays `null` forever: observing is passive.'
+        source: docs/hooks.md#usenativechannel
+        priority: HIGH
+        status: active
+      - mistake: Caching the native client or subscription
+        mechanism: Storing `realtime.native.get()` in a module variable, or binding listeners once in a mount-only effect, keeps the objects of a session that a sign-in, account switch or `connect()` call already replaced and disposed.
+        source: docs/hooks.md#usenativechannel
+        priority: HIGH
+        status: active
+      - mistake: Expecting presence events as publications
+        mechanism: Centrifugo `join`/`leave`, Pusher `pusher:member_added`/`pusher:member_removed` and Supabase presence never reach `useChannel` handlers; only Phoenix forwards `presence_state` and `presence_diff`.
+        source: packages/adapters/supabase/src/supabase.ts
+        priority: HIGH
+        status: active
+      - mistake: Supabase presence that never syncs
+        mechanism: Without `config.presence.enabled` in `getChannelOptions`, the channel joins with presence off and `presenceState()` stays empty.
+        source: packages/adapters/supabase/src/supabase.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Calling native methods without a `null` guard
+        mechanism: "`useNativeConnection()` is `null` on the server, during hydration and between sessions."
+        source: docs/server-rendering.md
+        priority: MEDIUM
+        status: active
+  - name: write-adapter
+    slug: write-adapter
+    domain: providers
+    description: "Use when connecting Simulcast to a realtime provider, SDK or transport it has no adapter for, in a library or inside an application: createRealtimeAdapter with explicit generics, the cold factory and connect contract, mapping provider states onto connecting/connected/disconnected and subscribing/subscribed/unsubscribed by meaning, publications with event and native context, the recovered detail, rollback when subscribe throws, silence after dispose, and the testRealtimeAdapter conformance suite from @priemskiyyy/simulcast/testing. Check the eleven shipped adapters first."
+    packages:
+      - "@priemskiyyy/simulcast"
+    tasks:
+      - Map a provider SDK onto the adapter contract
+      - Run the conformance suite against an adapter
+    covers: []
+    failure_modes:
+      - mistake: Deduplicating or reference counting in the adapter
+        mechanism: The core keeps at most one native subscription per channel per connection, calling `subscribe` again only after the previous one was released, and fans publications out itself.
+        source: docs/writing-an-adapter.md#rules
+        priority: HIGH
+        status: active
+      - mistake: Opening anything before `connect`
+        mechanism: The connection opens when the application creates the client, the second session reuses a closed client, and server rendering connects.
+        source: src/types/RealtimeAdapter.ts
+        priority: HIGH
+        status: active
+      - mistake: Reporting from `dispose`
+        mechanism: The core reports `detached` itself and ignores reports from a released subscription, and `createRealtimeAdapter` silences observers once disposal starts.
+        source: docs/writing-an-adapter.md#rules
+        priority: MEDIUM
+        status: active
+      - mistake: No rollback when the SDK throws in `subscribe`
+        mechanism: Listeners registered before a throwing `join()` stay attached and the native room stays registered, so the next attempt for that channel can collide with it.
+        source: docs/writing-an-adapter.md#rules
+        priority: HIGH
+        status: active
+      - mistake: Never reporting a subscription state
+        mechanism: The channel status only changes when the adapter reports one.
+        source: src/testing/testRealtimeAdapter.ts
+        priority: HIGH
+        status: active
+      - mistake: Dropping the native context
+        mechanism: Publications carry the provider's own value in `native` and its event name in `event` where it has one.
+        source: docs/writing-an-adapter.md#rules
+        priority: MEDIUM
+        status: active
+      - mistake: Mapping states by name
+        mechanism: A provider's `disconnected` that it retries on its own is `connecting`, and a `failed` it never retries is `disconnected`.
+        source: docs/adapters.md#how-states-map
+        priority: MEDIUM
+        status: active
+  - name: test-realtime
+    slug: test-realtime
+    domain: testing
+    description: "Use when writing unit or component tests for code that uses Simulcast: createMockAdapter from @priemskiyyy/simulcast/mock, publishing test messages through recorded observers, driving connection and channel state, failing connect or subscribe, asserting that unmounting releases subscriptions and connections, late callbacks after cleanup, type arguments for an application that registered its client, and React Testing Library with act. Not for adapter conformance (write-adapter)."
+    packages:
+      - "@priemskiyyy/simulcast"
+    tasks:
+      - Drive publications and state with the mock adapter
+      - Assert cleanup of connections and subscriptions
+    covers: []
+    failure_modes:
+      - mistake: Mocking the hooks or the client
+        mechanism: '`vi.mock("@priemskiyyy/simulcast-react")` replaces exactly what needs testing: subscription ownership, parsing, the handler''s latest values and cleanup on unmount.'
+        source: docs/testing.md
+        priority: HIGH
+        status: active
+      - mistake: Optional chaining the recorded observer
+        mechanism: "`connections[0]?.subscriptions[0]?.observer.publication(...)` does nothing when no subscription exists, so an assertion that nothing rendered passes even though the component never subscribed."
+        source: docs/testing.md#a-component-test
+        priority: HIGH
+        status: active
+      - mistake: Counting `subscriptions` as active subscriptions
+        mechanism: "`connection.subscriptions` keeps released subscriptions."
+        source: src/mock/createMockAdapter.ts
+        priority: HIGH
+        status: active
+      - mistake: A mock without the registered types
+        mechanism: "In an application that registered its client, `new RealtimeClient({ adapter: createMockAdapter().adapter })` does not satisfy `RealtimeProvider`'s `client` type."
+        source: docs/testing.md#registered-applications
+        priority: MEDIUM
+        status: active
+      - mistake: Observer calls outside `act()`
+        mechanism: Updates fired from a test outside `act()` produce React warnings and assertions against a stale render.
+        source: docs/testing.md#driving-state
+        priority: MEDIUM
+        status: active
+      - mistake: BroadcastChannel or a real SDK in unit tests
+        mechanism: They are asynchronous and environment-dependent; the mock delivers synchronously and records disposal.
+        source: docs/testing.md#choose-the-right-test-layer
+        priority: MEDIUM
+        status: active
+  - name: migrate-to-simulcast
+    slug: migrate-to-simulcast
+    domain: adoption
+    description: "Use when moving an application from direct realtime SDK calls (centrifuge.newSubscription, pusher.subscribe, ably channels, socket.on inside effects) to Simulcast, or when switching Simulcast from one provider to another: one client and provider instead of per-component SDK objects, replacing manual subscribe and unsubscribe with useChannel, removing hand-written reconnect and refetch logic, keeping presence and publishing on the native client, channel naming and event name differences between providers, and running two providers side by side with a Register union."
+    packages:
+      - "@priemskiyyy/simulcast"
+    tasks:
+      - Replace direct SDK subscriptions with Simulcast consumers
+      - Move features between providers one at a time
+    covers: []
+    failure_modes:
+      - mistake: Keeping the old SDK client next to Simulcast
+        mechanism: The application then opens two connections and authenticates twice, and the old client keeps connecting after sign-out.
+        source: docs/recipes.md#provider-specific-calls
+        priority: HIGH
+        status: active
+      - mistake: Subscribing to one channel through both
+        mechanism: The old SDK client and Simulcast's are separate connections, so a channel consumed through both arrives twice, and an update applied by both paths (appending to a list, incrementing a counter) runs twice.
+        source: packages/adapters/pusher/src/pusher.ts
+        priority: HIGH
+        status: active
+      - mistake: Wrapping `useChannel` in an effect, or keeping a manual subscription
+        mechanism: "`useChannel` already subscribes in an effect, resubscribes when the channel changes and releases on unmount."
+        source: docs/hooks.md#usechannel
+        priority: HIGH
+        status: active
+      - mistake: Copying channel names or event handling to a new provider unchanged
+        mechanism: Pusher private channels need the `private-` prefix and an authorization endpoint, MQTT topics use `/` and wildcards, and Centrifugo publications have no event name, so typed event hooks match nothing without a `decode`.
+        source: docs/adapters.md#compare-the-adapters
+        priority: HIGH
+        status: active
+      - mistake: Keeping hand-written reconnect loops
+        mechanism: Provider SDKs (and the WebSocket adapter) own retries.
+        source: docs/error-handling.md#reconnects
+        priority: MEDIUM
+        status: active
+      - mistake: Keeping SDK mocks in tests
+        mechanism: Tests that mock `centrifuge` still pass after the component stops subscribing.
+        source: docs/testing.md
+        priority: MEDIUM
+        status: active
+  - name: react-realtime
+    slug: react-realtime
+    domain: framework-bindings
+    description: "Use when adding realtime updates to a React or React Native application with @priemskiyyy/simulcast-react: RealtimeProvider and its session prop (id for account switches, enabled for sign-in and app background), useChannel with parse and enabled, why handlers need no useCallback, useChannelStatus and useConnectionState with onChange, useChannelDemand, useNativeChannel, useNativeConnection, createChannelEventHooks, registering the client type with Register, server rendering and React Server Components, and the provider-missing error."
+    packages:
+      - "@priemskiyyy/simulcast-react"
+    tasks:
+      - Provide the client and control the session from React
+      - Consume channels and observe state with hooks
+      - Type the hooks with the Register augmentation
+    covers: []
+    failure_modes:
+      - mistake: Creating the client inside a component
+        mechanism: Every render builds a new client, and the provider's effect, which depends on `client`, closes the connection and opens another.
+        source: src/context/RealtimeProvider.tsx
+        priority: CRITICAL
+        status: active
+      - mistake: Calling `connect()` beside the provider
+        mechanism: "`useEffect(() => realtime.connect(), [])` next to `RealtimeProvider` gives the client two session owners: each call replaces the other's session, and when the newer owner cleans up, the older one is left without a connection."
+        source: docs/sessions.md#in-react
+        priority: HIGH
+        status: active
+      - mistake: Switching accounts without changing `session.id`
+        mechanism: "With `session={{ enabled: isSignedIn }}`, signing in as another account keeps the first account's connection and channel authorizations, because nothing told the provider to reconnect."
+        source: docs/sessions.md#in-react
+        priority: HIGH
+        status: active
+      - mistake: Calling `useChannel` conditionally
+        mechanism: "`if (isOpen) useChannel(...)` breaks the rules of hooks."
+        source: src/hooks/useChannel.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting `useChannelStatus` to subscribe
+        mechanism: A component that only renders `useChannelStatus("rooms:1")` shows `detached` forever.
+        source: docs/hooks.md#usechannelstatus
+        priority: HIGH
+        status: active
+      - mistake: Memoizing handlers or adding them to dependencies
+        mechanism: "`useCallback` around the handler, or a `useMemo` that rebuilds the subscription when it changes, is unnecessary: `useChannel` reads the latest handler and `parse` on each publication."
+        source: src/hooks/useChannel.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Registering something that is not the client
+        mechanism: "`client: typeof createRealtimeClient` (the factory) or a misspelled interface name compiles, and every hook returns `unknown`."
+        source: docs/hooks.md#type-the-client-once
+        priority: MEDIUM
+        status: active
+      - mistake: Hooks outside the provider
+        mechanism: Every hook throws `Simulcast hooks must be used within a RealtimeProvider.` without one.
+        source: src/hooks/useRealtimeClient.ts
+        priority: MEDIUM
+        status: active
+  - name: vue-realtime
+    slug: vue-realtime
+    domain: framework-bindings
+    description: "Use when adding realtime updates to a Vue 3.5+ or Nuxt application with @priemskiyyy/simulcast-vue: the RealtimeProvider component and its session prop, useChannel with a ref or getter channel, parse and a reactive enabled option, readonly shallow refs from useChannelStatus, useConnectionState, useNativeConnection and useNativeChannel, watching them instead of an onChange callback, useChannelDemand, createChannelEventHooks, registering the client type, why a plain props string never resubscribes, and why composables must run in a component's setup."
+    packages:
+      - "@priemskiyyy/simulcast-vue"
+    tasks:
+      - Provide the client and control the session
+      - Consume channels with reactive channel inputs
+      - Observe status and native objects through composables
+      - Type the composables with the Register augmentation
+    covers: []
+    failure_modes:
+      - mistake: Passing a props value instead of a getter
+        mechanism: The template string is evaluated once in setup, so navigating to another room keeps the first room's subscription.
+        source: src/composables/useChannel.ts
+        priority: HIGH
+        status: active
+      - mistake: Calling composables outside a component's setup
+        mechanism: The provider is found through `inject`, so a composable called in a Pinia store, a router guard, an event handler or plain module code throws `Simulcast composables must be used within a RealtimeProvider.` For code outside components, use `realtime.channel(name).subscribe` and keep its cleanup (realtime-client).
+        source: src/composables/useRealtimeClient.ts
+        priority: HIGH
+        status: active
+      - mistake: Unwrapping a ref once
+        mechanism: "`const { state } = useChannelStatus(channel).value` captures one snapshot and never updates."
+        source: src/composables/internal/useObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting `useChannelStatus` to subscribe
+        mechanism: 'A component that only shows `useChannelStatus("rooms:1")` sees `detached`: observing creates no demand.'
+        source: docs/vue.md#composables
+        priority: HIGH
+        status: active
+      - mistake: Using composables in the component that renders the provider
+        mechanism: "`provide` only reaches descendants, so a composable in the same `<script setup>` that renders `<RealtimeProvider>` finds no provider and throws."
+        source: src/components/RealtimeProvider.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Looking for `onChange`
+        mechanism: The Vue composables take no `onChange` argument, unlike React's.
+        source: docs/vue.md#composables
+        priority: MEDIUM
+        status: active
+  - name: solid-realtime
+    slug: solid-realtime
+    domain: framework-bindings
+    description: "Use when adding realtime updates to a Solid or SolidStart application with @priemskiyyy/simulcast-solid: the RealtimeProvider component and its session prop, useChannel with a value or accessor channel, parse and an accessor enabled option, accessors from useChannelStatus, useConnectionState, useNativeConnection and useNativeChannel, tracking them in createEffect instead of an onChange callback, useChannelDemand, createChannelEventHooks, registering the client type, why a plain props string never resubscribes, and ownership rules for primitives."
+    packages:
+      - "@priemskiyyy/simulcast-solid"
+    tasks:
+      - Provide the client and control the session
+      - Consume channels with reactive channel inputs
+      - Observe status and native objects through primitives
+      - Type the primitives with the Register augmentation
+    covers: []
+    failure_modes:
+      - mistake: Passing a props value instead of an accessor
+        mechanism: The component body runs once, so the first room's subscription stays when `roomId` changes.
+        source: src/primitives/useChannel.ts
+        priority: HIGH
+        status: active
+      - mistake: Calling primitives outside a component under the provider
+        mechanism: The provider is found through Solid context, so a primitive called in a module, a store created outside the tree, an event handler or after an `await` throws `Simulcast primitives must be used within a RealtimeProvider.` For code outside components, use `realtime.channel(name).subscribe` and keep its cleanup (realtime-client).
+        source: src/primitives/useRealtimeClient.ts
+        priority: HIGH
+        status: active
+      - mistake: Reading an accessor once
+        mechanism: "`const { state } = useChannelStatus(channel)()` in the component body captures one value."
+        source: src/primitives/internal/useObservableValue.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting `useChannelStatus` to subscribe
+        mechanism: A component that only shows `useChannelStatus("rooms:1")()` sees `detached`.
+        source: docs/solid.md#primitives
+        priority: HIGH
+        status: active
+      - mistake: Using primitives in the component that renders the provider
+        mechanism: Context only reaches the provider's children, so a primitive in the same component that renders `<RealtimeProvider>` throws.
+        source: src/components/RealtimeProvider.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Looking for `onChange`
+        mechanism: The Solid primitives take no `onChange` argument, unlike React's.
+        source: docs/solid.md#primitives
+        priority: MEDIUM
+        status: active
+  - name: svelte-realtime
+    slug: svelte-realtime
+    domain: framework-bindings
+    description: "Use when adding realtime updates to a Svelte 5 or SvelteKit application with @priemskiyyy/simulcast-svelte: the RealtimeProvider component and its session prop, useChannel with a value or getter channel, parse and a getter enabled option, boxes read through current from useChannelStatus, useConnectionState, useNativeConnection and useNativeChannel, reacting in $effect instead of an onChange callback, useChannelDemand, createChannelEventHooks, registering the client type, why a plain props string never resubscribes, and calling utilities during component initialisation."
+    packages:
+      - "@priemskiyyy/simulcast-svelte"
+    tasks:
+      - Provide the client and control the session
+      - Consume channels with reactive channel inputs
+      - Observe status and native objects through utilities
+      - Type the utilities with the Register augmentation
+    covers: []
+    failure_modes:
+      - mistake: Passing a props value instead of a getter
+        mechanism: The string is built once, so the first room's subscription stays when `roomId` changes.
+        source: src/utilities/useChannel.svelte.ts
+        priority: HIGH
+        status: active
+      - mistake: Calling utilities after initialisation
+        mechanism: The provider is found through `getContext`, which Svelte only allows while a component initialises.
+        source: src/utilities/useRealtimeClient.ts
+        priority: HIGH
+        status: active
+      - mistake: Destructuring `.current` once
+        mechanism: "`const { state } = status.current` at the top of a script captures one value."
+        source: src/utilities/internal/useObservableValue.svelte.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting `useChannelStatus` to subscribe
+        mechanism: A component that only shows `useChannelStatus("rooms:1").current` sees `detached`.
+        source: docs/svelte.md#utilities
+        priority: HIGH
+        status: active
+      - mistake: Using utilities in the component that renders the provider
+        mechanism: "`setContext` only reaches the provider's children, so a utility in the same component that renders `<RealtimeProvider>` throws `Simulcast utilities must be used within a RealtimeProvider.` Move realtime code into a child component."
+        source: src/components/RealtimeProvider.svelte
+        priority: MEDIUM
+        status: active
+  - name: centrifugo-adapter
+    slug: centrifugo-adapter
+    domain: providers
+    description: "Use when connecting Simulcast to Centrifugo with @priemskiyyy/simulcast-centrifugo and centrifuge-js: centrifugo({ transport, options, getSubscriptionOptions }), connection tokens with getToken, subscription tokens for private channels, publications without event names and the decode an event map needs, recovery and the recovered flag, joinLeave and presence, the native Centrifuge client and Subscription, and leaving connect, disconnect and newSubscription to the adapter."
+    packages:
+      - "@priemskiyyy/simulcast-centrifugo"
+    tasks:
+      - Configure Centrifugo tokens and subscription options
+      - Use recovery and native Centrifugo features
+    covers: []
+    failure_modes:
+      - mistake: A static connection token
+        mechanism: The token is never refreshed, so the connection fails once it expires, and every session of this client reuses the first user's token.
+        source: docs/sessions.md#credentials
+        priority: HIGH
+        status: active
+      - mistake: Event hooks without a decoder
+        mechanism: "`createChannelEventHooks<Events>()` with no `decode` never matches a Centrifugo publication."
+        source: src/centrifugo.ts
+        priority: HIGH
+        status: active
+      - mistake: Creating subscriptions on the native client
+        mechanism: '`centrifuge.newSubscription("rooms:1")` on `realtime.native` throws `Subscription to the channel rooms:1 already exists` while Simulcast holds that channel, and makes Simulcast''s own subscribe throw if yours came first.'
+        source: src/centrifugo.ts
+        priority: HIGH
+        status: active
+      - mistake: Calling `connect()` or `disconnect()` on the native client
+        mechanism: "`realtime.native.get()?.disconnect()` closes the socket behind Simulcast's back: the session stays active, its channels stop delivering, and centrifuge-js does not reconnect on its own."
+        source: docs/sessions.md
+        priority: HIGH
+        status: active
+      - mistake: "Expecting `recovered: true` without server history"
+        mechanism: Without history and recovery on the server, Centrifugo never recovers, so `recovered` stays `false` after every reconnect.
+        source: docs/error-handling.md#recovering-missed-publications
+        priority: MEDIUM
+        status: active
+  - name: pusher-adapter
+    slug: pusher-adapter
+    domain: providers
+    description: "Use when connecting Simulcast to Pusher Channels (or a Pusher-compatible server such as Soketi) with @priemskiyyy/simulcast-pusher and pusher-js: pusher({ key, options }) with the required cluster, channel authorization for private- and presence- channels, publications named by Pusher event, which pusher: events become channel state and which are dropped, presence members and member events on the native channel, client events with trigger, why recovered is always false, and the shared channel object behind pusher.subscribe and unsubscribe."
+    packages:
+      - "@priemskiyyy/simulcast-pusher"
+    tasks:
+      - Configure Pusher authorization and channels
+      - Use presence and client events through the native channel
+    covers: []
+    failure_modes:
+      - mistake: Subscribing or unsubscribing through the native client
+        mechanism: pusher-js keeps one channel object per name, shared with Simulcast.
+        source: src/pusher.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting presence events as publications
+        mechanism: '`useChannel("presence-rooms-1", handler)` never sees `pusher:member_added` or `pusher:member_removed`; the adapter drops `pusher:` events after mapping subscription results.'
+        source: src/pusher.ts
+        priority: HIGH
+        status: active
+      - mistake: Private data on an unprefixed channel name
+        mechanism: "A channel without `private-` or `presence-` is public: Pusher never asks your authorization endpoint, and anyone with the key can subscribe."
+        source: docs/adapters.md#pusher-channels
+        priority: HIGH
+        status: active
+      - mistake: "Waiting for `recovered: true`"
+        mechanism: Pusher never replays missed events, so `recovered` stays `false`; code that waits for a recovery signal, or refetches only after errors it noticed, misses updates sent while the connection was down.
+        source: docs/error-handling.md#recovering-missed-publications
+        priority: MEDIUM
+        status: active
+      - mistake: Triggering before the channel is subscribed
+        mechanism: '`channel.trigger("client-typing", data)` on a channel that is still subscribing only logs a warning in pusher-js and sends the event before the server has authorized the subscription.'
+        source: src/pusher.ts
+        priority: MEDIUM
+        status: active
+  - name: websocket-adapter
+    slug: websocket-adapter
+    domain: providers
+    description: "Use when connecting Simulcast to your own WebSocket server (a Durable Object, a Hono, Bun or Node route, anything that multiplexes channels over one socket) with @priemskiyyy/simulcast-websocket: websocket({ url, protocol, reconnectDelay, webSocket }), writing the subscribe, unsubscribe and decode functions, a decode that never throws, token URLs re-read on every reconnect, backoff and stopping on auth close codes, why subscribed means the frame was sent rather than acknowledged, sending frames through the native { socket, send } handle, and a WebSocket implementation for Node."
+    packages:
+      - "@priemskiyyy/simulcast-websocket"
+    tasks:
+      - Describe a multiplexed WebSocket protocol
+      - Send frames and control reconnects
+    covers: []
+    failure_modes:
+      - mistake: A `decode` that throws
+        mechanism: Every non-JSON frame throws from the socket listener, and every JSON frame is trusted as `{ channel, data }`.
+        source: src/websocket.ts
+        priority: HIGH
+        status: active
+      - mistake: A token baked into a static URL
+        mechanism: "`` url: `wss://example.com/realtime?token=${token}` `` reuses the first token on every reconnect and every new session, so reconnects fail once it expires and an account switch keeps the old identity."
+        source: src/types/WebSocketAdapterOptions.ts
+        priority: HIGH
+        status: active
+      - mistake: Treating `subscribed` as server confirmation
+        mechanism: The adapter reports `subscribed` once it has sent the frame, and on each open for every demanded channel without checking the send.
+        source: src/websocket.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting `send` to queue
+        mechanism: "`connection.send(frame)` while reconnecting returns `false` and the frame is lost."
+        source: src/types/WebSocketConnection.ts
+        priority: MEDIUM
+        status: active
+      - mistake: Retrying forever on authentication failures
+        mechanism: The default `reconnectDelay` retries every second forever, even after the server closes with an "unauthorized" code.
+        source: src/websocket.ts
+        priority: MEDIUM
+        status: active
+      - mistake: A server that keeps subscriptions across sockets
+        mechanism: The adapter resends a `subscribe` frame for every demanded channel on each new socket and sends `unsubscribe` only on the socket that is open when a channel is released.
+        source: docs/adapters.md#generic-websocket
+        priority: MEDIUM
+        status: active
+  - name: broadcast-channel-adapter
+    slug: broadcast-channel-adapter
+    domain: providers
+    description: "Use when syncing state between tabs, windows, iframes or workers of one origin with Simulcast and no server, or running a realtime demo or test without a provider: broadcastChannel({ prefix }) from @priemskiyyy/simulcast-broadcast-channel, posting messages with the same prefix, why the posting BroadcastChannel object does not receive its own message while another object in the same tab does, structured-clone payloads and messageerror, event envelopes, and the limits of a same-origin, same-browser transport."
+    packages:
+      - "@priemskiyyy/simulcast-broadcast-channel"
+    tasks:
+      - Run realtime between tabs without a server
+    covers: []
+    failure_modes:
+      - mistake: Expecting the posting tab to see a message posted through Simulcast's object
+        mechanism: Other tabs update, but this tab's consumers never receive the message, because it was posted by the same object they listen on.
+        source: src/broadcastChannel.ts
+        priority: HIGH
+        status: active
+      - mistake: Posting without the prefix
+        mechanism: '`new BroadcastChannel("cart")` and an adapter with `prefix: "app:"` (which listens on `app:cart`) never meet.'
+        source: src/broadcastChannel.ts
+        priority: HIGH
+        status: active
+      - mistake: Using it as a transport between devices or origins
+        mechanism: BroadcastChannel stays inside one browser profile and one origin; other devices, browsers, private windows and other origins never receive anything.
+        source: docs/adapters.md#broadcastchannel
+        priority: MEDIUM
+        status: active
+      - mistake: An event map without a decoder
+        mechanism: "`createChannelEventHooks<Events>()` with no `decode` never matches, because these publications have no `event`."
+        source: src/broadcastChannel.ts
+        priority: MEDIUM
+        status: active
+  - name: realtime-devtools
+    slug: realtime-devtools
+    domain: tooling
+    description: "Use when inspecting or debugging a Simulcast application's realtime traffic: mounting the @priemskiyyy/simulcast-devtools inspector through the React, Vue, Solid or Svelte wrapper inside RealtimeProvider, the framework-free SimulcastDevtools class, the TanStack Devtools plugin, SimulcastDevtoolsPanel for a page of your own, payload capture and redaction, maxEvents, reading channel listener counts and the timeline to find why a message is missing, and core diagnostics where there is no DOM, such as React Native."
+    packages:
+      - "@priemskiyyy/simulcast-devtools"
+    tasks:
+      - Mount the inspector in development
+      - Diagnose a missing publication
+    covers: []
+    failure_modes:
+      - mistake: Rendering the wrapper outside the provider
+        mechanism: "`<SimulcastDevtools />` from a framework entry point reads the provider's client, so rendering it beside `RealtimeProvider` instead of inside throws the binding's provider-missing error, such as `Simulcast hooks must be used within a RealtimeProvider.` Move it inside, or use the TanStack plugin or the core class with an explicit client."
+        source: src/react.ts
+        priority: HIGH
+        status: active
+      - mistake: Mounting the core class twice
+        mechanism: The second `showDevtools` call throws.
+        source: src/SimulcastDevtools.ts
+        priority: HIGH
+        status: active
+      - mistake: Expecting devtools to explain a channel nothing demands
+        mechanism: "A screen that only reads `useChannelStatus` shows its channel `detached` in devtools, correctly: the inspector reports demand, it never creates it."
+        source: docs/devtools.md#inspect-channels
+        priority: MEDIUM
+        status: active
+      - mistake: Reading StrictMode's double mount as a reconnect bug
+        mechanism: "In React development builds with `StrictMode`, the timeline starts with a session start, end and start: React mounts the provider twice."
+        source: docs/devtools.md#record-events
+        priority: MEDIUM
+        status: active
+      - mistake: Trusting redaction with payload capture on
+        mechanism: Redaction matches property names only.
+        source: src/utils/inspectContext.ts
+        priority: MEDIUM
+        status: active
+  - name: generate-event-hooks
+    slug: generate-event-hooks
+    domain: typed-events
+    description: "Use when generating named, typed event hooks (useMessageCreated and so on) from a Simulcast event map with @priemskiyyy/simulcast-codegen: realtime.config.json (events, dispatcher, output, runtime for Vue, Solid or Svelte, imports.extension none for Metro, tsconfig, hookNames), the generate, check and watch commands, committing hooks and the .simulcast-codegen.json manifest, running check in CI, event-map rules (required keys, string channels, no index signatures or unions of maps), never editing generated files, and generateHooks with CodegenFailure."
+    packages:
+      - "@priemskiyyy/simulcast-codegen"
+    tasks:
+      - Configure and run hook generation
+      - Check generated hooks in CI
+    covers: []
+    failure_modes:
+      - mistake: Editing generated files
+        mechanism: A changed hook still carries the `// Generated by simulcast-codegen. Do not edit.` header, so the next `generate` overwrites it and `check` fails in CI.
+        source: src/utils/writeGeneratedFiles.ts
+        priority: HIGH
+        status: active
+      - mistake: Skipping `check` in CI
+        mechanism: Without it, an event added to the map has no hook until someone regenerates, and a removed event leaves a stale hook that fails type checking far from the change.
+        source: src/commands/codegenCommand.ts
+        priority: HIGH
+        status: active
+      - mistake: An open or optional event map
+        mechanism: Codegen cannot enumerate it and stops with `The event map must have finite event keys.` The same map also gives `useChannelEvent` no event names to check.
+        source: src/utils/readEventMap.ts
+        priority: HIGH
+        status: active
+      - mistake: Leaving `runtime` at its default outside React
+        mechanism: Generated hooks import their types from `@priemskiyyy/simulcast-react` unless `runtime` names another binding, so a Vue, Solid or Svelte project fails to type check them, or gets React's plain-string channel type.
+        source: src/utils/renderHooks.ts
+        priority: MEDIUM
+        status: active
+      - mistake: "`.js` imports in a Metro project"
+        mechanism: The default writes imports such as `../../realtime/Events.js`, which Metro does not map to TypeScript sources.
+        source: docs/codegen.md#configure
+        priority: MEDIUM
+        status: active
+      - mistake: A dispatcher codegen cannot import
+        mechanism: "`dispatcher.export` must be a module-level export of the hook built by `createChannelEventHooks<Events>()` over the same map."
+        source: src/utils/renderHooks.ts
+        priority: MEDIUM
+        status: active
+gaps:
+  - skill: ably-adapter
+    question: Write the Ably adapter skill.
+    context: Planned in skill_tree.yaml; docs/adapters.md#ably and presence-and-native-apis cover it until then.
+    status: open
+  - skill: supabase-adapter
+    question: Write the Supabase Realtime adapter skill.
+    context: Planned in skill_tree.yaml; presence-and-native-apis covers presence settings, docs/adapters.md#supabase-realtime the rest. The skill has to state that presence and postgres_changes listeners cannot be added through the adapter, because it subscribes the channel before user code can reach it and realtime-js rejects those listeners after subscribe; that limitation is a question for the maintainer.
+    status: open
+  - skill: socketio-adapter
+    question: Write the Socket.IO adapter skill.
+    context: Planned in skill_tree.yaml; agents use docs/adapters.md#socketio until then.
+    status: open
+  - skill: phoenix-adapter
+    question: Write the Phoenix Channels adapter skill.
+    context: Planned in skill_tree.yaml; presence-and-native-apis covers presence events, docs/adapters.md#phoenix-channels the rest.
+    status: open
+  - skill: mqtt-adapter
+    question: Write the MQTT adapter skill.
+    context: Planned in skill_tree.yaml; typed-events covers byte payloads and decoders, docs/adapters.md#mqtt the rest.
+    status: open
+  - skill: sse-adapter
+    question: Write the Server-Sent Events adapter skill.
+    context: Planned in skill_tree.yaml; agents use docs/adapters.md#server-sent-events until then.
+    status: open
+  - skill: partykit-adapter
+    question: Write the PartyKit adapter skill.
+    context: Planned in skill_tree.yaml; agents use docs/adapters.md#partykit until then.
+    status: open
+  - skill: vue-realtime
+    question: Check Vue and Svelte single-file component examples by machine.
+    context: Intent checks ts and tsx fences only; the vue and svelte fences in vue-realtime and svelte-realtime were reviewed by hand against the binding sources, with their logic kept in checked ts fences.
+    status: open
+tensions:
+  - name: Recovery differs per provider
+    skills:
+      - realtime-client
+      - centrifugo-adapter
+      - pusher-adapter
+      - websocket-adapter
+      - broadcast-channel-adapter
+    description: Only the Centrifugo adapter can report recovered true, and only when the server keeps history; every other adapter reports false after each resubscription.
+    implication: Code that refetches only after a gap it noticed misses updates on most providers, so the refetch has to key off recovered being false.
+  - name: Event names per provider
+    skills:
+      - typed-events
+      - centrifugo-adapter
+      - pusher-adapter
+      - broadcast-channel-adapter
+      - websocket-adapter
+      - migrate-to-simulcast
+    description: Pusher, Ably, Supabase, Socket.IO and Phoenix set publication.event; Centrifugo, MQTT, BroadcastChannel and PartyKit never do, and the WebSocket adapter sets it only when decode returns one.
+    implication: An event map that works on one provider silently matches nothing after a switch to a provider without event names, until a decode is added.
+  - name: Native access versus ownership
+    skills:
+      - presence-and-native-apis
+      - centrifugo-adapter
+      - pusher-adapter
+    description: Presence, publishing and history need the provider's own objects, but those objects belong to Simulcast's session and channel records.
+    implication: An agent that subscribes, unsubscribes or disconnects through the native objects breaks other consumers; it has to read them, rebind on session changes and leave their lifecycle to Simulcast.
+  - name: Channel inputs and callbacks across bindings
+    skills:
+      - react-realtime
+      - vue-realtime
+      - solid-realtime
+      - svelte-realtime
+    description: React re-reads a plain channel string on every render and offers onChange callbacks; Vue, Solid and Svelte read a plain string once and expose state to watch instead.
+    implication: Carrying the React habit to the other bindings freezes a subscription on the first channel and leaves agents looking for an onChange that does not exist.
+cross_references:
+  - from: realtime-client
+    to: presence-and-native-apis
+    reason: The native observables on the client and channel handles are the way to provider features Simulcast does not normalize.
+  - from: typed-events
+    to: generate-event-hooks
+    reason: Named hooks are generated from the same event map and dispatcher.
+  - from: write-adapter
+    to: test-realtime
+    reason: A new adapter is proven with the conformance suite; the application code that uses it is tested with the mock adapter.
+  - from: migrate-to-simulcast
+    to: presence-and-native-apis
+    reason: Provider features left after replacing subscriptions move to the native client and subscription.
+  - from: centrifugo-adapter
+    to: typed-events
+    reason: Centrifugo publications carry no event name, so event maps need a decode.
+  - from: realtime-client
+    to: realtime-devtools
+    reason: The inspector shows the client's diagnostics, the same data available without a DOM.
+  - from: test-realtime
+    to: react-realtime
+    reason: Component tests render the real provider and hooks over the mock adapter.
