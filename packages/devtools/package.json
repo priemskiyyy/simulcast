@@ -19,7 +19,8 @@
   "files": [
     "dist",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "skills/realtime-devtools"
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -87,7 +88,8 @@
     "svelte",
     "typescript",
     "simulcast",
-    "subscriptions"
+    "subscriptions",
+    "tanstack-intent"
   ],
   "peerDependenciesMeta": {
     "react": {
