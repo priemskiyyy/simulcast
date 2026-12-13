@@ -53,7 +53,7 @@
   "dependencies": {
     "@effect/cli": "0.77.1",
     "@effect/platform-node": "0.108.2",
-    "effect": "3.22.2"
+    "effect": "^3.22.6"
   },
   "repository": {
     "type": "git",
