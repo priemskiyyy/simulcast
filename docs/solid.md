@@ -70,15 +70,33 @@ resubscribes when its value changes; a plain string is fixed for the owner's
 lifetime. `options.enabled` may also be an accessor. Callbacks are plain
 functions, so they never need wrapping.
 
-There is no `onChange` argument: track the accessor in an effect.
+There is no `onChange` argument, and an effect that tracks the accessor also
+runs once on mount. To act on a change, subscribe to the status observable
+itself:
 
 ```ts
+const client = useRealtimeClient();
+
 createEffect(() => {
-  if (status().state === "unsubscribed") {
-    report(status().error);
-  }
+  const status = client().channel(channel()).status;
+
+  onCleanup(
+    status.subscribe(() => {
+      const { state, error } = status.get();
+
+      if (state !== "unsubscribed") {
+        return;
+      }
+
+      report(error);
+    }),
+  );
 });
 ```
+
+The listener runs on every change, never with the current value. The effect
+resubscribes when the channel changes and unsubscribes when its owner is
+disposed.
 
 `useNativeConnection()` mirrors the provider's native adapter connection into
 an accessor that reads `null` on the server and while no session is active. Its

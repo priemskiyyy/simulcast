@@ -42,22 +42,25 @@ the application is inactive and reconnects when active. A minimal provider is:
 
 ```tsx
 import type * as React from "react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { AppState } from "react-native";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { realtime } from "./realtime";
 
 type ApplicationRealtimeProps = React.PropsWithChildren;
 
+const subscribeToAppState = (onChange: () => void) => {
+  const subscription = AppState.addEventListener("change", onChange);
+
+  return () => subscription.remove();
+};
+
+const getAppState = () => AppState.currentState;
+
 export const ApplicationRealtime: React.FunctionComponent<
   ApplicationRealtimeProps
 > = ({ children }) => {
-  const [appState, setAppState] = useState(AppState.currentState);
-
-  useEffect(() => {
-    const listener = AppState.addEventListener("change", setAppState);
-    return () => listener.remove();
-  }, []);
+  const appState = useSyncExternalStore(subscribeToAppState, getAppState);
 
   return (
     <RealtimeProvider

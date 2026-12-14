@@ -74,15 +74,30 @@ initialisation, as with `getContext`. The returned values are read through
 `current` in templates, `$derived`, and `$effect`, the same shape as
 `MediaQuery` in `svelte/reactivity`.
 
-There is no `onChange` argument: read the value in an effect.
+There is no `onChange` argument, and an effect that reads `current` also runs
+once on mount. To act on a change, subscribe to the status observable itself:
 
 ```ts
+const client = useRealtimeClient();
+
 $effect(() => {
-  if (status.current.state === "unsubscribed") {
-    report(status.current.error);
-  }
+  const status = client.current.channel(`rooms:${roomId}`).status;
+
+  return status.subscribe(() => {
+    const { state, error } = status.get();
+
+    if (state !== "unsubscribed") {
+      return;
+    }
+
+    report(error);
+  });
 });
 ```
+
+The listener runs on every change, never with the current value. The effect
+resubscribes when `roomId` changes and unsubscribes when the component is
+destroyed.
 
 `useNativeConnection()` mirrors the provider's native adapter connection into
 a box that reads `null` on the server and while no session is active. Its

@@ -71,15 +71,33 @@ resubscribes when its value changes; a plain string is fixed for the component's
 lifetime. `options.enabled` may also be a ref or getter. Callbacks are plain
 functions captured at setup, so they never need wrapping.
 
-There is no `onChange` argument: watch the returned ref.
+There is no `onChange` argument, and a watcher on the returned ref reacts a
+tick after the change. To act on a change, subscribe to the status observable
+itself:
 
 ```ts
-watch(status, ({ state, error }) => {
-  if (state === "unsubscribed") {
-    report(error);
-  }
+const client = useRealtimeClient();
+
+watchPostEffect((onCleanup) => {
+  const status = client.value.channel(channel()).status;
+
+  onCleanup(
+    status.subscribe(() => {
+      const { state, error } = status.get();
+
+      if (state !== "unsubscribed") {
+        return;
+      }
+
+      report(error);
+    }),
+  );
 });
 ```
+
+The listener runs on every change, never with the current value.
+`watchPostEffect` resubscribes when the channel changes, unsubscribes on
+unmount, and never runs during server rendering.
 
 `useNativeConnection()` mirrors the provider's native adapter connection into
 a ref that reads `null` on the server and while no session is active. Its
