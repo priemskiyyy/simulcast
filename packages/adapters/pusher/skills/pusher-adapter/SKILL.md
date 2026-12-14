@@ -1,13 +1,11 @@
 ---
 name: pusher-adapter
-description: "Use when connecting Simulcast to Pusher Channels (or a
-  Pusher-compatible server such as Soketi) with @priemskiyyy/simulcast-pusher
-  and pusher-js: pusher({ key, options }) with the required cluster, channel
-  authorization for private- and presence- channels, publications named by
-  Pusher event, which pusher: events become channel state and which are
-  dropped, presence members and member events on the native channel, client
-  events with trigger, why recovered is always false, and the shared channel
-  object behind pusher.subscribe and unsubscribe."
+description: "Use when connecting a Simulcast application to Pusher Channels,
+  or a Pusher-compatible server such as Soketi, with
+  @priemskiyyy/simulcast-pusher and pusher-js: setting the key and cluster,
+  authorizing private and presence channels, refetching after reconnects,
+  showing presence members, and sending client events. Not for presence on
+  other providers (presence-and-native-apis)."
 metadata:
   purpose: "Teach the Pusher adapter's mapping: options passed to pusher-js, how events, subscription results and reconnects reach Simulcast, and which Pusher features stay on the native channel without breaking Simulcast's ownership of it."
   type: core
@@ -25,7 +23,14 @@ requires:
 
 # Pusher adapter
 
-This skill builds on `@priemskiyyy/simulcast#realtime-client`. Install `@priemskiyyy/simulcast-pusher` with `pusher-js` 8, its peer dependency.
+This skill builds on `@priemskiyyy/simulcast#realtime-client`. Install `@priemskiyyy/simulcast-pusher` together with `pusher-js` 8, its peer dependency.
+
+## Rules
+
+- Prefix every channel that needs authorization with `private-` or `presence-` (Setup).
+- Refetch whenever a channel returns to `subscribed`, because Pusher never recovers missed events ("Refetch after every resubscription").
+- Read presence members and member events on the native channel, never through `useChannel` ("Show presence members from the native channel").
+- Never call `subscribe` or `unsubscribe` on the native Pusher client for a channel Simulcast consumes (Common Mistakes).
 
 ## Setup
 
@@ -45,26 +50,31 @@ export const realtime = new RealtimeClient({
 });
 ```
 
-`key` and `options` go to `new Pusher(key, options)` once per session; pusher-js 8 requires `options` and its `cluster`. Its type also requires `transport` next to `endpoint` in `channelAuthorization`. Channel names keep Pusher's prefixes: `private-` and `presence-` channels are authorized through `channelAuthorization`, other names are public.
+- `key` and `options` go to `new Pusher(key, options)` once per session.
+- pusher-js 8 requires `options` and its `cluster`. Its type also requires `transport` next to `endpoint` in `channelAuthorization`.
+- Channel names keep Pusher's prefixes. Channels named `private-` and `presence-` are authorized through `channelAuthorization`; other names are public.
+
+What Simulcast receives from Pusher:
+
+| Simulcast value                      | From Pusher                                                              |
+| ------------------------------------ | ------------------------------------------------------------------------ |
+| `publication.event`                  | the Pusher event name, so typed event hooks need no `decode`             |
+| `publication.data`                   | the event's data, already parsed                                         |
+| `publication.native`                 | `{ event, data }`                                                        |
+| channel `subscribed`                 | `pusher:subscription_succeeded`                                          |
+| channel `error`, then `unsubscribed` | `pusher:subscription_error`, with Pusher's error in `status.error.error` |
+| channel `subscribing`                | after subscribe, and again whenever the connection leaves `connected`    |
+| connection `connecting`              | Pusher's `unavailable`, while pusher-js keeps retrying                   |
+| connection `disconnected`            | Pusher's `failed` and `initialized`                                      |
+| `status.recovered`                   | always `false`, because Pusher does not replay missed events             |
+
+Other `pusher:` events never become publications. Examples are `pusher:member_added`, `pusher:member_removed` and `pusher:subscription_count`; listen for them on the native channel.
 
 ## Core Patterns
 
-### Read what publications and statuses carry
-
-| Simulcast value                  | From Pusher                                                                                                     |
-| -------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `publication.event`              | the Pusher event name, so typed event hooks need no `decode`                                                    |
-| `publication.data`               | the event's data, already parsed                                                                                |
-| `publication.native`             | `{ event, data }`                                                                                               |
-| channel `subscribed`             | `pusher:subscription_succeeded`                                                                                 |
-| channel `error` + `unsubscribed` | `pusher:subscription_error`, with Pusher's error in `status.error.error`                                        |
-| channel `subscribing`            | after subscribe, and again whenever the connection leaves `connected`                                           |
-| connection state                 | `unavailable` reports `connecting` (pusher-js keeps retrying); `failed` and `initialized` report `disconnected` |
-| `status.recovered`               | always `false`: Pusher does not replay missed events                                                            |
-
-Other `pusher:` events, such as `pusher:member_added`, `pusher:member_removed` and `pusher:subscription_count`, never become publications; listen for them on the native channel.
-
 ### Refetch after every resubscription
+
+Use this for every channel whose data the application also loads over HTTP.
 
 ```ts
 // src/realtime/refetchOnResubscribe.ts
@@ -86,9 +96,12 @@ export const refetchOnResubscribe = (
 };
 ```
 
-With Pusher, `recovered` is never `true`, so every return to `subscribed`, the first included, may follow a gap. In components, use the binding's status hook or ref the same way.
+- With Pusher, `recovered` is never `true`. Every return to `subscribed`, the first one included, may follow a gap.
+- In React components, pass the same reaction as `useChannelStatus(channel, onChange)`. In Vue, Solid and Svelte, subscribe to the status observable as the framework skill shows.
 
-### Read presence members from the native channel
+### Show presence members from the native channel
+
+Use this to show who is in a `presence-` channel.
 
 ```ts
 // src/realtime/watchMembers.ts
@@ -143,9 +156,18 @@ export const watchMembers = (
 };
 ```
 
-The native subscription is pusher-js's `Channel`, a `PresenceChannel` for `presence-` names, with `members.count`, `members.each`, `members.get(id)` and `members.me`. pusher-js exports `PresenceChannel` as a type only, so narrow with a type guard rather than `instanceof`. Presence channels need an authorization endpoint that returns the user's `channel_data`.
+- The native subscription is pusher-js's `Channel`, and a `PresenceChannel` for `presence-` names.
+- A `PresenceChannel` keeps its members in `members`:
+  - `members.count` is the number of members;
+  - `members.each` visits every member;
+  - `members.get(id)` reads one member;
+  - `members.me` is this client.
+- pusher-js exports `PresenceChannel` as a type only, so narrow with a type guard rather than `instanceof`.
+- Presence channels need an authorization endpoint that returns the user's `channel_data`.
 
 ### Send client events through the native channel
+
+Use this for short-lived peer messages such as typing indicators.
 
 ```ts
 // src/realtime/sendTyping.ts
@@ -162,7 +184,10 @@ export const sendTyping = (roomId: string) => {
 };
 ```
 
-Client events need client events enabled for the Pusher app, a `private-` or `presence-` channel, a name starting with `client-` (pusher-js throws otherwise), and a subscribed channel. Subscribers receive them as publications whose `event` is `client-typing`. Server publishing goes through your backend and the Pusher server SDK.
+- Client events need client events enabled for the Pusher app, and a `private-` or `presence-` channel that is subscribed.
+- The event name must start with `client-`; pusher-js throws otherwise.
+- Subscribers receive client events as publications whose `event` is `client-typing`.
+- Server publishing goes through your backend and the Pusher server SDK.
 
 ## Common Mistakes
 
@@ -178,27 +203,78 @@ export const leaveRoom = (roomId: string) => {
 };
 ```
 
-pusher-js keeps one channel object per name, shared with Simulcast. Your `unsubscribe` ends the subscription every Simulcast consumer of that channel relies on, and Simulcast's cleanup ends one you created with `pusher.subscribe`. Release Simulcast consumers instead, and read the channel through `channel(name).native` or `useNativeChannel`. Source: src/pusher.ts.
+Correct:
+
+```ts
+import { realtime } from "src/realtime";
+
+export const joinRoom = (roomId: string) =>
+  realtime.channel(`private-rooms-${roomId}`).subscribe(() => {});
+```
+
+pusher-js keeps one channel object per name, shared with Simulcast, so your `unsubscribe` ends the subscription every Simulcast consumer of that channel relies on. Simulcast's cleanup likewise ends one you created with `pusher.subscribe`; release Simulcast consumers instead, and read the channel through `channel(name).native` or `useNativeChannel`. Source: src/pusher.ts.
 
 ### HIGH: Expecting presence events as publications
 
-`useChannel("presence-rooms-1", handler)` never sees `pusher:member_added` or `pusher:member_removed`; the adapter drops `pusher:` events after mapping subscription results. Bind them on the native `PresenceChannel` as above. Source: src/pusher.ts.
+Wrong:
+
+```ts
+import { realtime } from "src/realtime";
+
+export const watchJoins = (onJoin: () => void) =>
+  realtime.channel("presence-rooms-1").subscribe((publication) => {
+    if (publication.event !== "pusher:member_added") {
+      return;
+    }
+
+    onJoin();
+  });
+```
+
+Correct:
+
+```ts
+import { watchMembers } from "src/realtime/watchMembers";
+
+export const watchJoins = (onCount: (count: number) => void) =>
+  watchMembers("1", onCount);
+```
+
+The adapter drops `pusher:` events after mapping subscription results. So `pusher:member_added` and `pusher:member_removed` never reach a consumer or a handler. Bind them on the native `PresenceChannel`, as in "Show presence members from the native channel". Source: src/pusher.ts.
 
 ### HIGH: Private data on an unprefixed channel name
 
-A channel without `private-` or `presence-` is public: Pusher never asks your authorization endpoint, and anyone with the key can subscribe. Prefix every channel that needs authorization. Source: docs/adapters.md#pusher-channels.
+Wrong:
+
+```ts
+import { realtime } from "src/realtime";
+
+export const watchInvoices = (onInvoice: (data: unknown) => void) =>
+  realtime.channel("invoices").subscribe(({ data }) => onInvoice(data));
+```
+
+Correct:
+
+```ts
+import { realtime } from "src/realtime";
+
+export const watchInvoices = (onInvoice: (data: unknown) => void) =>
+  realtime.channel("private-invoices").subscribe(({ data }) => onInvoice(data));
+```
+
+A channel without `private-` or `presence-` is public. Pusher never asks your authorization endpoint, and anyone with the key can subscribe. Source: docs/adapters.md#pusher-channels.
 
 ### MEDIUM: Waiting for `recovered: true`
 
-Pusher never replays missed events, so `recovered` stays `false`; code that waits for a recovery signal, or refetches only after errors it noticed, misses updates sent while the connection was down. Refetch whenever a channel returns to `subscribed`. Source: docs/error-handling.md#recovering-missed-publications.
+Pusher never replays missed events, so `recovered` stays `false`. Code that waits for a recovery signal, or refetches only after errors it noticed, misses updates sent while the connection was down. Refetch whenever a channel returns to `subscribed`. Source: docs/error-handling.md#recovering-missed-publications.
 
 ### MEDIUM: Triggering before the channel is subscribed
 
-`channel.trigger("client-typing", data)` on a channel that is still subscribing only logs a warning in pusher-js and sends the event before the server has authorized the subscription. Check `channel.subscribed`, or the Simulcast status, first. Source: src/pusher.ts.
+`channel.trigger("client-typing", data)` on a channel that is still subscribing only logs a warning in pusher-js. It sends the event before the server has authorized the subscription. Check `channel.subscribed`, or the Simulcast status, first. Source: src/pusher.ts.
 
 ## Completion
 
-- Private and presence channels carry their prefixes, and the authorization endpoint answers for both.
-- Typed event hooks receive Pusher events without a `decode`.
-- Presence counts update on join and leave through native `pusher:member_*` bindings that rebind when the session changes.
-- No code calls `subscribe` or `unsubscribe` on the native Pusher client for channels Simulcast consumes.
+- List every channel name that carries private or per-user data. Each should start with `private-` or `presence-`, and the authorization endpoint should answer for both. If one is public, rename it on the client and the server.
+- Send a test event and check that its typed event hook runs without a `decode`. If it does not, compare the hook's event name with the Pusher event name.
+- Open the same `presence-` channel in two browsers, then close one. The member count should update on join and on leave, and again after a reconnect. If it stops after a reconnect, rebind `pusher:member_added` and `pusher:member_removed` when `channel(name).native` changes.
+- Search for `subscribe(` and `unsubscribe(` on `realtime.native`. None should target a channel Simulcast consumes. If one does, replace it with a Simulcast consumer and its cleanup.
