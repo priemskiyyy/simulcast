@@ -9,15 +9,13 @@ skills:
     domain: runtime
     package: packages/core
     path: skills/realtime-client/SKILL.md
-    description: "Use when creating or driving the Simulcast realtime runtime
-      (@priemskiyyy/simulcast) outside components: new RealtimeClient({ adapter
-      }), connect and its cleanup, replacing a session on sign-in or account
-      switch, realtime.channel(name).subscribe and unsubscribing, channel
-      status, connection state and native observables, detached channels,
-      reconnects and the recovered flag, refetching after a gap, handler and
-      subscription errors, diagnostics, token callbacks, and one client per
-      request on a server. For components, use the framework skills
-      (react-realtime, vue-realtime, solid-realtime, svelte-realtime)."
+    description: "Use when creating or driving the Simulcast client outside
+      components with @priemskiyyy/simulcast: starting and ending a session,
+      replacing it on sign-in or account switch, subscribing to a channel and
+      releasing it, watching channel and connection status, refetching after a
+      reconnect gap, handling errors, reading diagnostics, and keeping server
+      rendering safe. Not for components (react-realtime, vue-realtime,
+      solid-realtime, svelte-realtime)."
     sources:
       - src/utils/RealtimeClient.ts
       - src/utils/RealtimeChannels.ts
@@ -37,15 +35,16 @@ skills:
     domain: typed-events
     package: packages/core
     path: skills/typed-events/SKILL.md
-    description: "Use when typing or validating Simulcast realtime payloads: the
-      parse option of useChannel with Zod, Valibot, ArkType or a hand-written
-      parser, why the useChannel<T> generic does not validate, decoding JSON
-      text from SSE or WebSocket and MQTT byte payloads, skipping malformed
-      messages, an event map of channel and payload types,
-      createChannelEventHooks and useChannelEvent, event decoders for providers
-      without event names such as Centrifugo and MQTT, and
-      createChannelEventMatcher outside components. For generating named hooks
-      from the map, use generate-event-hooks."
+    references:
+      - references/outside-components.md
+      - references/wire-formats.md
+    description: "Use when typing or validating Simulcast realtime payloads
+      with @priemskiyyy/simulcast and a framework binding: checking
+      publications with Zod, Valibot, ArkType or a hand-written parser,
+      decoding JSON text or MQTT bytes, skipping malformed messages, routing
+      several event types on one channel through an event map, and adding an
+      event decoder for Centrifugo or MQTT. Not for generating named event
+      hooks (generate-event-hooks)."
     sources:
       - src/utils/createChannelEventMatcher.ts
       - src/utils/internal/decodeProviderEvent.ts
@@ -64,14 +63,15 @@ skills:
     domain: providers
     package: packages/core
     path: skills/presence-and-native-apis/SKILL.md
-    description: "Use when a Simulcast application needs what Simulcast does not
-      normalize: presence (who is online, join and leave events, member lists),
-      publishing, history, RPC or client events. Covers realtime.native and
-      realtime.channel(name).native, useNativeConnection, useNativeChannel and
-      useChannelDemand, rebinding provider listeners when a session is replaced,
-      Centrifugo presence and join/leave, Pusher presence channels, Ably
-      presence, Supabase presence settings and Phoenix presence events, without
-      opening a second SDK connection."
+    references:
+      - references/supabase-presence.md
+    description: "Use when a Simulcast application needs what
+      @priemskiyyy/simulcast does not normalize: showing who is online, join
+      and leave events, member lists, publishing, history, RPC or client
+      events through the provider's own client and subscription. Covers
+      Centrifugo, Pusher, Ably, Supabase and Phoenix presence, and rebinding
+      provider listeners when the session is replaced, without opening a
+      second SDK connection. Not for typed publications (typed-events)."
     sources:
       - src/types/RealtimeChannel.ts
       - src/utils/RealtimeChannels.ts
@@ -96,14 +96,12 @@ skills:
     package: packages/core
     path: skills/write-adapter/SKILL.md
     description: "Use when connecting Simulcast to a realtime provider, SDK or
-      transport it has no adapter for, in a library or inside an application:
-      createRealtimeAdapter with explicit generics, the cold factory and connect
-      contract, mapping provider states onto connecting/connected/disconnected
-      and subscribing/subscribed/unsubscribed by meaning, publications with
-      event and native context, the recovered detail, rollback when subscribe
-      throws, silence after dispose, and the testRealtimeAdapter conformance
-      suite from @priemskiyyy/simulcast/testing. Check the eleven shipped
-      adapters first."
+      transport that no shipped adapter covers, in a library or inside an
+      application, with createRealtimeAdapter from @priemskiyyy/simulcast:
+      translating connection and channel states, forwarding publications,
+      reporting recovery, cleaning up when the SDK throws, and proving the
+      adapter with the testRealtimeAdapter conformance suite. Not for your own
+      multiplexed WebSocket protocol (websocket-adapter)."
     sources:
       - src/utils/createRealtimeAdapter.ts
       - src/types/RealtimeAdapter.ts
@@ -126,12 +124,12 @@ skills:
     package: packages/core
     path: skills/test-realtime/SKILL.md
     description: "Use when writing unit or component tests for code that uses
-      Simulcast: createMockAdapter from @priemskiyyy/simulcast/mock, publishing
-      test messages through recorded observers, driving connection and channel
-      state, failing connect or subscribe, asserting that unmounting releases
-      subscriptions and connections, late callbacks after cleanup, type
-      arguments for an application that registered its client, and React Testing
-      Library with act. Not for adapter conformance (write-adapter)."
+      Simulcast with createMockAdapter from @priemskiyyy/simulcast/mock:
+      publishing test messages, driving connection and channel state, failing
+      connect or subscribe, asserting that unmounting releases subscriptions
+      and connections, ignoring late callbacks after cleanup, typing the mock
+      for an application that registered its client, and rendering with React
+      Testing Library. Not for adapter conformance (write-adapter)."
     sources:
       - src/mock/createMockAdapter.ts
       - priemskiyyy/simulcast:docs/testing.md
@@ -147,15 +145,14 @@ skills:
     domain: adoption
     package: packages/core
     path: skills/migrate-to-simulcast/SKILL.md
-    description: "Use when moving an application from direct realtime SDK calls
-      (centrifuge.newSubscription, pusher.subscribe, ably channels, socket.on
-      inside effects) to Simulcast, or when switching Simulcast from one
-      provider to another: one client and provider instead of per-component SDK
-      objects, replacing manual subscribe and unsubscribe with useChannel,
-      removing hand-written reconnect and refetch logic, keeping presence and
-      publishing on the native client, channel naming and event name differences
-      between providers, and running two providers side by side with a Register
-      union."
+    description: "Use when moving an application from direct realtime SDK
+      calls, such as centrifuge.newSubscription, pusher.subscribe or socket.on
+      inside effects, to Simulcast with @priemskiyyy/simulcast and a framework
+      binding, or when switching Simulcast from one provider to another:
+      replacing manual subscriptions, deleting hand-written reconnect and
+      refetch code, keeping presence and publishing on the native client, and
+      running two providers side by side. Not for a new application
+      (realtime-client)."
     sources:
       - src/utils/RealtimeClient.ts
       - priemskiyyy/simulcast:docs/recipes.md
@@ -175,13 +172,13 @@ skills:
     package: packages/react
     path: skills/react-realtime/SKILL.md
     description: "Use when adding realtime updates to a React or React Native
-      application with @priemskiyyy/simulcast-react: RealtimeProvider and its
-      session prop (id for account switches, enabled for sign-in and app
-      background), useChannel with parse and enabled, why handlers need no
-      useCallback, useChannelStatus and useConnectionState with onChange,
-      useChannelDemand, useNativeChannel, useNativeConnection,
-      createChannelEventHooks, registering the client type with Register, server
-      rendering and React Server Components, and the provider-missing error."
+      application with @priemskiyyy/simulcast-react: mounting
+      RealtimeProvider, reconnecting on sign-in, account switch or app
+      background, subscribing a component to a channel with a parser, showing
+      or reacting to connection and channel status, reaching the native
+      client, typing every hook through Register, and server rendering. Not
+      for code outside components (realtime-client) or payload parsing
+      (typed-events)."
     sources:
       - src/context/RealtimeProvider.tsx
       - src/hooks/useChannel.ts
@@ -208,16 +205,13 @@ skills:
     domain: framework-bindings
     package: packages/vue
     path: skills/vue-realtime/SKILL.md
-    description:
-      "Use when adding realtime updates to a Vue 3.5+ or Nuxt application
-      with @priemskiyyy/simulcast-vue: the RealtimeProvider component and its
-      session prop, useChannel with a ref or getter channel, parse and a
-      reactive enabled option, readonly shallow refs from useChannelStatus,
-      useConnectionState, useNativeConnection and useNativeChannel, watching
-      them instead of an onChange callback, useChannelDemand,
-      createChannelEventHooks, registering the client type, why a plain props
-      string never resubscribes, and why composables must run in a component's
-      setup."
+    description: "Use when adding realtime updates to a Vue 3.5+ or Nuxt
+      application with @priemskiyyy/simulcast-vue: mounting RealtimeProvider,
+      reconnecting on sign-in or account switch, subscribing to a channel that
+      follows props, writing realtime composables, showing connection and
+      channel status, refetching when a status changes, reaching the native
+      client, and typing every composable through Register. Not for code
+      outside components, such as Pinia stores (realtime-client)."
     sources:
       - src/components/RealtimeProvider.ts
       - src/composables/useChannel.ts
@@ -240,14 +234,13 @@ skills:
     package: packages/solid
     path: skills/solid-realtime/SKILL.md
     description: "Use when adding realtime updates to a Solid or SolidStart
-      application with @priemskiyyy/simulcast-solid: the RealtimeProvider
-      component and its session prop, useChannel with a value or accessor
-      channel, parse and an accessor enabled option, accessors from
-      useChannelStatus, useConnectionState, useNativeConnection and
-      useNativeChannel, tracking them in createEffect instead of an onChange
-      callback, useChannelDemand, createChannelEventHooks, registering the
-      client type, why a plain props string never resubscribes, and ownership
-      rules for primitives."
+      application with @priemskiyyy/simulcast-solid: mounting
+      RealtimeProvider, reconnecting on sign-in or account switch, subscribing
+      to a channel that follows props, showing connection and channel status,
+      refetching when a status changes, reaching the native client, typing
+      every primitive through Register, and keeping primitives under the right
+      owner. Not for code outside components, such as stores
+      (realtime-client)."
     sources:
       - src/components/RealtimeProvider.ts
       - src/primitives/useChannel.ts
@@ -270,14 +263,13 @@ skills:
     package: packages/svelte
     path: skills/svelte-realtime/SKILL.md
     description: "Use when adding realtime updates to a Svelte 5 or SvelteKit
-      application with @priemskiyyy/simulcast-svelte: the RealtimeProvider
-      component and its session prop, useChannel with a value or getter channel,
-      parse and a getter enabled option, boxes read through current from
-      useChannelStatus, useConnectionState, useNativeConnection and
-      useNativeChannel, reacting in $effect instead of an onChange callback,
-      useChannelDemand, createChannelEventHooks, registering the client type,
-      why a plain props string never resubscribes, and calling utilities during
-      component initialisation."
+      application with @priemskiyyy/simulcast-svelte: mounting
+      RealtimeProvider, reconnecting on sign-in or account switch, subscribing
+      to a channel that follows props, showing connection and channel status,
+      refetching when a status changes, reaching the native client, typing
+      every utility through Register, and calling utilities during component
+      initialisation. Not for code outside components, such as stores
+      (realtime-client)."
     sources:
       - src/components/RealtimeProvider.svelte
       - src/utilities/useChannel.svelte.ts
@@ -299,14 +291,13 @@ skills:
     domain: providers
     package: packages/adapters/centrifugo
     path: skills/centrifugo-adapter/SKILL.md
-    description: "Use when connecting Simulcast to Centrifugo with
-      @priemskiyyy/simulcast-centrifugo and centrifuge-js: centrifugo({
-      transport, options, getSubscriptionOptions }), connection tokens with
-      getToken, subscription tokens for private channels, publications without
-      event names and the decode an event map needs, recovery and the recovered
-      flag, joinLeave and presence, the native Centrifuge client and
-      Subscription, and leaving connect, disconnect and newSubscription to the
-      adapter."
+    description: "Use when connecting a Simulcast application to Centrifugo
+      with @priemskiyyy/simulcast-centrifugo and centrifuge-js: passing the
+      endpoint and client options, refreshing connection and private-channel
+      tokens, routing typed events when publications carry no event name,
+      getting reconnects that need no refetch through recovery, and enabling
+      join, leave and presence. Not for reading presence in components
+      (presence-and-native-apis)."
     sources:
       - src/centrifugo.ts
       - src/types/CentrifugoAdapterOptions.ts
@@ -325,15 +316,12 @@ skills:
     domain: providers
     package: packages/adapters/pusher
     path: skills/pusher-adapter/SKILL.md
-    description: "Use when connecting Simulcast to Pusher Channels (or a
-      Pusher-compatible server such as Soketi) with
-      @priemskiyyy/simulcast-pusher and pusher-js: pusher({ key, options }) with
-      the required cluster, channel authorization for private- and presence-
-      channels, publications named by Pusher event, which pusher: events become
-      channel state and which are dropped, presence members and member events on
-      the native channel, client events with trigger, why recovered is always
-      false, and the shared channel object behind pusher.subscribe and
-      unsubscribe."
+    description: "Use when connecting a Simulcast application to Pusher
+      Channels, or a Pusher-compatible server such as Soketi, with
+      @priemskiyyy/simulcast-pusher and pusher-js: setting the key and
+      cluster, authorizing private and presence channels, refetching after
+      reconnects, showing presence members, and sending client events. Not for
+      presence on other providers (presence-and-native-apis)."
     sources:
       - src/pusher.ts
       - src/types/PusherAdapterOptions.ts
@@ -352,15 +340,14 @@ skills:
     domain: providers
     package: packages/adapters/websocket
     path: skills/websocket-adapter/SKILL.md
-    description: "Use when connecting Simulcast to your own WebSocket server (a
-      Durable Object, a Hono, Bun or Node route, anything that multiplexes
-      channels over one socket) with @priemskiyyy/simulcast-websocket:
-      websocket({ url, protocol, reconnectDelay, webSocket }), writing the
-      subscribe, unsubscribe and decode functions, a decode that never throws,
-      token URLs re-read on every reconnect, backoff and stopping on auth close
-      codes, why subscribed means the frame was sent rather than acknowledged,
-      sending frames through the native { socket, send } handle, and a WebSocket
-      implementation for Node."
+    description: "Use when connecting a Simulcast application to your own
+      WebSocket server, such as a Durable Object or a Hono, Bun or Node route
+      that multiplexes channels over one socket, with
+      @priemskiyyy/simulcast-websocket: describing the subscribe, unsubscribe
+      and publication frames, passing a fresh token on every reconnect,
+      backing off and stopping on authentication close codes, sending frames,
+      and running in Node. Not for Centrifugo or Pusher servers
+      (centrifugo-adapter, pusher-adapter)."
     sources:
       - src/websocket.ts
       - src/types/WebSocketAdapterOptions.ts
@@ -379,15 +366,14 @@ skills:
     domain: providers
     package: packages/adapters/broadcast-channel
     path: skills/broadcast-channel-adapter/SKILL.md
-    description:
-      "Use when syncing state between tabs, windows, iframes or workers
-      of one origin with Simulcast and no server, or running a realtime demo or
-      test without a provider: broadcastChannel({ prefix }) from
-      @priemskiyyy/simulcast-broadcast-channel, posting messages with the same
-      prefix, why the posting BroadcastChannel object does not receive its own
-      message while another object in the same tab does, structured-clone
-      payloads and messageerror, event envelopes, and the limits of a
-      same-origin, same-browser transport."
+    description: "Use when syncing state between tabs, windows, iframes or
+      workers of one origin with Simulcast and no server, or running a
+      realtime demo or test without a provider, using
+      @priemskiyyy/simulcast-broadcast-channel: choosing a channel prefix,
+      posting messages that every tab receives, the sender included, routing
+      several message types, and knowing which payloads survive the trip. Not
+      for messages between devices or origins (centrifugo-adapter,
+      websocket-adapter)."
     sources:
       - src/broadcastChannel.ts
       - src/types/BroadcastChannelAdapterOptions.ts
@@ -404,13 +390,12 @@ skills:
     package: packages/devtools
     path: skills/realtime-devtools/SKILL.md
     description: "Use when inspecting or debugging a Simulcast application's
-      realtime traffic: mounting the @priemskiyyy/simulcast-devtools inspector
-      through the React, Vue, Solid or Svelte wrapper inside RealtimeProvider,
-      the framework-free SimulcastDevtools class, the TanStack Devtools plugin,
-      SimulcastDevtoolsPanel for a page of your own, payload capture and
-      redaction, maxEvents, reading channel listener counts and the timeline to
-      find why a message is missing, and core diagnostics where there is no DOM,
-      such as React Native."
+      realtime traffic with @priemskiyyy/simulcast-devtools: mounting the
+      inspector in React, Vue, Solid, Svelte or without a framework, adding it
+      to TanStack Devtools, embedding the panel in a page of your own,
+      capturing and redacting payloads, and reading channel listener counts
+      and the timeline to find why a message is missing. Not for diagnostics
+      without a DOM, such as React Native (realtime-client)."
     sources:
       - src/SimulcastDevtools.ts
       - src/SimulcastDevtoolsPanel.ts
@@ -431,15 +416,13 @@ skills:
     domain: typed-events
     package: packages/codegen
     path: skills/generate-event-hooks/SKILL.md
-    description:
-      "Use when generating named, typed event hooks (useMessageCreated
-      and so on) from a Simulcast event map with @priemskiyyy/simulcast-codegen:
-      realtime.config.json (events, dispatcher, output, runtime for Vue, Solid
-      or Svelte, imports.extension none for Metro, tsconfig, hookNames), the
-      generate, check and watch commands, committing hooks and the
-      .simulcast-codegen.json manifest, running check in CI, event-map rules
-      (required keys, string channels, no index signatures or unions of maps),
-      never editing generated files, and generateHooks with CodegenFailure."
+    description: "Use when generating named, typed event hooks such as
+      useMessageCreated from a Simulcast event map with
+      @priemskiyyy/simulcast-codegen: writing realtime.config.json for React,
+      Vue, Solid, Svelte or React Native, running generate, check and watch,
+      committing the output, failing CI on stale hooks, renaming hooks, fixing
+      event-map shapes codegen rejects, and calling it from a script. Not for
+      typing payloads or creating the dispatcher (typed-events)."
     sources:
       - src/generateHooks.ts
       - src/commands/codegenCommand.ts

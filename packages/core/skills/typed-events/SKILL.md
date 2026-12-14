@@ -1,13 +1,11 @@
 ---
 name: typed-events
-description: "Use when typing or validating Simulcast realtime payloads:
-  the parse option of useChannel with Zod, Valibot, ArkType or a hand-written
-  parser, why the useChannel<T> generic does not validate, decoding JSON text
-  from SSE or WebSocket and MQTT byte payloads, skipping malformed messages, an
-  event map of channel and payload types, createChannelEventHooks and
-  useChannelEvent, event decoders for providers without event names such as
-  Centrifugo and MQTT, and createChannelEventMatcher outside components. For
-  generating named hooks from the map, use generate-event-hooks."
+description: "Use when typing or validating Simulcast realtime payloads
+  with @priemskiyyy/simulcast and a framework binding: checking publications
+  with Zod, Valibot, ArkType or a hand-written parser, decoding JSON text or
+  MQTT bytes, skipping malformed messages, routing several event types on one
+  channel through an event map, and adding an event decoder for Centrifugo
+  or MQTT. Not for generating named event hooks (generate-event-hooks)."
 metadata:
   purpose: "Teach how to turn untyped publication data into checked, typed payloads at the channel boundary, and how to route several event types on one channel through an event map, so handlers never trust a generic or cast."
   type: core
@@ -26,7 +24,18 @@ requires:
 
 # Typed payloads and event maps
 
-Read realtime-client first. `publication.data` is `unknown` on purpose: the server decides what arrives. Parse it at the channel boundary, where its type comes from the parser. The examples use React; `@priemskiyyy/simulcast-vue`, `-solid` and `-svelte` take the same `parse` option and export the same `createChannelEventHooks`, and their channel argument also accepts a ref, accessor or getter.
+Read realtime-client first. `publication.data` is `unknown` on purpose, because the server decides what arrives. Parse it at the channel boundary, where its type comes from the parser.
+
+The examples use React. The Vue, Solid and Svelte bindings, such as `@priemskiyyy/simulcast-vue`, take the same `parse` option and export the same `createChannelEventHooks`. Their channel argument also accepts a ref, accessor or getter.
+
+## Rules
+
+- Pass a `parse` to every consumer of server data, and let its return type type the handler (Setup).
+- Use a synchronous parser that throws ("Pass a synchronous parser that throws").
+- Decode JSON text and byte payloads before validating. Read [wire formats](references/wire-formats.md) when the provider delivers text or bytes, as SSE, MQTT and some WebSocket protocols do.
+- Skip expected malformed messages in the handler with `safeParse`; never return `null` from `parse` ("Skip malformed messages in the handler").
+- Route several event types through one event map and a module-level `createChannelEventHooks` ("Route several event types with an event map").
+- Add a `decode` when the provider sets no event name, as on Centrifugo and MQTT ("Decode an envelope when the provider has no event names").
 
 ## Setup
 
@@ -61,11 +70,15 @@ export const MessagePreview = ({ roomId }: MessagePreviewProps) => {
 };
 ```
 
-`parse` runs on every publication this consumer receives, before the handler, and its return type becomes the handler's payload type. The handler's second argument is still the raw publication: unparsed `data`, `event` and `native`.
+- `parse` runs on every publication this consumer receives, before the handler.
+- Its return type becomes the handler's payload type.
+- The handler's second argument is still the raw publication, with unparsed `data`, `event` and `native`.
 
 ## Core Patterns
 
-### Pick a synchronous parser that throws
+### Pass a synchronous parser that throws
+
+Use this for every schema library, or for a hand-written check.
 
 | Library    | Pass as `parse`                     |
 | ---------- | ----------------------------------- |
@@ -93,57 +106,36 @@ export const parseMessage = (data: unknown) => {
 };
 ```
 
-Pass parsers by reference. With an inline `parse: (raw) => ...` and an unannotated handler, TypeScript cannot infer the payload and falls back to `unknown`; annotate the parser's parameter or the handler's if you must write it inline. ArkType's `Schema(data)` returns an error object instead of throwing, which Simulcast would hand to your handler; use `assert`.
+- Pass parsers by reference. With an inline `parse: (raw) => ...` and an unannotated handler, TypeScript cannot infer the payload and falls back to `unknown`.
+- If you must write the parser inline, annotate its parameter or the handler's.
+- ArkType's `Schema(data)` returns an error object instead of throwing, which Simulcast would hand to your handler; use `assert`.
 
 ### Declare a wire type only when you cannot validate
 
-`useChannel<Message>(channel, handler)` types the handler and checks nothing at runtime. Use it for trusted, same-origin sources such as BroadcastChannel between your own tabs. When you pass both a generic and a parser, their types must agree.
+Use this only for trusted, same-origin sources, such as BroadcastChannel between your own tabs.
 
-### Decode the wire format before validating
+```tsx
+// src/CartBadge.tsx
+import { useState } from "react";
+import { useChannel } from "@priemskiyyy/simulcast-react";
 
-```ts
-// src/realtime/parseJsonMessage.ts
-import { MessageSchema } from "src/realtime/MessageSchema";
+type CartChange = { itemCount: number };
 
-export const parseJsonMessage = (data: unknown) => {
-  if (typeof data !== "string") {
-    throw new Error("Expected a JSON text message");
-  }
+export const CartBadge = () => {
+  const [itemCount, setItemCount] = useState(0);
 
-  const payload: unknown = JSON.parse(data);
+  useChannel<CartChange>("cart", (change) => setItemCount(change.itemCount));
 
-  return MessageSchema.parse(payload);
+  return <p>{itemCount} items</p>;
 };
 ```
 
-```ts
-// src/realtime/parseMqttMessage.ts
-import { MessageSchema } from "src/realtime/MessageSchema";
+- `useChannel<Message>(channel, handler)` types the handler and checks nothing at runtime.
+- When you pass both a generic and a parser, their types must agree.
 
-const decoder = new TextDecoder("utf-8", { fatal: true });
+### Skip malformed messages in the handler
 
-export const parseMqttMessage = (data: unknown) => {
-  if (!(data instanceof Uint8Array)) {
-    throw new Error("Expected an MQTT byte payload");
-  }
-
-  const payload: unknown = JSON.parse(decoder.decode(data));
-
-  return MessageSchema.parse(payload);
-};
-```
-
-| Adapter                          | `publication.data`                        |
-| -------------------------------- | ----------------------------------------- |
-| SSE                              | the event's text                          |
-| MQTT                             | the payload `Buffer` (a `Uint8Array`)     |
-| WebSocket                        | whatever your protocol's `decode` returns |
-| PartyKit, BroadcastChannel       | the raw `MessageEvent.data`               |
-| Centrifugo, Pusher, Ably, others | the SDK's decoded payload                 |
-
-### Choose what happens to a malformed message
-
-A throwing parser isolates the failure from other consumers and rethrows it in a microtask: the global `error` handler in a browser, an uncaught exception in Node. It is not a channel error and React error boundaries do not see it. When malformed messages are expected, validate in the handler and return:
+Use this when malformed messages are expected and should be skipped rather than reported as failures.
 
 ```tsx
 // src/TolerantPreview.tsx
@@ -171,9 +163,13 @@ export const TolerantPreview = () => {
 };
 ```
 
-`safeParse` does not catch an earlier `JSON.parse` or `TextDecoder` failure; handle those at the decoding step if the policy is to skip.
+- A throwing parser isolates the failure from other consumers and rethrows it in a microtask. It reaches the global `error` handler in a browser, and is an uncaught exception in Node.
+- A parser failure is not a channel error, and React error boundaries do not see it.
+- `safeParse` does not catch an earlier `JSON.parse` or `TextDecoder` failure. Handle those at the decoding step if the policy is to skip.
 
 ### Route several event types with an event map
+
+Use this when one channel carries more than one kind of message.
 
 ```ts
 // src/realtime/Events.ts
@@ -215,11 +211,14 @@ export const RoomFeed = ({ roomId, onMessage }: RoomFeedProps) => {
 };
 ```
 
-Each entry names the channels it can arrive on and its payload; `useChannelEvent("billing", "message.created", ...)` does not compile. Create the hook once in a module, not in a component; code generation imports it from there. Every `useChannelEvent` call goes through `useChannel`, so listeners for different events on one channel share one native subscription. A `parse` passed to `useChannelEvent` runs only for matching events and must return that event's payload type.
-
-Without a `decode`, the event name is `publication.event`. Pusher, Ably, Supabase, Socket.IO and Phoenix set it, and so do SSE named events and a WebSocket `decode` that returns `event`.
+- Each entry names the channels it can arrive on and its payload, so `useChannelEvent("billing", "message.created", handler)` does not compile.
+- Create the hook once in a module, not in a component; code generation imports it from there.
+- Every `useChannelEvent` call goes through `useChannel`, so listeners for different events on one channel share one native subscription. A `parse` passed to `useChannelEvent` runs only for matching events and must return that event's payload type.
+- Without a `decode`, the event name is `publication.event`. Pusher, Ably, Supabase, Socket.IO and Phoenix set it, and so do SSE named events and a WebSocket `decode` that returns `event`.
 
 ### Decode an envelope when the provider has no event names
+
+Use this on Centrifugo and MQTT, whose publications carry no event name.
 
 ```ts
 // src/realtime/useRoomEvent.ts
@@ -243,47 +242,57 @@ export const { useChannelEvent: useRoomEvent } =
   });
 ```
 
-Centrifugo and MQTT publications carry no event name, so the default decoder returns `null` and no event ever matches. A `decode` receives the whole publication and returns `{ eventType, payload }`, or `null` to ignore it. It runs for each consumer before matching; decode MQTT bytes to JSON inside it first.
+- Without a `decode`, the default decoder returns `null` on these providers, so no event ever matches.
+- A `decode` receives the whole publication and returns `{ eventType, payload }`, or `null` to ignore it.
+- It runs for each consumer before matching. Decode MQTT bytes to JSON inside it first.
 
-| Function                  | Receives              | Returns                                    |
-| ------------------------- | --------------------- | ------------------------------------------ |
-| `useChannel` `parse`      | `publication.data`    | the handler's payload                      |
-| Event `decode`            | the whole publication | `{ eventType, payload }` or `null` to skip |
-| `useChannelEvent` `parse` | the decoded payload   | that event's declared payload type         |
+| Function                  | Receives              | Returns                                     |
+| ------------------------- | --------------------- | ------------------------------------------- |
+| `useChannel` `parse`      | `publication.data`    | the handler's payload                       |
+| Event `decode`            | the whole publication | `{ eventType, payload }`, or `null` to skip |
+| `useChannelEvent` `parse` | the decoded payload   | that event's declared payload type          |
 
 ### Match events outside components
 
-```ts
-// src/realtime/watchMessages.ts
-import { createChannelEventMatcher } from "@priemskiyyy/simulcast";
-import { realtime } from "src/realtime";
-import type { Events } from "src/realtime/Events";
-import { MessageSchema } from "src/realtime/MessageSchema";
-
-const match = createChannelEventMatcher<Events>();
-
-export const watchMessages = (
-  roomId: string,
-  onMessage: (text: string) => void,
-) =>
-  realtime.channel(`rooms:${roomId}`).subscribe((publication) => {
-    const event = match(publication, "message.created", MessageSchema.parse);
-
-    if (event === null) {
-      return;
-    }
-
-    onMessage(event.payload.text);
-  });
-```
-
-`createChannelEventMatcher(configuration)` is what every binding's hook is built on: it decodes with the same `decode` option, compares the event name and parses only matches. Use it in stores, workers and services that subscribe through the client.
+Read [matching outside components](references/outside-components.md) when stores, workers or services subscribe through the client instead of a hook.
 
 ## Common Mistakes
 
 ### HIGH: Treating the generic as validation
 
-Wrong: `useChannel<Message>("rooms:demo", (message) => save(message.id))` for server data. The generic is a type assertion; a missing `id` reaches `save` as `undefined`. Pass `parse: MessageSchema.parse`. Source: docs/parsing.md.
+Wrong:
+
+```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+import type { Message } from "src/realtime/MessageSchema";
+
+type MessageArchiveProps = { save: (id: string) => void };
+
+export const MessageArchive = ({ save }: MessageArchiveProps) => {
+  useChannel<Message>("rooms:demo", (message) => save(message.id));
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+import { MessageSchema } from "src/realtime/MessageSchema";
+
+type MessageArchiveProps = { save: (id: string) => void };
+
+export const MessageArchive = ({ save }: MessageArchiveProps) => {
+  useChannel("rooms:demo", (message) => save(message.id), {
+    parse: MessageSchema.parse,
+  });
+
+  return null;
+};
+```
+
+The generic is a type assertion for server data, so a missing `id` reaches `save` as `undefined`. Source: docs/parsing.md.
 
 ### HIGH: Returning `null` from `parse` to skip a message
 
@@ -312,17 +321,142 @@ export const LatestMessage = ({ onText }: LatestMessageProps) => {
 };
 ```
 
-Correct: skip in the handler with `safeParse`, as in "Choose what happens to a malformed message", or skip in an event `decode`. The parser's return value always reaches the handler, so this widens every payload to `Message | null` and pushes the check into each handler. Source: docs/parsing.md#choose-a-malformed-message-policy.
+Correct:
+
+```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+import { MessageSchema } from "src/realtime/MessageSchema";
+
+type LatestMessageProps = { onText: (text: string) => void };
+
+export const LatestMessage = ({ onText }: LatestMessageProps) => {
+  useChannel("rooms:demo", (data) => {
+    const result = MessageSchema.safeParse(data);
+
+    if (!result.success) {
+      return;
+    }
+
+    onText(result.data.text);
+  });
+
+  return null;
+};
+```
+
+The parser's return value always reaches the handler, so returning `null` widens every payload to `Message | null` and pushes the check into each handler. Skip in the handler, or in an event `decode`. Source: docs/parsing.md#choose-a-malformed-message-policy.
 
 ### HIGH: Validating encoded data directly
 
-`{ parse: MessageSchema.parse }` on an SSE channel or an MQTT topic rejects every message: the data is a string or a byte buffer, not an object. Decode first, as in "Decode the wire format before validating". Source: docs/parsing.md#decode-the-wire-format-first.
+Wrong:
+
+```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+import { MessageSchema } from "src/realtime/MessageSchema";
+
+type ServerEventsProps = { onText: (text: string) => void };
+
+export const ServerEvents = ({ onText }: ServerEventsProps) => {
+  useChannel("/events/rooms", (message) => onText(message.text), {
+    parse: MessageSchema.parse,
+  });
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+import { parseJsonMessage } from "src/realtime/parseJsonMessage";
+
+type ServerEventsProps = { onText: (text: string) => void };
+
+export const ServerEvents = ({ onText }: ServerEventsProps) => {
+  useChannel("/events/rooms", (message) => onText(message.text), {
+    parse: parseJsonMessage,
+  });
+
+  return null;
+};
+```
+
+On an SSE channel or an MQTT topic the data is a string or a byte buffer, not an object, so the schema rejects every message. `parseJsonMessage` is defined in [wire formats](references/wire-formats.md). Source: docs/parsing.md#decode-the-wire-format-first.
 
 ### HIGH: An event map without a decoder on Centrifugo or MQTT
 
-`createChannelEventHooks<Events>()` with no `decode` matches on `publication.event`, which these adapters never set, so handlers never run and nothing reports why. Add a `decode` that reads your envelope. Source: src/utils/internal/decodeProviderEvent.ts.
+Wrong:
+
+```ts
+import { createChannelEventHooks } from "@priemskiyyy/simulcast-react";
+import type { Events } from "src/realtime/Events";
+
+export const { useChannelEvent } = createChannelEventHooks<Events>();
+```
+
+Correct:
+
+```ts
+import { z } from "zod";
+import { createChannelEventHooks } from "@priemskiyyy/simulcast-react";
+import type { Events } from "src/realtime/Events";
+
+const EnvelopeSchema = z.object({ name: z.string(), body: z.unknown() });
+
+export const { useChannelEvent } = createChannelEventHooks<Events>({
+  decode: ({ data }) => {
+    const result = EnvelopeSchema.safeParse(data);
+
+    if (!result.success) {
+      return null;
+    }
+
+    return { eventType: result.data.name, payload: result.data.body };
+  },
+});
+```
+
+Without a `decode`, hooks match on `publication.event`, which these adapters never set. Handlers never run, and nothing reports why. Source: src/utils/internal/decodeProviderEvent.ts.
 
 ### HIGH: Expecting a parser failure to reach the channel status or an error boundary
+
+Wrong:
+
+```tsx
+import { useChannel, useChannelStatus } from "@priemskiyyy/simulcast-react";
+import { MessageSchema } from "src/realtime/MessageSchema";
+
+export const RoomHealth = () => {
+  const status = useChannelStatus("rooms:demo");
+
+  useChannel("rooms:demo", () => {}, { parse: MessageSchema.parse });
+
+  return <p>{status.error === null ? "Healthy" : "Invalid message"}</p>;
+};
+```
+
+Correct:
+
+```tsx
+import { useState } from "react";
+import { useChannel } from "@priemskiyyy/simulcast-react";
+import { MessageSchema } from "src/realtime/MessageSchema";
+
+export const RoomHealth = () => {
+  const [invalidCount, setInvalidCount] = useState(0);
+
+  useChannel("rooms:demo", (data) => {
+    if (MessageSchema.safeParse(data).success) {
+      return;
+    }
+
+    setInvalidCount((count) => count + 1);
+  });
+
+  return <p>{invalidCount} invalid messages</p>;
+};
+```
 
 A throwing parser is reported through a microtask, not through `status.error` and not through React error boundaries. Report expected failures yourself in the handler. Source: docs/error-handling.md#where-failures-surface.
 
@@ -332,11 +466,11 @@ A throwing parser is reported through a microtask, not through `status.error` an
 
 ### MEDIUM: Casting `publication.data`
 
-`publication.data as Message` hides the same gap as the generic. Parse, or use `createChannelEventMatcher` with a parser outside components. Source: src/types/RealtimePublication.ts.
+`publication.data as Message` hides the same gap as the generic. Parse, or use `createChannelEventMatcher` with a parser outside components ([matching outside components](references/outside-components.md)). Source: src/types/RealtimePublication.ts.
 
 ## Completion
 
-- Every consumer of server data has a `parse` (or validates in its handler); no `as` casts on `data`.
-- A malformed test publication either fails in the parser and appears in the global error handler, or is skipped by the handler's `safeParse`, as the policy intends.
-- With an event map, each `useChannelEvent` handler runs for its event and not for others; on Centrifugo and MQTT that requires a `decode`.
+- Search for `useChannel<` and `as ` on `data`. Every consumer of server data should have a `parse`, or validate in its handler, and no `data` should be cast. If one is missing, add a parser.
+- Send a malformed test publication. It should either fail in the parser and appear in the global error handler, or be skipped by the handler's `safeParse`, as the policy intends. If it reaches the UI, add the parser or the check.
+- With an event map, send one publication of each event. Each `useChannelEvent` handler should run for its event and not for others. On Centrifugo and MQTT, if nothing runs, add a `decode`.
 - For named hooks generated from the map, continue with generate-event-hooks.

@@ -1,12 +1,12 @@
 ---
 name: test-realtime
 description: "Use when writing unit or component tests for code that uses
-  Simulcast: createMockAdapter from @priemskiyyy/simulcast/mock, publishing
-  test messages through recorded observers, driving connection and channel
-  state, failing connect or subscribe, asserting that unmounting releases
-  subscriptions and connections, late callbacks after cleanup, type arguments
-  for an application that registered its client, and React Testing Library
-  with act. Not for adapter conformance (write-adapter)."
+  Simulcast with createMockAdapter from @priemskiyyy/simulcast/mock:
+  publishing test messages, driving connection and channel state, failing
+  connect or subscribe, asserting that unmounting releases subscriptions and
+  connections, ignoring late callbacks after cleanup, typing the mock for an
+  application that registered its client, and rendering with React Testing
+  Library. Not for adapter conformance (write-adapter)."
 metadata:
   purpose: "Teach deterministic tests that drive the real runtime and bindings through the mock adapter, so subscriptions, parsing, state and cleanup are exercised instead of mocked away."
   type: core
@@ -22,7 +22,16 @@ requires:
 
 # Testing code that uses Simulcast
 
-Read realtime-client first. `@priemskiyyy/simulcast/mock` exports `createMockAdapter`, a deterministic adapter that records every connection and subscription and exposes the observers the runtime handed it. Calling those observers is exactly what a provider would do, so tests run the real client and the real hooks with no SDK and no network.
+Read realtime-client first. `@priemskiyyy/simulcast/mock` exports `createMockAdapter`, a deterministic adapter. It records every connection and subscription and exposes the observers the runtime handed it. Calling those observers is exactly what a provider would do, so tests run the real client and the real hooks with no SDK and no network.
+
+## Rules
+
+- Render the real `RealtimeProvider` and hooks with a mock adapter; never mock Simulcast modules (Setup).
+- Guard every recorded connection and subscription, and throw when one is missing ("Read what the runtime asked for").
+- Wrap observer calls that change what a component renders in `act()` ("Drive connection and channel state").
+- Pass the registered adapter's three native types to `createMockAdapter` in an application that registered its client (Setup).
+- Assert cleanup through `disposeCount` (Setup).
+- Keep real SDKs and transports for integration tests ("Choose the right layer").
 
 ## Setup
 
@@ -83,11 +92,16 @@ test("renders a publication and releases the subscription on unmount", () => {
 });
 ```
 
-Run component tests in a DOM environment such as Vitest's `jsdom`. The type arguments are the native connection, publication and subscription types of the adapter the application registered, in the order `RealtimeClient` carries them; with them the mock's client satisfies `RealtimeProvider`. An application that does not register its client calls `createMockAdapter()` with none. The recorded observers keep their mock types, so tests emit `native: null` either way.
+- Run component tests in a DOM environment, such as Vitest's `jsdom`.
+- The type arguments are the native connection, publication and subscription types of the adapter the application registered, in the order `RealtimeClient` carries them. With them, the mock's client satisfies `RealtimeProvider`.
+- An application that does not register its client calls `createMockAdapter()` with none.
+- The recorded observers keep their mock types, so tests emit `native: null` either way.
 
 ## Core Patterns
 
 ### Read what the runtime asked for
+
+Use this table to find the observer or counter a test needs.
 
 | Field                      | Holds                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------ |
@@ -98,9 +112,11 @@ Run component tests in a DOM environment such as Vitest's `jsdom`. The type argu
 | `subscription.observer`    | `publication({ data, event?, native })`, `state(state, detail?)`, `error({ error })` |
 | `disposeCount`             | how many times the runtime released it                                               |
 
-Guard the recorded objects explicitly, as Setup does. An optional chain such as `connections[0]?.subscriptions[0]?.observer.publication(...)` silently skips the publication when setup never subscribed, and the test passes for the wrong reason.
+Guard the recorded objects explicitly, as Setup does. An optional chain on a recorded observer silently skips the call when setup never subscribed, and the test passes for the wrong reason.
 
 ### Test code outside components with the client alone
+
+Use this for stores, services and workers that subscribe through the client.
 
 ```ts
 // src/watchRoom.test.ts
@@ -141,6 +157,8 @@ test("one native subscription serves every consumer and closes with the last", (
 ```
 
 ### Drive connection and channel state
+
+Use this to test what a component shows for each provider state.
 
 ```tsx
 // src/ConnectionBadge.test.tsx
@@ -205,9 +223,14 @@ test("shows the provider's states", () => {
 });
 ```
 
-`onConnect` and `onSubscribe` run inside `connect` and `subscribe`, which is how real SDKs report their first state before returning. Throw from one to model a provider that fails while creating the resource: the runtime rolls back, the mock records nothing, and the error reaches the caller. Status and connection hooks update synchronously; wrap observer calls in `act()` when React renders the result. Report a recovered resubscription with `subscription.observer.state("subscribed", { recovered: true })`, and a rejected channel with `subscription.observer.error({ error })` followed by `state("unsubscribed")`.
+- `onConnect` runs inside `connect`. `onSubscribe` runs inside `subscribe`. Real SDKs report their first state the same way, before returning.
+- Throw from either to model a provider that fails while creating the resource. The runtime rolls back, the mock records nothing, and the error reaches the caller.
+- Status and connection hooks update synchronously. Wrap observer calls in `act()` when React renders the result.
+- Report a recovered resubscription with `subscription.observer.state("subscribed", { recovered: true })`. Report a rejected channel with `subscription.observer.error({ error })` followed by `state("unsubscribed")`.
 
 ### Prove late callbacks are ignored
+
+Use this to check that the application ignores provider events after cleanup.
 
 ```ts
 // src/lateCallbacks.test.ts
@@ -235,9 +258,11 @@ test("a publication after unsubscribing reaches nobody", () => {
 });
 ```
 
-The mock never guards its observers, so a test can emit after disposal, twice, or from inside another callback, and check that the application ignores it.
+The mock never guards its observers. A test can emit after disposal, twice, or from inside another callback, and check that the application ignores it.
 
 ### Choose the right layer
+
+Use this table to decide which kind of test verifies a behavior.
 
 | Layer                           | Verifies                                                    | Does not verify                  |
 | ------------------------------- | ----------------------------------------------------------- | -------------------------------- |
@@ -252,30 +277,145 @@ A passing mock test is not evidence that a hosted connection works.
 
 ### HIGH: Mocking the hooks or the client
 
+Wrong:
+
+```tsx
+// src/Presence.test.tsx
+// @vitest-environment jsdom
+import { render, screen } from "@testing-library/react";
+import { expect, test, vi } from "vitest";
+import { useChannelDemand } from "@priemskiyyy/simulcast-react";
+
+vi.mock("@priemskiyyy/simulcast-react", () => ({ useChannelDemand: vi.fn() }));
+
+const Presence = () => {
+  useChannelDemand("rooms:demo");
+
+  return <p>Watching</p>;
+};
+
+test("renders the presence line", () => {
+  render(<Presence />);
+  expect(screen.getByRole("paragraph").textContent).toBe("Watching");
+});
+```
+
+Correct:
+
+```tsx
+// src/Presence.test.tsx
+// @vitest-environment jsdom
+import { render } from "@testing-library/react";
+import type { Centrifuge, PublicationContext, Subscription } from "centrifuge";
+import { expect, test } from "vitest";
+import { RealtimeClient } from "@priemskiyyy/simulcast";
+import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
+import {
+  RealtimeProvider,
+  useChannelDemand,
+} from "@priemskiyyy/simulcast-react";
+
+const Presence = () => {
+  useChannelDemand("rooms:demo");
+
+  return <p>Watching</p>;
+};
+
+test("holds the channel while mounted", () => {
+  const { adapter, connections } = createMockAdapter<
+    Centrifuge,
+    PublicationContext,
+    Subscription
+  >();
+  const { unmount } = render(
+    <RealtimeProvider client={new RealtimeClient({ adapter })}>
+      <Presence />
+    </RealtimeProvider>,
+  );
+
+  expect(connections[0]).toHaveProperty(
+    "subscriptions.0.channel",
+    "rooms:demo",
+  );
+  unmount();
+  expect(connections[0]).toHaveProperty("subscriptions.0.disposeCount", 1);
+});
+```
+
 `vi.mock("@priemskiyyy/simulcast-react")` replaces exactly what needs testing: subscription ownership, parsing, the handler's latest values and cleanup on unmount. Render the real provider with a mock adapter. Source: docs/testing.md.
 
 ### HIGH: Optional chaining the recorded observer
 
-`connections[0]?.subscriptions[0]?.observer.publication(...)` does nothing when no subscription exists, so an assertion that nothing rendered passes even though the component never subscribed. Throw when the recorded object is missing. Source: docs/testing.md#a-component-test.
+Wrong:
+
+```ts
+import type { MockConnection } from "@priemskiyyy/simulcast/mock";
+
+export const publishTo = (connections: MockConnection[], data: unknown) =>
+  connections[0]?.subscriptions[0]?.observer.publication({
+    data,
+    native: null,
+  });
+```
+
+Correct:
+
+```ts
+import type { MockConnection } from "@priemskiyyy/simulcast/mock";
+
+export const publishTo = (connections: MockConnection[], data: unknown) => {
+  const subscription = connections[0]?.subscriptions[0];
+
+  if (subscription === undefined) {
+    throw new Error("Expected a subscription");
+  }
+
+  subscription.observer.publication({ data, native: null });
+};
+```
+
+The optional chain does nothing when no subscription exists. An assertion that nothing rendered then passes even though the component never subscribed. Throw when the recorded object is missing. Source: docs/testing.md#a-component-test.
 
 ### HIGH: Counting `subscriptions` as active subscriptions
 
-`connection.subscriptions` keeps released subscriptions. After a channel change or a re-subscribe, assert on `disposeCount === 0` entries, not on the array length. Source: src/mock/createMockAdapter.ts.
+Wrong:
+
+```ts
+import type { MockConnection } from "@priemskiyyy/simulcast/mock";
+import { expect } from "vitest";
+
+export const expectOneSubscription = (connection: MockConnection) =>
+  expect(connection.subscriptions).toHaveLength(1);
+```
+
+Correct:
+
+```ts
+import type { MockConnection } from "@priemskiyyy/simulcast/mock";
+import { expect } from "vitest";
+
+export const expectOneSubscription = (connection: MockConnection) =>
+  expect(
+    connection.subscriptions.filter(({ disposeCount }) => disposeCount === 0),
+  ).toHaveLength(1);
+```
+
+`connection.subscriptions` keeps released subscriptions. After a channel change or a resubscribe, the array grows while only one entry is still active, so count the entries whose `disposeCount` is `0`. Source: src/mock/createMockAdapter.ts.
 
 ### MEDIUM: A mock without the registered types
 
-In an application that registered its client, `new RealtimeClient({ adapter: createMockAdapter().adapter })` does not satisfy `RealtimeProvider`'s `client` type. Pass the registered adapter's three native types to `createMockAdapter`; do not cast. Source: docs/testing.md#registered-applications.
+In an application that registered its client, `new RealtimeClient({ adapter: createMockAdapter().adapter })` does not satisfy the `client` type of `RealtimeProvider`. Pass the registered adapter's three native types to `createMockAdapter`, as in Setup; do not cast. Source: docs/testing.md#registered-applications.
 
 ### MEDIUM: Observer calls outside `act()`
 
-Updates fired from a test outside `act()` produce React warnings and assertions against a stale render. Wrap every observer call that changes what a component renders. Source: docs/testing.md#driving-state.
+Updates fired from a test outside `act()` produce React warnings, and assertions run against a stale render. Wrap every observer call that changes what a component renders. Source: docs/testing.md#driving-state.
 
 ### MEDIUM: BroadcastChannel or a real SDK in unit tests
 
-They are asynchronous and environment-dependent; the mock delivers synchronously and records disposal. Keep real transports for integration tests. Source: docs/testing.md#choose-the-right-test-layer.
+They are asynchronous and depend on the environment, while the mock delivers synchronously and records disposal. Keep real transports for integration tests. Source: docs/testing.md#choose-the-right-test-layer.
 
 ## Completion
 
-- Each test triggers the behavior through a recorded observer that it first proved exists.
-- Unmount and cleanup assertions check `disposeCount === 1` on every subscription and connection the test created.
-- The suite contains no mocks of Simulcast modules.
+- Run the tests. Each one should trigger the behavior through a recorded observer that it first proved exists. If a test reaches an observer through an optional chain, guard it and throw.
+- Unmount and cleanup assertions should check that `disposeCount` is `1` on every subscription and connection the test created. If one is missing, add it after `unmount()` or the session cleanup.
+- Search the test files for `vi.mock("@priemskiyyy/simulcast`. There should be no matches. If there is one, render the real provider with a mock adapter instead.
