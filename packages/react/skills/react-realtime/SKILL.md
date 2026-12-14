@@ -1,14 +1,12 @@
 ---
 name: react-realtime
 description: "Use when adding realtime updates to a React or React Native
-  application with @priemskiyyy/simulcast-react: RealtimeProvider and its
-  session prop (id for account switches, enabled for sign-in and app
-  background), useChannel with parse and enabled, why handlers need no
-  useCallback, useChannelStatus and useConnectionState with onChange,
-  useChannelDemand, useNativeChannel, useNativeConnection,
-  createChannelEventHooks, registering the client type with Register,
-  server rendering and React Server Components, and the provider-missing
-  error."
+  application with @priemskiyyy/simulcast-react: mounting RealtimeProvider,
+  reconnecting on sign-in, account switch or app background, subscribing a
+  component to a channel with a parser, showing or reacting to connection
+  and channel status, reaching the native client, typing every hook through
+  Register, and server rendering. Not for code outside components
+  (realtime-client) or payload parsing (typed-events)."
 metadata:
   purpose: "Teach the React binding's ownership model: one provider owns the session, hooks own their channel demand, and callbacks always see current props, so components subscribe declaratively and never manage connections, cleanup or memoization themselves."
   type: framework
@@ -35,7 +33,16 @@ requires:
 
 # Realtime in React
 
-This skill builds on `@priemskiyyy/simulcast#realtime-client` (the client, sessions and channel status) and `@priemskiyyy/simulcast#typed-events` (parsers and event maps). `@priemskiyyy/simulcast-react` needs React 19.2 or later and also serves React Native.
+This skill builds on `@priemskiyyy/simulcast#realtime-client`, which covers the client, sessions and channel status, and on `@priemskiyyy/simulcast#typed-events`, which covers parsers and event maps. `@priemskiyyy/simulcast-react` needs React 19.2 or later and also serves React Native.
+
+## Rules
+
+- Create the client in a module, mount one `RealtimeProvider` near the root, and never call `connect()` yourself (Setup).
+- Wire `session.id` to the account and `session.enabled` to sign-in (Setup).
+- Subscribe with `useChannel` and a parser in the component that renders the data, and pass `enabled` instead of calling it conditionally ("Subscribe in the component that needs the data").
+- Pass handlers directly, without `useCallback` ("Subscribe in the component that needs the data").
+- React to a status change in the hook's callback, never in a `useEffect` on the returned value ("Read and react to status").
+- Give status and native hooks a consumer, such as `useChannel` or `useChannelDemand` (Common Mistakes).
 
 ## Setup
 
@@ -94,13 +101,17 @@ export const Application = ({ accountId, children }: ApplicationProps) => (
 );
 ```
 
-Create the client once in a module and mount one provider near the root. The provider connects in an effect and releases the session on unmount. `session.id` replaces the connection when it changes, keeping children mounted; `session.enabled` (default `true`) releases the session while `false`. A new `session` object each render changes nothing; only its `id` and `enabled` values count.
-
-Registering the client types every hook: `useNativeConnection()` becomes `Centrifuge | null` and handlers see Centrifugo's publication context in `native`. A registration that names anything but a `RealtimeClient` (the factory function instead of its return type, say) silently falls back to `unknown`; `REGISTRATION_APPLIED`, which names the adapter's native client, turns that into a compile error.
+- Create the client once in a module and mount one provider near the root. The provider connects in an effect and releases the session on unmount.
+- `session.id` replaces the connection when it changes, keeping children mounted. `session.enabled`, `true` by default, releases the session while `false`.
+- A new `session` object each render changes nothing; only its `id` and `enabled` values count.
+- Registering the client types every hook. `useNativeConnection()` becomes `Centrifuge | null`, and handlers see Centrifugo's publication context in `native`.
+- A registration that names anything but a `RealtimeClient`, such as the factory function instead of its return type, silently falls back to `unknown`. `REGISTRATION_APPLIED` names the adapter's native client and turns that into a compile error.
 
 ## Core Patterns
 
 ### Subscribe in the component that needs the data
+
+Use this for every component that renders or forwards publications.
 
 ```tsx
 // src/RoomMessages.tsx
@@ -138,14 +149,19 @@ export const RoomMessages = ({
 
 | Change                      | Effect                                                                 |
 | --------------------------- | ---------------------------------------------------------------------- |
-| `channel` string            | releases the old channel, demands the new one                          |
+| `channel` string            | releases the old channel and demands the new one                       |
 | `enabled` becomes `false`   | releases this consumer's demand; the channel closes if it was the last |
 | handler or `parse` identity | nothing: the next publication calls the latest one                     |
 | component unmounts          | releases this consumer's demand                                        |
 
-The handler runs through `useEffectEvent`, so it reads the current props and state (`onMessage` above) without resubscribing; do not wrap it in `useCallback`. Several components on one channel share one native subscription. Handlers may be async, but publications are not queued behind them. Inside a component, prefer `useChannel` to `useRealtimeClient().channel(name).subscribe(...)` in your own effect.
+- The handler runs through `useEffectEvent`, so it reads the current props and state, such as `onMessage` above, without resubscribing. Do not wrap it in `useCallback`.
+- Several components on one channel share one native subscription.
+- Handlers may be async, but publications are not queued behind them.
+- Inside a component, prefer `useChannel` to calling `useRealtimeClient().channel(name).subscribe(...)` in your own effect.
 
-### Read status and connection state
+### Read and react to status
+
+Use this to show connection or channel state, or to refetch when it changes.
 
 ```tsx
 // src/RoomHeader.tsx
@@ -189,20 +205,27 @@ The callback is the place for a reaction to a status change; never watch the ret
 - It may be async. A throw or a rejected returned promise is rethrown in a microtask, without affecting other listeners.
 - A separate effect owns its listener, so it never runs during server rendering. The component rerenders on every change in either form, through `useSyncExternalStore`.
 
-Neither hook subscribes a channel: `RoomHeader` alone shows `detached`.
+Neither hook subscribes a channel, so `RoomHeader` alone shows `detached`.
 
-### Typed events, native objects and demand
+### Pick the hook for typed events, native objects and demand
+
+Use this table when a component needs more than one channel's publications.
 
 | Need                                         | Hook                                                                                    |
 | -------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Several event types on one channel           | `createChannelEventHooks<Events>()` in a module (typed-events)                          |
-| The provider's client: publish, RPC, history | `useNativeConnection()`, `null` while no session is active                              |
+| The provider's client: publish, RPC, history | `useNativeConnection()`, which is `null` while no session is active                     |
 | The provider's subscription: presence        | `useNativeChannel(channel)` with `useChannelDemand(channel)` (presence-and-native-apis) |
 | The client itself, imperatively              | `useRealtimeClient()`                                                                   |
 
-### Server rendering and React Native
+### Render on the server and pause in React Native
 
-The published bundle starts with `"use client"`, so server component trees can import the provider, but it and the hooks run in client components. On the server and in the first hydration render, `useConnectionState()` is `"disconnected"`, `useChannelStatus()` is `detached` and the native hooks are `null`; the connection starts after hydration. In React Native, pause the session in the background with `session={{ enabled: appState === "active" }}`, reading `AppState` through `useSyncExternalStore` (subscribe with `AppState.addEventListener("change", ...)`, snapshot `AppState.currentState`) rather than copying it into `useState` from an effect, and refetch on return: messages sent while inactive are not delivered.
+Use this for server-rendered applications and for React Native apps that go to the background.
+
+- The published bundle starts with `"use client"`, so server component trees can import the provider. The provider and the hooks run in client components.
+- On the server and in the first hydration render, the hooks return their idle values. `useConnectionState()` is `"disconnected"`. `useChannelStatus()` is `detached`. The native hooks are `null`. The connection starts after hydration.
+- In React Native, pause the session in the background with `session={{ enabled: appState === "active" }}`. Refetch when the app returns, because messages sent while it was inactive are not delivered.
+- Read `AppState` through `useSyncExternalStore`: subscribe with `AppState.addEventListener("change", ...)` and take the snapshot from `AppState.currentState`. Do not copy it into `useState` from an effect.
 
 ## Common Mistakes
 
@@ -229,19 +252,143 @@ export const Application = ({ children }: ApplicationProps) => {
 };
 ```
 
+Correct:
+
+```tsx
+import type { ReactNode } from "react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
+import { realtime } from "src/realtime";
+
+type ApplicationProps = { children: ReactNode };
+
+export const Application = ({ children }: ApplicationProps) => (
+  <RealtimeProvider client={realtime}>{children}</RealtimeProvider>
+);
+```
+
 Every render builds a new client, and the provider's effect, which depends on `client`, closes the connection and opens another. Create it once in a module, as in Setup. Source: src/context/RealtimeProvider.tsx.
 
 ### HIGH: Calling `connect()` beside the provider
 
-`useEffect(() => realtime.connect(), [])` next to `RealtimeProvider` gives the client two session owners: each call replaces the other's session, and when the newer owner cleans up, the older one is left without a connection. The provider is the owner; control it through `session`. Source: docs/sessions.md#in-react.
+Wrong:
+
+```tsx
+import { useEffect } from "react";
+import type { ReactNode } from "react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
+import { realtime } from "src/realtime";
+
+type ApplicationProps = { accountId: string | null; children: ReactNode };
+
+export const Application = ({ accountId, children }: ApplicationProps) => {
+  useEffect(() => {
+    if (accountId === null) {
+      return;
+    }
+
+    return realtime.connect();
+  }, [accountId]);
+
+  return <RealtimeProvider client={realtime}>{children}</RealtimeProvider>;
+};
+```
+
+Correct:
+
+```tsx
+// src/Application.tsx
+import type { ReactNode } from "react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
+import { realtime } from "src/realtime";
+
+type ApplicationProps = { accountId: string | null; children: ReactNode };
+
+export const Application = ({ accountId, children }: ApplicationProps) => (
+  <RealtimeProvider
+    client={realtime}
+    session={{ id: accountId ?? "anonymous", enabled: accountId !== null }}
+  >
+    {children}
+  </RealtimeProvider>
+);
+```
+
+The client now has two session owners. Each call replaces the other's session, and when the newer owner cleans up, the older one is left without a connection. The provider is the owner; control it through `session`. Source: docs/sessions.md#in-react.
 
 ### HIGH: Switching accounts without changing `session.id`
 
-With `session={{ enabled: isSignedIn }}`, signing in as another account keeps the first account's connection and channel authorizations, because nothing told the provider to reconnect. Pass the account id as `session.id`. Remounting the provider with a `key` also reconnects, but discards every child's state. Source: docs/sessions.md#in-react.
+Wrong:
+
+```tsx
+// src/Application.tsx
+import type { ReactNode } from "react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
+import { realtime } from "src/realtime";
+
+type ApplicationProps = { accountId: string | null; children: ReactNode };
+
+export const Application = ({ accountId, children }: ApplicationProps) => (
+  <RealtimeProvider client={realtime} session={{ enabled: accountId !== null }}>
+    {children}
+  </RealtimeProvider>
+);
+```
+
+Correct:
+
+```tsx
+// src/Application.tsx
+import type { ReactNode } from "react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
+import { realtime } from "src/realtime";
+
+type ApplicationProps = { accountId: string | null; children: ReactNode };
+
+export const Application = ({ accountId, children }: ApplicationProps) => (
+  <RealtimeProvider
+    client={realtime}
+    session={{ id: accountId ?? "anonymous", enabled: accountId !== null }}
+  >
+    {children}
+  </RealtimeProvider>
+);
+```
+
+Signing in as another account keeps the first account's connection and channel authorizations, because nothing told the provider to reconnect. Pass the account id as `session.id`. Remounting the provider with a `key` also reconnects, but discards every child's state. Source: docs/sessions.md#in-react.
 
 ### HIGH: Calling `useChannel` conditionally
 
-`if (isOpen) useChannel(...)` breaks the rules of hooks. Pass `{ enabled: isOpen }`; the hook releases its demand while disabled. Source: src/hooks/useChannel.ts.
+Wrong:
+
+```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+
+type RoomPingProps = { isOpen: boolean; onPing: () => void };
+
+export const RoomPing = ({ isOpen, onPing }: RoomPingProps) => {
+  if (isOpen) {
+    useChannel("rooms:1", onPing);
+  }
+
+  return null;
+};
+```
+
+Correct:
+
+```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+
+type RoomPingProps = { isOpen: boolean; onPing: () => void };
+
+export const RoomPing = ({ isOpen, onPing }: RoomPingProps) => {
+  useChannel("rooms:1", onPing, { enabled: isOpen });
+
+  return null;
+};
+```
+
+A conditional hook call breaks the rules of hooks. Pass `{ enabled: isOpen }`, and the hook releases its demand while disabled. Source: src/hooks/useChannel.ts.
 
 ### HIGH: Watching the hook's value with `useEffect`
 
@@ -292,19 +439,48 @@ The effect acts a render and a commit after the change, also runs on mount, miss
 
 ### HIGH: Expecting `useChannelStatus` to subscribe
 
+Wrong:
+
+```tsx
+import { useChannelStatus } from "@priemskiyyy/simulcast-react";
+
+export const RoomBadge = () => {
+  const status = useChannelStatus("rooms:1");
+
+  return <p>{status.state}</p>;
+};
+```
+
+Correct:
+
+```tsx
+import {
+  useChannelDemand,
+  useChannelStatus,
+} from "@priemskiyyy/simulcast-react";
+
+export const RoomBadge = () => {
+  const status = useChannelStatus("rooms:1");
+
+  useChannelDemand("rooms:1");
+
+  return <p>{status.state}</p>;
+};
+```
+
 A component that only renders `useChannelStatus("rooms:1")` shows `detached` forever. Some mounted component needs `useChannel` or `useChannelDemand` for that name. Source: docs/hooks.md#usechannelstatus.
 
 ### MEDIUM: Memoizing handlers or adding them to dependencies
 
-`useCallback` around the handler, or a `useMemo` that rebuilds the subscription when it changes, is unnecessary: `useChannel` reads the latest handler and `parse` on each publication. Source: src/hooks/useChannel.ts.
+`useCallback` around the handler is unnecessary, and so is a `useMemo` that rebuilds the subscription when it changes. `useChannel` reads the latest handler and `parse` on each publication. Source: src/hooks/useChannel.ts.
 
 ### MEDIUM: Clearing state in an effect when the channel changes
 
-`useEffect(() => setMessages([]), [roomId])` renders the old room's messages once more and must list every piece of state to reset. Render the component with a key instead, `<RoomMessages key={roomId} roomId={roomId} ... />`: a new room mounts a fresh instance with empty state, and the old instance releases its channel on unmount. Source: src/hooks/useChannel.ts.
+`useEffect(() => setMessages([]), [roomId])` renders the old room's messages once more, and must list every piece of state to reset. Render the component with a key instead, `<RoomMessages key={roomId} roomId={roomId} ... />`. A new room mounts a fresh instance with empty state, and the old instance releases its channel on unmount. Source: src/hooks/useChannel.ts.
 
 ### MEDIUM: Registering something that is not the client
 
-`client: typeof createRealtimeClient` (the factory) or a misspelled interface name compiles, and every hook returns `unknown`. Register `typeof realtime` or `ReturnType<typeof createRealtimeClient>`, and keep the `REGISTRATION_APPLIED` check. Source: docs/hooks.md#type-the-client-once.
+`client: typeof createRealtimeClient`, which is the factory, compiles, and so does a misspelled interface name; every hook then returns `unknown`. Register `typeof realtime` or `ReturnType<typeof createRealtimeClient>`, and keep the `REGISTRATION_APPLIED` check. Source: docs/hooks.md#type-the-client-once.
 
 ### MEDIUM: Hooks outside the provider
 
@@ -312,7 +488,7 @@ Every hook throws `Simulcast hooks must be used within a RealtimeProvider.` with
 
 ## Completion
 
-- One `RealtimeProvider` with `session.id` and `session.enabled` wired to authentication; no direct `connect()` calls in components.
-- Every component that renders realtime data calls `useChannel` (or `useChannelEvent`) with a parser; none subscribes in its own effect.
-- Devtools shows one native subscription per channel, with a consumer count matching the mounted components.
-- `REGISTRATION_APPLIED` compiles, and `useNativeConnection()` has the adapter's type.
+- Search for `connect()` in components. There should be none, and one `RealtimeProvider` should get `session.id` and `session.enabled` from authentication. If a component connects, move that control into `session`.
+- Search for `useEffect` calls that subscribe or read a status hook. Every component that renders realtime data should call `useChannel` or `useChannelEvent` with a parser, and every reaction to a status should sit in the hook's callback. If an effect remains, replace it with the hook or its callback form.
+- Open devtools with the realtime screens mounted. It should show one native subscription per channel, with a consumer count that matches the mounted components. If counts grow on every visit, find the subscription whose cleanup never runs.
+- Run the type check. `REGISTRATION_APPLIED` should compile, and `useNativeConnection()` should have the adapter's type. If it fails, register `typeof realtime`.
