@@ -18,7 +18,7 @@ Requires Vue 3.5 or newer.
 ```vue
 <script setup lang="ts">
 import { RealtimeProvider } from "@priemskiyyy/simulcast-vue";
-import { realtime } from "./realtime/client";
+import { realtime } from "./realtime";
 </script>
 
 <template>
@@ -76,6 +76,9 @@ tick after the change. To act on a change, subscribe to the status observable
 itself:
 
 ```ts
+import { watchPostEffect } from "vue";
+import { useRealtimeClient } from "@priemskiyyy/simulcast-vue";
+
 const client = useRealtimeClient();
 
 watchPostEffect((onCleanup) => {
@@ -105,6 +108,9 @@ type is `unknown` until the client is registered:
 
 ```ts
 // src/realtime.ts
+import { RealtimeClient } from "@priemskiyyy/simulcast";
+import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
+
 export const realtime = new RealtimeClient({
   adapter: centrifugo({ transport }),
 });
@@ -117,6 +123,8 @@ declare module "@priemskiyyy/simulcast-vue" {
 ```
 
 ```ts
+import { useNativeConnection } from "@priemskiyyy/simulcast-vue";
+
 const centrifuge = useNativeConnection(); // Readonly<ShallowRef<Centrifuge | null>>
 ```
 
