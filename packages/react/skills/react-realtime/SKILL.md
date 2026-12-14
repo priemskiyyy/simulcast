@@ -154,7 +154,7 @@ export const RoomMessages = ({
 | handler or `parse` identity | nothing: the next publication calls the latest one                     |
 | component unmounts          | releases this consumer's demand                                        |
 
-- The handler runs through `useEffectEvent`, so it reads the current props and state, such as `onMessage` above, without resubscribing. Do not wrap it in `useCallback`.
+- The handler runs through `useEffectEvent`, so it reads the current props and state, such as `onMessage` above, without resubscribing. Do not wrap it or `parse` in `useCallback`, and do not rebuild the subscription in a `useMemo` when they change.
 - Several components on one channel share one native subscription.
 - Handlers may be async, but publications are not queued behind them.
 - Inside a component, prefer `useChannel` to calling `useRealtimeClient().channel(name).subscribe(...)` in your own effect.
@@ -165,10 +165,23 @@ Use this to show connection or channel state, or to refetch when it changes.
 
 ```tsx
 // src/RoomHeader.tsx
+import type { ChannelState, ConnectionState } from "@priemskiyyy/simulcast";
 import {
   useChannelStatus,
   useConnectionState,
 } from "@priemskiyyy/simulcast-react";
+
+const OFFLINE_LABELS = {
+  connecting: "Connecting...",
+  disconnected: "Offline",
+} satisfies Record<Exclude<ConnectionState, "connected">, string>;
+
+const CHANNEL_LABELS = {
+  detached: "Not joined",
+  subscribing: "Joining...",
+  subscribed: "Live",
+  unsubscribed: "Unavailable",
+} satisfies Record<ChannelState, string>;
 
 type RoomHeaderProps = { roomId: string; refetch: () => Promise<unknown> };
 
@@ -183,10 +196,10 @@ export const RoomHeader = ({ roomId, refetch }: RoomHeaderProps) => {
   });
 
   if (connection !== "connected") {
-    return <p>Reconnecting...</p>;
+    return <p>{OFFLINE_LABELS[connection]}</p>;
   }
 
-  return <p>{status.state === "subscribed" ? "Live" : "Joining..."}</p>;
+  return <p>{CHANNEL_LABELS[status.state]}</p>;
 };
 ```
 
@@ -205,7 +218,7 @@ The callback is the place for a reaction to a status change; never watch the ret
 - It may be async. A throw or a rejected returned promise is rethrown in a microtask, without affecting other listeners.
 - A separate effect owns its listener, so it never runs during server rendering. The component rerenders on every change in either form, through `useSyncExternalStore`.
 
-Neither hook subscribes a channel, so `RoomHeader` alone shows `detached`.
+Every state gets its own label, checked by `satisfies Record`, so a new state fails to compile. `disconnected` means no session or a stopped provider, so it never reads as retrying, and `unsubscribed` means the provider will not resume the channel. Neither hook subscribes a channel, so `RoomHeader` alone shows "Not joined", the `detached` label.
 
 ### Pick the hook for typed events, native objects and demand
 
@@ -220,12 +233,7 @@ Use this table when a component needs more than one channel's publications.
 
 ### Render on the server and pause in React Native
 
-Use this for server-rendered applications and for React Native apps that go to the background.
-
-- The published bundle starts with `"use client"`, so server component trees can import the provider. The provider and the hooks run in client components.
-- On the server and in the first hydration render, the hooks return their idle values. `useConnectionState()` is `"disconnected"`. `useChannelStatus()` is `detached`. The native hooks are `null`. The connection starts after hydration.
-- In React Native, pause the session in the background with `session={{ enabled: appState === "active" }}`. Refetch when the app returns, because messages sent while it was inactive are not delivered.
-- Read `AppState` through `useSyncExternalStore`: subscribe with `AppState.addEventListener("change", ...)` and take the snapshot from `AppState.currentState`. Do not copy it into `useState` from an effect.
+Read [server rendering and React Native](references/server-rendering-and-react-native.md) when the application renders on the server, or runs in React Native and goes to the background. On the server and during hydration, the hooks return their idle values, and the connection starts after hydration.
 
 ## Common Mistakes
 
@@ -469,10 +477,6 @@ export const RoomBadge = () => {
 ```
 
 A component that only renders `useChannelStatus("rooms:1")` shows `detached` forever. Some mounted component needs `useChannel` or `useChannelDemand` for that name. Source: docs/hooks.md#usechannelstatus.
-
-### MEDIUM: Memoizing handlers or adding them to dependencies
-
-`useCallback` around the handler is unnecessary, and so is a `useMemo` that rebuilds the subscription when it changes. `useChannel` reads the latest handler and `parse` on each publication. Source: src/hooks/useChannel.ts.
 
 ### MEDIUM: Clearing state in an effect when the channel changes
 
