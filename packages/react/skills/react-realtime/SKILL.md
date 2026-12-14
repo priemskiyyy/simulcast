@@ -42,13 +42,16 @@ This skill builds on `@priemskiyyy/simulcast#realtime-client` (the client, sessi
 ```ts
 // src/realtime.ts
 import type { Centrifuge } from "centrifuge";
+import { z } from "zod";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import type { RegisteredNativeConnection } from "@priemskiyyy/simulcast-react";
 import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
 
+const TokenResponseSchema = z.object({ token: z.string() });
+
 const fetchConnectionToken = async () => {
   const response = await fetch("/realtime/token", { method: "POST" });
-  const { token }: { token: string } = await response.json();
+  const { token } = TokenResponseSchema.parse(await response.json());
 
   return token;
 };
@@ -79,13 +82,9 @@ import type { ReactNode } from "react";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { realtime } from "src/realtime";
 
-export const Application = ({
-  accountId,
-  children,
-}: {
-  accountId: string | null;
-  children: ReactNode;
-}) => (
+type ApplicationProps = { accountId: string | null; children: ReactNode };
+
+export const Application = ({ accountId, children }: ApplicationProps) => (
   <RealtimeProvider
     client={realtime}
     session={{ id: accountId ?? "anonymous", enabled: accountId !== null }}
@@ -111,15 +110,17 @@ import { useChannel } from "@priemskiyyy/simulcast-react";
 
 const MessageSchema = z.object({ id: z.string(), text: z.string() });
 
+type RoomMessagesProps = {
+  roomId: string;
+  isOpen: boolean;
+  onMessage: (text: string) => void;
+};
+
 export const RoomMessages = ({
   roomId,
   isOpen,
   onMessage,
-}: {
-  roomId: string;
-  isOpen: boolean;
-  onMessage: (text: string) => void;
-}) => {
+}: RoomMessagesProps) => {
   const [messages, setMessages] = useState<string[]>([]);
 
   useChannel(
@@ -153,18 +154,16 @@ import {
   useConnectionState,
 } from "@priemskiyyy/simulcast-react";
 
-export const RoomHeader = ({
-  roomId,
-  refetch,
-}: {
-  roomId: string;
-  refetch: () => Promise<unknown>;
-}) => {
+type RoomHeaderProps = { roomId: string; refetch: () => Promise<unknown> };
+
+export const RoomHeader = ({ roomId, refetch }: RoomHeaderProps) => {
   const connection = useConnectionState();
   const status = useChannelStatus(`rooms:${roomId}`, (next) => {
-    if (next.state === "subscribed" && !next.recovered) {
-      return refetch();
+    if (next.state !== "subscribed" || next.recovered) {
+      return;
     }
+
+    return refetch();
   });
 
   if (connection !== "connected") {
@@ -175,7 +174,22 @@ export const RoomHeader = ({
 };
 ```
 
-Both hooks rerender on change through `useSyncExternalStore` and never subscribe a channel: `RoomHeader` alone shows `detached`. The `onChange` callback fires on changes after the hook registers, never with the current value, and always sees current props; use the return value for what to render. A returned promise that rejects is reported like a thrown error: rethrown in a microtask, without affecting other listeners.
+Each status hook has two forms, and one call can use both:
+
+| Call                                        | Does                                           |
+| ------------------------------------------- | ---------------------------------------------- |
+| `const state = useConnectionState()`        | renders the current value                      |
+| `useConnectionState((state) => ...)`        | reacts to each later change                    |
+| `const status = useChannelStatus(name, cb)` | renders the current value and reacts, as above |
+
+The callback is the place for a reaction to a status change; never watch the returned value with `useEffect`. Its semantics, from `src/hooks/internal/useObservableValue.ts`:
+
+- It runs for changes after the hook registers it, never for the current value, so it does not fire on mount.
+- It receives the new value and reads the latest props and state through `useEffectEvent`, so it needs no `useCallback`.
+- It may be async. A throw or a rejected returned promise is rethrown in a microtask, without affecting other listeners.
+- A separate effect owns its listener, so it never runs during server rendering. The component rerenders on every change in either form, through `useSyncExternalStore`.
+
+Neither hook subscribes a channel: `RoomHeader` alone shows `detached`.
 
 ### Typed events, native objects and demand
 
@@ -188,7 +202,7 @@ Both hooks rerender on change through `useSyncExternalStore` and never subscribe
 
 ### Server rendering and React Native
 
-The published bundle starts with `"use client"`, so server component trees can import the provider, but it and the hooks run in client components. On the server and in the first hydration render, `useConnectionState()` is `"disconnected"`, `useChannelStatus()` is `detached` and the native hooks are `null`; the connection starts after hydration. In React Native, pause the session in the background with `session={{ enabled: appState === "active" }}` from `AppState`, and refetch on return: messages sent while inactive are not delivered.
+The published bundle starts with `"use client"`, so server component trees can import the provider, but it and the hooks run in client components. On the server and in the first hydration render, `useConnectionState()` is `"disconnected"`, `useChannelStatus()` is `detached` and the native hooks are `null`; the connection starts after hydration. In React Native, pause the session in the background with `session={{ enabled: appState === "active" }}`, reading `AppState` through `useSyncExternalStore` (subscribe with `AppState.addEventListener("change", ...)`, snapshot `AppState.currentState`) rather than copying it into `useState` from an effect, and refetch on return: messages sent while inactive are not delivered.
 
 ## Common Mistakes
 
@@ -202,7 +216,9 @@ import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 
-export const Application = ({ children }: { children: ReactNode }) => {
+type ApplicationProps = { children: ReactNode };
+
+export const Application = ({ children }: ApplicationProps) => {
   const realtime = new RealtimeClient({
     adapter: centrifugo({
       transport: "wss://example.com/connection/websocket",
@@ -227,6 +243,53 @@ With `session={{ enabled: isSignedIn }}`, signing in as another account keeps th
 
 `if (isOpen) useChannel(...)` breaks the rules of hooks. Pass `{ enabled: isOpen }`; the hook releases its demand while disabled. Source: src/hooks/useChannel.ts.
 
+### HIGH: Watching the hook's value with `useEffect`
+
+Wrong:
+
+```tsx
+import { useEffect } from "react";
+import { useConnectionState } from "@priemskiyyy/simulcast-react";
+
+type ReconnectNoticeProps = { refetch: () => Promise<unknown> };
+
+export const ReconnectNotice = ({ refetch }: ReconnectNoticeProps) => {
+  const connection = useConnectionState();
+
+  useEffect(() => {
+    if (connection !== "connected") {
+      return;
+    }
+
+    refetch().catch(reportError);
+  }, [connection, refetch]);
+
+  return <p>{connection}</p>;
+};
+```
+
+Correct:
+
+```tsx
+import { useConnectionState } from "@priemskiyyy/simulcast-react";
+
+type ReconnectNoticeProps = { refetch: () => Promise<unknown> };
+
+export const ReconnectNotice = ({ refetch }: ReconnectNoticeProps) => {
+  const connection = useConnectionState((state) => {
+    if (state !== "connected") {
+      return;
+    }
+
+    return refetch();
+  });
+
+  return <p>{connection}</p>;
+};
+```
+
+The effect acts a render and a commit after the change, also runs on mount, misses a state that changes and changes back before React renders, and reruns whenever `refetch` changes identity. The callback runs once per change with the latest props. A reaction for the whole application, such as logging or invalidating queries after a reconnect, subscribes once at the application entry with `realtime.connection.subscribe` (realtime-client). Source: src/hooks/internal/useObservableValue.ts.
+
 ### HIGH: Expecting `useChannelStatus` to subscribe
 
 A component that only renders `useChannelStatus("rooms:1")` shows `detached` forever. Some mounted component needs `useChannel` or `useChannelDemand` for that name. Source: docs/hooks.md#usechannelstatus.
@@ -234,6 +297,10 @@ A component that only renders `useChannelStatus("rooms:1")` shows `detached` for
 ### MEDIUM: Memoizing handlers or adding them to dependencies
 
 `useCallback` around the handler, or a `useMemo` that rebuilds the subscription when it changes, is unnecessary: `useChannel` reads the latest handler and `parse` on each publication. Source: src/hooks/useChannel.ts.
+
+### MEDIUM: Clearing state in an effect when the channel changes
+
+`useEffect(() => setMessages([]), [roomId])` renders the old room's messages once more and must list every piece of state to reset. Render the component with a key instead, `<RoomMessages key={roomId} roomId={roomId} ... />`: a new room mounts a fresh instance with empty state, and the old instance releases its channel on unmount. Source: src/hooks/useChannel.ts.
 
 ### MEDIUM: Registering something that is not the client
 
