@@ -18,7 +18,7 @@ pnpm add @priemskiyyy/simulcast @priemskiyyy/simulcast-svelte
 ```svelte
 <script lang="ts">
   import { RealtimeProvider } from "@priemskiyyy/simulcast-svelte";
-  import { realtime } from "./realtime/client";
+  import { realtime } from "./realtime";
   import Room from "./Room.svelte";
 
   let { user, roomId } = $props();
@@ -78,6 +78,8 @@ There is no `onChange` argument, and an effect that reads `current` also runs
 once on mount. To act on a change, subscribe to the status observable itself:
 
 ```ts
+import { useRealtimeClient } from "@priemskiyyy/simulcast-svelte";
+
 const client = useRealtimeClient();
 
 $effect(() => {
@@ -105,6 +107,9 @@ type is `unknown` until the client is registered:
 
 ```ts
 // src/realtime.ts
+import { RealtimeClient } from "@priemskiyyy/simulcast";
+import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
+
 export const realtime = new RealtimeClient({
   adapter: centrifugo({ transport }),
 });
@@ -117,6 +122,8 @@ declare module "@priemskiyyy/simulcast-svelte" {
 ```
 
 ```ts
+import { useNativeConnection } from "@priemskiyyy/simulcast-svelte";
+
 const centrifuge = useNativeConnection(); // ReadableBox<Centrifuge | null>
 ```
 
