@@ -28,6 +28,7 @@ development flag; the examples use Vite.
 
 ```tsx [React]
 import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 
 <RealtimeProvider client={realtime}>
   <App />
@@ -52,6 +53,7 @@ const isDevelopment = import.meta.env.DEV;
 
 ```tsx [Solid]
 import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/solid";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-solid";
 
 <RealtimeProvider client={realtime}>
   <App />
