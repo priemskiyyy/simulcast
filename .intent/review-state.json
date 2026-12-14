@@ -3,78 +3,78 @@
   "baseline": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
   "items": {
     "skill:packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": {
-      "fingerprint": "200e381cbf521244ae59c332b466ee2521514860a57c3e30e814b1ff5e784757",
+      "fingerprint": "3313cf0d48657d8fcd4bb5fd7a47dc42879c7e6fe79313b650d8fdded8e35bc1",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "91a6f18273ddc407208976de2a21d7d240dcefea924a98820b2eb48daee51c6a",
+        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "902e3e334851324ff756681664f0199c9cec5633a2860ed88fd2d66f00172051",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240"
       },
-      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
-      "outcome": "updated",
-      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
+        "Changed: packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": {
-      "fingerprint": "e6200d49ad7e85a9620722b43464c913d3286bf646488c702364a998f93883e1",
+      "fingerprint": "c0e6d504b6e6df97ec8221d42eb6ca8706d14b347957e65c7bd4851472f6a69b",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
-        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "2a4b39d771a33cff09175966f872cf0a0bc190168185299a9798383aa4880593",
+        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
         "packages/adapters/centrifugo/src/centrifugo.ts": "c61f24f14e1fed085e88328e633f54656e6826231f1dd6300dc0ca41b655f354",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "fa6e2b80a29673fad3fb8945e2bbb29d2608df46afb62c5f779b23ba9acaec58",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "27af4f08c6ab75d09914ca2aaf97ca81edced1be38645381312d2fdb38d31a24"
       },
-      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
-      "outcome": "updated",
-      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
+        "Changed: packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/adapters/pusher/skills/pusher-adapter/SKILL.md": {
-      "fingerprint": "d31ddbb89502ddbde08c55b47e693501cad46876cf70f1ee12171510f12ea2ae",
+      "fingerprint": "8747a8e2dd9fd5c77673c397a0fd91007fb3bdca9818ab232f33b86a200a1af6",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "334df14c18e092ff30c1e1c16be8867aa306b3aef6280a59e7633d61855bb1e9",
+        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
         "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf"
       },
-      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
-      "outcome": "updated",
-      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/adapters/pusher/skills/pusher-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
+        "Changed: packages/adapters/pusher/skills/pusher-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/adapters/websocket/skills/websocket-adapter/SKILL.md": {
-      "fingerprint": "e0887f2751ac13a0b9db032163c3f754e36790b0c51ad13a081681c99d79829f",
+      "fingerprint": "9836dc3800ab95ca641eebd3750bb199a3d5fb2c352ea281541fb146d13e489e",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "d80941a4e1f44c351ebc836846c32d30e3eba247647f60b696ddac1337885d11",
+        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "e100447117a47bb84c02d1a54f538d13ad7c7f44f7d03d86df0defac6900cdcb",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5"
       },
-      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
-      "outcome": "updated",
-      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "Changed: packages/adapters/websocket/skills/websocket-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
+        "Changed: packages/adapters/websocket/skills/websocket-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
-      "fingerprint": "ff0deb84d7ceb575a06c9f5d769d0f51733e3af04e97721180438576667cea6c",
+      "fingerprint": "aba46108c1e99a80ccd0d65a4dd69319d66861cb6efcb5f201fd6d0cc16fe4ba",
       "snapshot": {
         "docs/codegen.md": "1f99647651b02bcf11a0abd4810b23b75cad6320b8e23f3e9038f823d8f3844f",
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "30c8768c02158b7150c4ead0a627641ce9048e7f0853abe0e1faf89d2c547807",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "089bc08f457ad5f15d4df193c89f58af278bc0f31fd9b75b7b8f3810901b3576",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -83,34 +83,32 @@
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
         "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/codegen.md, docs/typed-events.md"
+        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "f40819bd209814731cd0ec6afaf04da07c4eab66ba45babea0a2b592a05ba688",
+      "fingerprint": "4e0c4d878df1e3081ecb5bd69c378d82d1a0a1750457cd0188f3ff71f6b7c7f3",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
-        "packages/core/skills/migrate-to-simulcast/SKILL.md": "ee2715f1d5d687c867322d5e74360399fecf6e3181022c3a0e44b51cfc593e2a",
+        "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/hooks.md, docs/recipes.md"
+        "Changed: packages/core/skills/migrate-to-simulcast/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "5cba1dcaf3143919c09dd866a217c3c1f94efe1efbfa3061727fc9552c430c6b",
+      "fingerprint": "cbe498a4b8f1256331c62649a2f96eeea417e1597dbed03cf01316447aea97cc",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
@@ -119,62 +117,59 @@
         "packages/adapters/phoenix/src/phoenix.ts": "63213bf3728d2cc8b4e08367401cac923a57232fe1db8d8977bb00db29bc2820",
         "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
         "packages/adapters/supabase/src/supabase.ts": "e7a5615eebfd81f3a49b5e5220feb7a4d435ef4a78214302bf0c05cfd8a663a3",
-        "packages/core/skills/presence-and-native-apis/SKILL.md": "ebc9389a48a4fc888e4ab6e4ea89d7b3aa36bcb660118c17b83d53d90ac99a22",
+        "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
         "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/hooks.md, docs/recipes.md"
+        "Changed: packages/core/skills/presence-and-native-apis/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
-      "fingerprint": "33412b6c7d31eedb215ca5dc8090b6ce3993e964be7388a134fae352030ab410",
+      "fingerprint": "4ca9de2126957409649534587a2b98c94a6ece930d15d608b89b59547b5b5cbd",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
         "docs/internals/architecture.md": "b217f5d817aa69325ff9077c4546851d792e0d878f79301de3223101946c1aa4",
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
-        "packages/core/skills/realtime-client/SKILL.md": "663506508fc0c1eb3fb2f3a6d8dea9f11eab3e649cf9f7c843fbd1d75ce6e22a",
+        "packages/core/skills/realtime-client/SKILL.md": "6dfe99ab8c6c0387ae77ea3504eb18ecc42d0236790f00aa7e9c24fcb96e403d",
         "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/sessions.md"
+        "Changed: packages/core/skills/realtime-client/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/core/skills/test-realtime/SKILL.md": {
-      "fingerprint": "7f118c2119466aae8525a1795f70ed04d64fff4aee8cbc1ab6233131f845a29c",
+      "fingerprint": "207b1fc5b521ec63d16b98186841e767d10483eca2f798db37e9ad8d17dd86af",
       "snapshot": {
         "docs/integration-testing.md": "a56a07e970ef1114bf730594bcc365f0cffae4c4948c6a3dd4159906f3026c64",
         "docs/testing.md": "a3e4453ffb395a3bd50644992896e0c9f8198c61683b2a97ad68cc30aa37689b",
-        "packages/core/skills/test-realtime/SKILL.md": "f0f43a6155c21c5dc9a907a8bdb4b3dc03e2bd1b35e285c176d8f3f1768c9b82",
+        "packages/core/skills/test-realtime/SKILL.md": "be91bbf7ec4c26c1bbae68d31ec1169b54527c3c904d0a471a0416c6a90ae2fa",
         "packages/core/src/mock/createMockAdapter.ts": "2f9e492bf11b93ae0f44d6e4a0eb59ad6a974f50189daeab24ac53e1eca1ba38"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/testing.md"
+        "Changed: packages/core/skills/test-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/core/skills/typed-events/SKILL.md": {
-      "fingerprint": "4ba2b68ae7e9bd0ef17071fe947623f8fb230726831ee3ac24b797d2c0f6b3a8",
+      "fingerprint": "2145f9b9104eec35c7df3e32b13613bdd6af46f933f74d5bb029884a4ce32d9a",
       "snapshot": {
         "docs/parsing.md": "8400152443388630bfc7b158684af8b322ec25801a9bf61e75bfc1bc2ea67e7f",
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
-        "packages/core/skills/typed-events/SKILL.md": "1c7f87827893114cd2c4144613bc0f9eef15aa60d63612e40768d5e54d14518d",
+        "packages/core/skills/typed-events/SKILL.md": "d6b8d61c039a2c6792b244f1112dcf2b86551a320c5d2c8819f49bf5623b2d35",
         "packages/core/skills/typed-events/references/outside-components.md": "56f13f0fe19d25494bc84be971e7f538abf0f2675b1394c16edc4ef3c8b72117",
         "packages/core/skills/typed-events/references/wire-formats.md": "076e3a9e4f30160447ccd128bbe9ad63bf11eb8dc4ed994380014d2f9973191d",
         "packages/core/src/types/ChannelEventConfiguration.ts": "f2be6c7ce14263828faf61384a0794f15c2bafcba14d1e89115ffc15377c3d0c",
@@ -182,20 +177,19 @@
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/typed-events.md"
+        "Changed: packages/core/skills/typed-events/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "8f6b7602bcd0aa136f859fa2b270a2eacbb233cfe1d7a7fc6bb304e5c4d835b3",
+      "fingerprint": "bfa24b9a111a258acd136cc12b29dcebd0684952123dd861109ed8372cf068ba",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/writing-an-adapter.md": "5ba61fddb4d3edf03ffa1c613780f02e9e9078ea70c9040c7deb3c3538cddcbd",
-        "packages/core/skills/write-adapter/SKILL.md": "221f36242580b7ce3eb4ca47b3a65c11d3bdc46da2ed01a0083fc850a2a83aa5",
+        "packages/core/skills/write-adapter/SKILL.md": "19c74df30ba11f492310236320c4c3d3a4d3fc702dd2886fce3d8df6215fafa6",
         "packages/core/src/testing/testRealtimeAdapter.ts": "a2c9f85f8d5be0bae028ba6ad5774e0c209d597379adad2349c491de6d600e95",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
         "packages/core/src/types/AdapterSubscription.ts": "202a5860de59f56c00c4690edccb82d6d36d4ea09ee3097b4b58b2009a961769",
@@ -203,20 +197,19 @@
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/writing-an-adapter.md"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/devtools/skills/realtime-devtools/SKILL.md": {
-      "fingerprint": "eceb3c5b4b3abdf2b3f1c3bc1b655421f8ee84dee36c0927f7c7f82cbca8c541",
+      "fingerprint": "c80ec021d440aa2549f2483c8034dc8a3d12db526b8369345b1e61ab99859f64",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/devtools.md": "400dbf2096b7324186a956c83f635aaf21d84fd02eba65358dda26263a092033",
-        "packages/devtools/skills/realtime-devtools/SKILL.md": "e78a1eaf9b5990050bfb199eaada44e6f5a6c9805f7c37276fda2be1e2a04169",
+        "packages/devtools/skills/realtime-devtools/SKILL.md": "1e15cd8b6073f501935e5c09d3cab7ce168e99dc76fc5be442d72a4e889c13cf",
         "packages/devtools/src/SimulcastDevtools.ts": "1c82edec5e661137f727648d52849fcfd875723e69e5b65f61b7a9ec1fc1c287",
         "packages/devtools/src/SimulcastDevtoolsPanel.ts": "6f27a0ac4a685f7020eafc338125abeea7210a0671380598d0c905e8693fe31a",
         "packages/devtools/src/react.ts": "99aa01bf84e3a9a3a2679c233abf0b97b0876208bb9b8ae9f88308d56de077e0",
@@ -224,22 +217,21 @@
         "packages/devtools/src/svelte.ts": "1ac1034208c3e87740536219afba12174604f725a9d4a864b9349912d0777006",
         "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
-      "outcome": "updated",
-      "reason": "Every connection and channel state gets its own label or diagnosis step, checked by satisfies Record; React server rendering and React Native notes moved to a reference; doc examples gained the imports the snippet verifier needs",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/devtools.md, packages/devtools/skills/realtime-devtools/SKILL.md"
+        "Changed: packages/devtools/skills/realtime-devtools/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/react/skills/react-realtime/SKILL.md": {
-      "fingerprint": "32e49acd224907089310f4955d86cf7e4ff67b631981027312d7c725d704134f",
+      "fingerprint": "c31b44613014dd7005e67f900bad7610fd6231546f6240fa2165b5fa0200077f",
       "snapshot": {
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
-        "packages/react/skills/react-realtime/SKILL.md": "b39f561bde49dc8c8c4c74e16f7748e7dd0121ce3c01d163e0ddd0c54cccf7de",
+        "packages/react/skills/react-realtime/SKILL.md": "d5eaf32315feeedff66f30370cd4794faf0f89865c85b61ff0a9ea0c304a9836",
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
@@ -250,20 +242,19 @@
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
-      "outcome": "updated",
-      "reason": "Every connection and channel state gets its own label or diagnosis step, checked by satisfies Record; React server rendering and React Native notes moved to a reference; doc examples gained the imports the snippet verifier needs",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/hooks.md, docs/sessions.md, packages/react/skills/react-realtime/SKILL.md, packages/react/skills/react-realtime/references/server-rendering-and-react-native.md"
+        "Changed: packages/react/skills/react-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/solid/skills/solid-realtime/SKILL.md": {
-      "fingerprint": "b15df4f98738e213d610add543e74fac2c3676a53f8d13f69e8dc775e17ac087",
+      "fingerprint": "a09f0676b1daed213244f8dcc6487614196401a12f266596fada7bb545559c81",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/solid.md": "7d1eeab22bec90a4631f419e6dab37fc723538d64a6eda0cd93882b759ae86ac",
-        "packages/solid/skills/solid-realtime/SKILL.md": "d2dc868221840732202354193bcf168a89f3f9c537b92983d71222800b28767a",
+        "packages/solid/skills/solid-realtime/SKILL.md": "cecd775b59d3ae30cf485b1233942d3705fe03b7901bfe8639107df65e6ab8ff",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "af6fa1efdda1c9d2add13279edba104e5d8057b3237e37beed6732b9964d3fc6",
         "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
@@ -271,20 +262,19 @@
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
-      "outcome": "updated",
-      "reason": "Every connection and channel state gets its own label or diagnosis step, checked by satisfies Record; React server rendering and React Native notes moved to a reference; doc examples gained the imports the snippet verifier needs",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/sessions.md, docs/solid.md, packages/solid/skills/solid-realtime/SKILL.md"
+        "Changed: packages/solid/skills/solid-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/svelte/skills/svelte-realtime/SKILL.md": {
-      "fingerprint": "c18b749e735b213279ae766a6a7c6da2b8e1c26c6a129f06efd648ceebaa04b1",
+      "fingerprint": "d8a5c1eb453cebffe74ee30d5a20582451584bfb5323637c8daace6f0585028c",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/svelte.md": "6a86c3b1c6019f39085e258aae3afdf5cad0ba2e28425d19335eb6f068795bc0",
-        "packages/svelte/skills/svelte-realtime/SKILL.md": "c45ac84802191a686a1c5f44267f2ce1e7eaba3b8c02b84a370629c08b66854e",
+        "packages/svelte/skills/svelte-realtime/SKILL.md": "8b4626e479850f902ff1af8310caece23f768d2453e224957c2196dbec406bad",
         "packages/svelte/src/components/RealtimeProvider.svelte": "016d4397607434d4464492f59346a0c437c62705492095919cec53e157460a46",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
@@ -292,20 +282,19 @@
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/sessions.md, docs/svelte.md"
+        "Changed: packages/svelte/skills/svelte-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "skill:packages/vue/skills/vue-realtime/SKILL.md": {
-      "fingerprint": "af0d3db93510e509109402881f1e7f0d9d2e329929d7363dd5670797bc542dc4",
+      "fingerprint": "8484ef9eeb4653dabb54eed8a10f286b48afa8c875500fb65dec6c6c130cef12",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/vue.md": "80f5fcfc660ff357895ec66ced0d35de78d7c14d2c9e8289eed8c1e055056a6d",
-        "packages/vue/skills/vue-realtime/SKILL.md": "4e3abf276946b1e28b4e2bd5607bfb9b8447368828272871dfb6783df47e60ca",
+        "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
         "packages/vue/src/components/RealtimeProvider.ts": "ed459095c37f65ab40873e949c3ecbf5717f15473bac10d62b307d00b7eedf33",
         "packages/vue/src/composables/internal/useObservableValue.ts": "4577e04613cd88a032726283c32a3079bfd4fc4396d9a1b7a0cf9686a54cf5b9",
         "packages/vue/src/composables/useChannel.ts": "0df3376d1d8b0901274f23791c2e9db4d8530ec6e2bcc9f6379fd2e2e80866b1",
@@ -313,16 +302,15 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
       "outcome": "no-change",
-      "reason": "Doc examples gained imports, no-check markers on signatures and fragments, and props instead of undeclared accessors so the snippet verifier compiles them; the guidance they back is unchanged",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: docs/sessions.md, docs/vue.md"
+        "Changed: packages/vue/skills/vue-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "2c2b4e7ab357f5eeca3d7e049fe482f1db7e3cf3ddd7b164a4ce7bf331797cf9",
+      "fingerprint": "eeeb308c4aff0b2654bfd9573845f1bebe9c3844d10d0bfa942d1f1e79b21b4a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
@@ -347,27 +335,27 @@
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
         "docs/vue.md": "80f5fcfc660ff357895ec66ced0d35de78d7c14d2c9e8289eed8c1e055056a6d",
         "docs/writing-an-adapter.md": "5ba61fddb4d3edf03ffa1c613780f02e9e9078ea70c9040c7deb3c3538cddcbd",
-        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "91a6f18273ddc407208976de2a21d7d240dcefea924a98820b2eb48daee51c6a",
+        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "902e3e334851324ff756681664f0199c9cec5633a2860ed88fd2d66f00172051",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240",
-        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "2a4b39d771a33cff09175966f872cf0a0bc190168185299a9798383aa4880593",
+        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
         "packages/adapters/centrifugo/src/centrifugo.ts": "c61f24f14e1fed085e88328e633f54656e6826231f1dd6300dc0ca41b655f354",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "fa6e2b80a29673fad3fb8945e2bbb29d2608df46afb62c5f779b23ba9acaec58",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "27af4f08c6ab75d09914ca2aaf97ca81edced1be38645381312d2fdb38d31a24",
         "packages/adapters/phoenix/src/phoenix.ts": "63213bf3728d2cc8b4e08367401cac923a57232fe1db8d8977bb00db29bc2820",
-        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "334df14c18e092ff30c1e1c16be8867aa306b3aef6280a59e7633d61855bb1e9",
+        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
         "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf",
         "packages/adapters/supabase/src/supabase.ts": "e7a5615eebfd81f3a49b5e5220feb7a4d435ef4a78214302bf0c05cfd8a663a3",
-        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "d80941a4e1f44c351ebc836846c32d30e3eba247647f60b696ddac1337885d11",
+        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "e100447117a47bb84c02d1a54f538d13ad7c7f44f7d03d86df0defac6900cdcb",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "30c8768c02158b7150c4ead0a627641ce9048e7f0853abe0e1faf89d2c547807",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "089bc08f457ad5f15d4df193c89f58af278bc0f31fd9b75b7b8f3810901b3576",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -375,15 +363,15 @@
         "packages/codegen/src/utils/readEventMap.ts": "497629305ee1df9397dda799de871e2ed65168f3e25a794cd06af7433bd10417",
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
         "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a",
-        "packages/core/skills/migrate-to-simulcast/SKILL.md": "ee2715f1d5d687c867322d5e74360399fecf6e3181022c3a0e44b51cfc593e2a",
-        "packages/core/skills/presence-and-native-apis/SKILL.md": "ebc9389a48a4fc888e4ab6e4ea89d7b3aa36bcb660118c17b83d53d90ac99a22",
+        "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
+        "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
-        "packages/core/skills/realtime-client/SKILL.md": "663506508fc0c1eb3fb2f3a6d8dea9f11eab3e649cf9f7c843fbd1d75ce6e22a",
-        "packages/core/skills/test-realtime/SKILL.md": "f0f43a6155c21c5dc9a907a8bdb4b3dc03e2bd1b35e285c176d8f3f1768c9b82",
-        "packages/core/skills/typed-events/SKILL.md": "1c7f87827893114cd2c4144613bc0f9eef15aa60d63612e40768d5e54d14518d",
+        "packages/core/skills/realtime-client/SKILL.md": "6dfe99ab8c6c0387ae77ea3504eb18ecc42d0236790f00aa7e9c24fcb96e403d",
+        "packages/core/skills/test-realtime/SKILL.md": "be91bbf7ec4c26c1bbae68d31ec1169b54527c3c904d0a471a0416c6a90ae2fa",
+        "packages/core/skills/typed-events/SKILL.md": "d6b8d61c039a2c6792b244f1112dcf2b86551a320c5d2c8819f49bf5623b2d35",
         "packages/core/skills/typed-events/references/outside-components.md": "56f13f0fe19d25494bc84be971e7f538abf0f2675b1394c16edc4ef3c8b72117",
         "packages/core/skills/typed-events/references/wire-formats.md": "076e3a9e4f30160447ccd128bbe9ad63bf11eb8dc4ed994380014d2f9973191d",
-        "packages/core/skills/write-adapter/SKILL.md": "221f36242580b7ce3eb4ca47b3a65c11d3bdc46da2ed01a0083fc850a2a83aa5",
+        "packages/core/skills/write-adapter/SKILL.md": "19c74df30ba11f492310236320c4c3d3a4d3fc702dd2886fce3d8df6215fafa6",
         "packages/core/src/mock/createMockAdapter.ts": "2f9e492bf11b93ae0f44d6e4a0eb59ad6a974f50189daeab24ac53e1eca1ba38",
         "packages/core/src/testing/testRealtimeAdapter.ts": "a2c9f85f8d5be0bae028ba6ad5774e0c209d597379adad2349c491de6d600e95",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
@@ -398,14 +386,14 @@
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6",
-        "packages/devtools/skills/realtime-devtools/SKILL.md": "e78a1eaf9b5990050bfb199eaada44e6f5a6c9805f7c37276fda2be1e2a04169",
+        "packages/devtools/skills/realtime-devtools/SKILL.md": "1e15cd8b6073f501935e5c09d3cab7ce168e99dc76fc5be442d72a4e889c13cf",
         "packages/devtools/src/SimulcastDevtools.ts": "1c82edec5e661137f727648d52849fcfd875723e69e5b65f61b7a9ec1fc1c287",
         "packages/devtools/src/SimulcastDevtoolsPanel.ts": "6f27a0ac4a685f7020eafc338125abeea7210a0671380598d0c905e8693fe31a",
         "packages/devtools/src/react.ts": "99aa01bf84e3a9a3a2679c233abf0b97b0876208bb9b8ae9f88308d56de077e0",
         "packages/devtools/src/simulcastDevtoolsPlugin.ts": "0cdaf44000c98832930d5dd2a743efbacedf6b7cfdfb3393d5037413fbfcc139",
         "packages/devtools/src/svelte.ts": "1ac1034208c3e87740536219afba12174604f725a9d4a864b9349912d0777006",
         "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1",
-        "packages/react/skills/react-realtime/SKILL.md": "b39f561bde49dc8c8c4c74e16f7748e7dd0121ce3c01d163e0ddd0c54cccf7de",
+        "packages/react/skills/react-realtime/SKILL.md": "d5eaf32315feeedff66f30370cd4794faf0f89865c85b61ff0a9ea0c304a9836",
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
@@ -415,21 +403,21 @@
         "packages/react/src/hooks/useChannelStatus.ts": "d7f5b03a056eaf3d89bca7b736893dfdcc16ad6912e22c041cbdf03535ddf86a",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342",
-        "packages/solid/skills/solid-realtime/SKILL.md": "d2dc868221840732202354193bcf168a89f3f9c537b92983d71222800b28767a",
+        "packages/solid/skills/solid-realtime/SKILL.md": "cecd775b59d3ae30cf485b1233942d3705fe03b7901bfe8639107df65e6ab8ff",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "af6fa1efdda1c9d2add13279edba104e5d8057b3237e37beed6732b9964d3fc6",
         "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
         "packages/solid/src/primitives/useChannelStatus.ts": "c5eed321f3f4adeb5bbb3ee7da7bf947c3bad553612ad6c23e772128c1ad9ef8",
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec",
-        "packages/svelte/skills/svelte-realtime/SKILL.md": "c45ac84802191a686a1c5f44267f2ce1e7eaba3b8c02b84a370629c08b66854e",
+        "packages/svelte/skills/svelte-realtime/SKILL.md": "8b4626e479850f902ff1af8310caece23f768d2453e224957c2196dbec406bad",
         "packages/svelte/src/components/RealtimeProvider.svelte": "016d4397607434d4464492f59346a0c437c62705492095919cec53e157460a46",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
         "packages/svelte/src/utilities/useChannel.svelte.ts": "15dc5c5b9fb04d94f5cc9151e0f8b24a2ed35886417cf5928831ca690ee35ea6",
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6",
-        "packages/vue/skills/vue-realtime/SKILL.md": "4e3abf276946b1e28b4e2bd5607bfb9b8447368828272871dfb6783df47e60ca",
+        "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
         "packages/vue/src/components/RealtimeProvider.ts": "ed459095c37f65ab40873e949c3ecbf5717f15473bac10d62b307d00b7eedf33",
         "packages/vue/src/composables/internal/useObservableValue.ts": "4577e04613cd88a032726283c32a3079bfd4fc4396d9a1b7a0cf9686a54cf5b9",
         "packages/vue/src/composables/useChannel.ts": "0df3376d1d8b0901274f23791c2e9db4d8530ec6e2bcc9f6379fd2e2e80866b1",
@@ -437,12 +425,11 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
-      "outcome": "updated",
-      "reason": "Every connection and channel state gets its own label or diagnosis step, checked by satisfies Record; React server rendering and React Native notes moved to a reference; doc examples gained the imports the snippet verifier needs",
+      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "outcome": "no-change",
+      "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: _artifacts/skill_tree.yaml, docs/codegen.md, docs/devtools.md, docs/hooks.md, docs/recipes.md, docs/sessions.md, docs/solid.md, docs/svelte.md, docs/testing.md, docs/typed-events.md, docs/vue.md, docs/writing-an-adapter.md, packages/devtools/skills/realtime-devtools/SKILL.md, packages/react/skills/react-realtime/SKILL.md, packages/react/skills/react-realtime/references/server-rendering-and-react-native.md, packages/solid/skills/solid-realtime/SKILL.md"
+        "Changed: packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md, packages/adapters/pusher/skills/pusher-adapter/SKILL.md, packages/adapters/websocket/skills/websocket-adapter/SKILL.md, packages/codegen/skills/generate-event-hooks/SKILL.md, packages/core/skills/migrate-to-simulcast/SKILL.md, packages/core/skills/presence-and-native-apis/SKILL.md, packages/core/skills/realtime-client/SKILL.md, packages/core/skills/test-realtime/SKILL.md, packages/core/skills/typed-events/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/realtime-devtools/SKILL.md, packages/react/skills/react-realtime/SKILL.md, packages/solid/skills/solid-realtime/SKILL.md, packages/svelte/skills/svelte-realtime/SKILL.md, packages/vue/skills/vue-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
       ]
     },
     "source:packages/adapters/pusher/README.md": {

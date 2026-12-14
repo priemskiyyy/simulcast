@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the lifecycle of one RealtimeClient: who owns the session, how channel demand opens and releases one shared native subscription, how code observes state through subscriptions without creating demand, and how failures, reconnects and gaps surface."
   type: core
   library: "@priemskiyyy/simulcast"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/utils/RealtimeClient.ts
   - src/utils/RealtimeChannels.ts

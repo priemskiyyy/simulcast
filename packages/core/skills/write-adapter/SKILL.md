@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to write an adapter that only translates one provider onto the contract, leaving deduplication, fan-out, stale-callback protection and the detached state to the core, and how to prove it with the shared conformance suite."
   type: core
   library: "@priemskiyyy/simulcast"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/utils/createRealtimeAdapter.ts
   - src/types/RealtimeAdapter.ts

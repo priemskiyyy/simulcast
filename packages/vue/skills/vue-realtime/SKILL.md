@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the Vue binding's model: the provider owns the session, composables called in setup own their channel demand until unmount, channels follow refs or getters, and state arrives as readonly refs to watch."
   type: framework
   library: "@priemskiyyy/simulcast-vue"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
   framework: vue
 sources:
   - src/components/RealtimeProvider.ts

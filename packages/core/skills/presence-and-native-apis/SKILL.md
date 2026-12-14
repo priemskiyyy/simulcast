@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to reach the provider's own client and subscription through Simulcast for presence and other provider features, keeping one connection, one subscription per channel and Simulcast's session lifecycle, instead of creating SDK objects beside it."
   type: core
   library: "@priemskiyyy/simulcast"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/types/RealtimeChannel.ts
   - src/utils/RealtimeChannels.ts

@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach how to describe a custom multiplexed WebSocket protocol to the adapter, which then owns reconnects, resubscription and routing, and where the adapter's guarantees stop: no acknowledgements, no send queue, no replay."
   type: core
   library: "@priemskiyyy/simulcast-websocket"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/websocket.ts
   - src/types/WebSocketAdapterOptions.ts

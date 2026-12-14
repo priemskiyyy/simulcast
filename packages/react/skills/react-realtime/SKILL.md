@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the React binding's ownership model: one provider owns the session, hooks own their channel demand, and callbacks always see current props, so components subscribe declaratively and never manage connections, cleanup or memoization themselves."
   type: framework
   library: "@priemskiyyy/simulcast-react"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
   framework: react
 sources:
   - src/context/RealtimeProvider.tsx

@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to wire the event map and dispatcher into codegen, keep generated hooks in sync through check in CI, and fix the event-map shapes codegen rejects, without hand-editing its output."
   type: core
   library: "@priemskiyyy/simulcast-codegen"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/generateHooks.ts
   - src/commands/codegenCommand.ts

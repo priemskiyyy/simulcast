@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach deterministic tests that drive the real runtime and bindings through the mock adapter, so subscriptions, parsing, state and cleanup are exercised instead of mocked away."
   type: core
   library: "@priemskiyyy/simulcast"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/mock/createMockAdapter.ts
   - priemskiyyy/simulcast:docs/testing.md

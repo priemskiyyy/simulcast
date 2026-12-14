@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach how to turn untyped publication data into checked, typed payloads at the channel boundary, and how to route several event types on one channel through an event map, so handlers never trust a generic or cast."
   type: core
   library: "@priemskiyyy/simulcast"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/utils/createChannelEventMatcher.ts
   - src/utils/internal/decodeProviderEvent.ts

@@ -12,7 +12,7 @@ metadata:
   purpose: "Teach the BroadcastChannel adapter's mapping and the posting rules that decide which tabs and objects receive a message, so cross-tab sync works without a server and without silent misses."
   type: core
   library: "@priemskiyyy/simulcast-broadcast-channel"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/broadcastChannel.ts
   - src/types/BroadcastChannelAdapterOptions.ts

@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the Svelte binding's model: the provider owns the session, utilities called during component initialisation hold their channel demand until the component is destroyed, channels follow getters, and state arrives as boxes read through current."
   type: framework
   library: "@priemskiyyy/simulcast-svelte"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
   framework: svelte
 sources:
   - src/components/RealtimeProvider.svelte

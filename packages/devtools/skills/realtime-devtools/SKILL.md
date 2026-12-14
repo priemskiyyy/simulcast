@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach how to mount the inspector without changing the application's realtime behavior, and how to read it to locate a missing message: demand, channel state, connection and parsing."
   type: core
   library: "@priemskiyyy/simulcast-devtools"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/SimulcastDevtools.ts
   - src/SimulcastDevtoolsPanel.ts

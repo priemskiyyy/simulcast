@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach an incremental migration that hands subscription ownership, sessions and cleanup to Simulcast without losing provider features, and a provider switch that changes configuration and payload decoding but not consumers."
   type: lifecycle
   library: "@priemskiyyy/simulcast"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/utils/RealtimeClient.ts
   - priemskiyyy/simulcast:docs/recipes.md

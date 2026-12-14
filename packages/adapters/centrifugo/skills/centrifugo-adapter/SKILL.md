@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the Centrifugo adapter's mapping: which centrifuge-js options it passes through, how tokens refresh, what publications and statuses carry, and which Centrifugo features stay on the native client."
   type: core
   library: "@priemskiyyy/simulcast-centrifugo"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/centrifugo.ts
   - src/types/CentrifugoAdapterOptions.ts

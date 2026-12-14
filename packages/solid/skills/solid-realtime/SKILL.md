@@ -11,7 +11,7 @@ metadata:
   purpose: "Teach the Solid binding's model: the provider owns the session, primitives called under a component's owner hold their channel demand until it is disposed, channels follow accessors, and state arrives as accessors to track."
   type: framework
   library: "@priemskiyyy/simulcast-solid"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
   framework: solid
 sources:
   - src/components/RealtimeProvider.ts

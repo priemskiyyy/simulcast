@@ -10,7 +10,7 @@ metadata:
   purpose: "Teach the Pusher adapter's mapping: options passed to pusher-js, how events, subscription results and reconnects reach Simulcast, and which Pusher features stay on the native channel without breaking Simulcast's ownership of it."
   type: core
   library: "@priemskiyyy/simulcast-pusher"
-  library_version: "0.4.0"
+  library_version: "0.4.1"
 sources:
   - src/pusher.ts
   - src/types/PusherAdapterOptions.ts
