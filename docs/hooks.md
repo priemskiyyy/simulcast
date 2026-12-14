@@ -23,7 +23,7 @@ queued behind their completion.
 
 ## useChannel
 
-```ts
+```ts no-check
 useChannel<TData = unknown>(
   channel: string,
   onEvent: PublicationHandler<TData>,
@@ -34,6 +34,8 @@ useChannel<TData = unknown>(
 Subscribes to a channel and receives its publications.
 
 ```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+
 useChannel("rooms:demo", (message, publication) => {
   console.log(message, publication.event);
 });
@@ -51,7 +53,7 @@ at runtime. Supplying both requires them to agree.
 
 ## useChannelStatus
 
-```ts
+```ts no-check
 useChannelStatus(
   channel: string,
   onChange?: (status: ChannelStatus) => void | Promise<unknown>,
@@ -84,7 +86,7 @@ nothing, one whose recovery failed, and one with no recovery to offer. See
 
 ## useConnectionState
 
-```ts
+```ts no-check
 useConnectionState(
   onChange?: (state: ConnectionState) => void | Promise<unknown>,
 ): "disconnected" | "connecting" | "connected"
@@ -95,7 +97,7 @@ includes reconnect attempts the provider makes on its own.
 
 ## useNativeConnection
 
-```ts
+```ts no-check
 useNativeConnection(): TNative | null
 ```
 
@@ -105,12 +107,14 @@ releases it. The type is `unknown` until you [register the client](#type-the-cli
 then it follows the adapter:
 
 ```tsx
+import { useNativeConnection } from "@priemskiyyy/simulcast-react";
+
 const centrifuge = useNativeConnection(); // Centrifuge | null once registered
 ```
 
 ## useChannelDemand
 
-```ts
+```ts no-check
 useChannelDemand(
   channel: string,
   options?: Pick<UseChannelOptions, "enabled">,
@@ -124,6 +128,11 @@ subscription through [`useNativeChannel`](#usenativechannel) but reads nothing
 through Simulcast:
 
 ```tsx
+import {
+  useChannelDemand,
+  useNativeChannel,
+} from "@priemskiyyy/simulcast-react";
+
 useChannelDemand("rooms:demo");
 const subscription = useNativeChannel("rooms:demo");
 ```
@@ -134,7 +143,7 @@ already calls `useChannel` needs nothing extra.
 
 ## useNativeChannel
 
-```ts
+```ts no-check
 useNativeChannel(channel: string): TNativeSubscription | null
 ```
 
@@ -148,6 +157,12 @@ observes pairs it with [`useChannelDemand`](#usechanneldemand) to keep the
 channel open:
 
 ```tsx
+import { useEffect } from "react";
+import {
+  useChannelDemand,
+  useNativeChannel,
+} from "@priemskiyyy/simulcast-react";
+
 const subscription = useNativeChannel("rooms:demo");
 
 useChannelDemand("rooms:demo");
@@ -177,6 +192,9 @@ adapter it carries. Augment `Register` next to the client to tell it:
 
 ```ts
 // src/realtime.ts
+import { RealtimeClient } from "@priemskiyyy/simulcast";
+import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
+
 export const realtime = new RealtimeClient({
   adapter: centrifugo({ transport }),
 });
@@ -209,7 +227,7 @@ keeps `unknown`.
 
 ## useRealtimeClient
 
-```ts
+```ts no-check
 useRealtimeClient(): RealtimeClient
 ```
 
@@ -219,6 +237,9 @@ The provider's client. Use `channel` and `native` for imperative access, and
 ## createChannelEventHooks
 
 ```ts
+import { createChannelEventHooks } from "@priemskiyyy/simulcast-react";
+import type { Events } from "src/realtime/Events";
+
 const { useChannelEvent } = createChannelEventHooks<Events>({ decode });
 ```
 

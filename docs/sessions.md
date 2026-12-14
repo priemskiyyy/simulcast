@@ -9,7 +9,7 @@ holds at most one session at a time.
 
 ## In React
 
-```tsx
+```tsx no-check
 <RealtimeProvider client={realtime} session={{ id: accountId, enabled: isAuthenticated }}>
 ```
 
@@ -41,6 +41,8 @@ Adapters capture their configuration when they are created, so a token callback
 should read the current credentials when it runs rather than close over a value:
 
 ```ts
+import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
+
 centrifugo({
   transport,
   options: { getToken: () => fetchConnectionToken() },
@@ -57,6 +59,8 @@ the current one to the provider. Both replace the connection cleanly.
 `enabled` flag, which affects only that consumer:
 
 ```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+
 useChannel("rooms:demo", onMessage, { enabled: isRoomOpen });
 ```
 

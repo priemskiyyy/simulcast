@@ -31,6 +31,8 @@ When the publication carries the full record, update the cache directly and
 skip the round trip:
 
 ```tsx
+import { useChannel } from "@priemskiyyy/simulcast-react";
+
 useChannel<Message>(
   `rooms:${roomId}`,
   (message) => {
@@ -52,6 +54,8 @@ it was away. `recovered` tells you whether the provider replayed them, so a
 refetch only runs when there is a gap left to fill:
 
 ```tsx
+import { useChannelStatus } from "@priemskiyyy/simulcast-react";
+
 useChannelStatus(`rooms:${roomId}`, (status) => {
   if (status.state !== "subscribed" || status.recovered) {
     return;
@@ -72,6 +76,8 @@ map next to your DTO types and export the hook from the same module that owns th
 decoder, so codegen and hand-written calls share one source of truth:
 
 ```ts
+import { createChannelEventHooks } from "@priemskiyyy/simulcast-react";
+
 export const { useChannelEvent } = createChannelEventHooks<Events>();
 ```
 
@@ -80,7 +86,7 @@ export const { useChannelEvent } = createChannelEventHooks<Events>();
 Two clients can run side by side. Each provider owns its own session, and hooks
 resolve the nearest one, so a component belongs to exactly one client:
 
-```tsx
+```tsx no-check
 <RealtimeProvider client={pusherRealtime}>
   <LegacyFeature />
   <RealtimeProvider client={centrifugoRealtime}>
@@ -109,6 +115,9 @@ declare module "@priemskiyyy/simulcast-react" {
 before a provider-specific call:
 
 ```ts
+import { Centrifuge } from "centrifuge";
+import { useNativeConnection } from "@priemskiyyy/simulcast-react";
+
 const native = useNativeConnection();
 
 if (native instanceof Centrifuge) {
@@ -127,6 +136,8 @@ through `useNativeConnection()`, typed once you [register the client](hooks.md#t
 and guard against `null` while no session is active:
 
 ```tsx
+import { useNativeConnection } from "@priemskiyyy/simulcast-react";
+
 const client = useNativeConnection(); // Centrifuge | null
 
 const send = async (text: string) => {

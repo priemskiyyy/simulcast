@@ -50,6 +50,8 @@ decoded JSON payload can carry it instead. A decoder receives the whole publicat
 returns an event name and payload, or `null` to ignore it:
 
 ```ts
+import { createChannelEventHooks } from "@priemskiyyy/simulcast-react";
+
 export const { useChannelEvent } = createChannelEventHooks<Events>({
   decode: ({ data }) => {
     if (typeof data !== "object" || data === null) {
