@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "baseline": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+  "baseline": "07c23cf97481a2c5b0f2583236c42462276fc57f",
   "items": {
     "skill:packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": {
       "fingerprint": "3313cf0d48657d8fcd4bb5fd7a47dc42879c7e6fe79313b650d8fdded8e35bc1",
@@ -10,7 +10,7 @@
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -28,7 +28,7 @@
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "fa6e2b80a29673fad3fb8945e2bbb29d2608df46afb62c5f779b23ba9acaec58",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "27af4f08c6ab75d09914ca2aaf97ca81edced1be38645381312d2fdb38d31a24"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -45,7 +45,7 @@
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -62,7 +62,7 @@
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -83,7 +83,7 @@
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
         "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -100,7 +100,7 @@
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -123,7 +123,7 @@
         "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -142,7 +142,7 @@
         "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -157,7 +157,7 @@
         "packages/core/skills/test-realtime/SKILL.md": "be91bbf7ec4c26c1bbae68d31ec1169b54527c3c904d0a471a0416c6a90ae2fa",
         "packages/core/src/mock/createMockAdapter.ts": "2f9e492bf11b93ae0f44d6e4a0eb59ad6a974f50189daeab24ac53e1eca1ba38"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -177,7 +177,7 @@
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -197,7 +197,7 @@
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -217,7 +217,7 @@
         "packages/devtools/src/svelte.ts": "1ac1034208c3e87740536219afba12174604f725a9d4a864b9349912d0777006",
         "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -242,7 +242,7 @@
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -262,7 +262,7 @@
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -282,7 +282,7 @@
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -302,7 +302,7 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -425,7 +425,7 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "836377894a324e5bc6b2a62616d47a95c4c78b62",
+      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
       "outcome": "no-change",
       "reason": "Frontmatter only: library_version now names the version the skill ships in",
       "evidence": [
@@ -461,7 +461,7 @@
       "snapshot": {
         ".github/workflows/docs.test.yml": "0ca95b645d8877bc827392f383aa006ac1d475c562497ffb123e471983ac6347"
       },
-      "head": "2f26e1f37bf37ce2862fd6d633574001b955e0d8",
+      "head": "0af1643919fb67a8bada9dd9cba7c45665c62984",
       "outcome": "no-change",
       "reason": "CI trigger only: the docs workflow also runs on pushes to main",
       "evidence": [
@@ -642,7 +642,7 @@
       "snapshot": {
         "vitest.config.ts": "500a12eeaecfce48354734fd51ce8daa14d50c803ebf8bfe634f6e10113451b0"
       },
-      "head": "400fb0e7f8d33cb6672130245f43af7ae54123c1",
+      "head": "fc21b3d997fbed3fa1424dc4508e69ae7818c3d7",
       "outcome": "no-change",
       "reason": "Test configuration only: the devtools project inlines the TanStack shell so it renders with the deduplicated React",
       "evidence": [
@@ -654,7 +654,7 @@
       "snapshot": {
         "CHANGELOG.md": "400c7f66fdb0846ea0809e282555392b0cd4405e1e53bfb87ff1767fac4ca307"
       },
-      "head": "97119d2fdf098825f216072e694bc3c9705e3de4",
+      "head": "4c8f0681ecf8c67f02e788f6c454a7328e53bc84",
       "outcome": "no-change",
       "reason": "Release preparation: versions and changelog only",
       "evidence": [
