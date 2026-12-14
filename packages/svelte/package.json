@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/simulcast-svelte",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Svelte bindings for simulcast: a provider component that owns the realtime session and rune-based utilities for shared channel subscriptions, typed events, channel status, and connection state.",
   "type": "module",
   "license": "MIT",

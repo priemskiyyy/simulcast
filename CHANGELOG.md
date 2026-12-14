@@ -1,5 +1,56 @@
 # Changelog
 
+## @priemskiyyy/simulcast 0.4.1 - 2026-12-14
+
+- Ships the `realtime-client`, `typed-events`, `presence-and-native-apis`, `write-adapter`, `test-realtime` and `migrate-to-simulcast` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
+
+## @priemskiyyy/simulcast-react 0.4.1 - 2026-12-14
+
+- Ships the `react-realtime` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-vue 0.4.1 - 2026-12-14
+
+- Ships the `vue-realtime` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-solid 0.4.1 - 2026-12-14
+
+- Ships the `solid-realtime` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-svelte 0.4.1 - 2026-12-14
+
+- Ships the `svelte-realtime` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-centrifugo 0.4.1 - 2026-12-14
+
+- Ships the `centrifugo-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-pusher 0.4.1 - 2026-12-14
+
+- Ships the `pusher-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-websocket 0.4.1 - 2026-12-14
+
+- Ships the `websocket-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-broadcast-channel 0.4.1 - 2026-12-14
+
+- Ships the `broadcast-channel-adapter` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-devtools 0.4.1 - 2026-12-14
+
+- `simulcastDevtoolsPlugin({ client, maxEvents })` from `@priemskiyyy/simulcast-devtools/react` adds the inspector to `TanStackDevtools` from `@tanstack/react-devtools`. The shell usually renders outside `RealtimeProvider`, so the plugin takes the client. The inspector renders in the plugin's pane, follows the shell's light or dark theme, and unmounts when the tab closes.
+- `simulcastDevtoolsPlugin` from the package root does the same for `TanStackDevtoolsCore` in any framework.
+- A plugin created again for the same client, as TanStack Devtools does on every render or configuration change, reuses that client's panel and its recorded timeline instead of mounting a second panel. A plugin for another client rendered into the same pane replaces the previous inspector.
+- `SimulcastDevtoolsPanel` from `@priemskiyyy/simulcast-devtools/react` embeds the inspector for the nearest `RealtimeProvider` without the launcher, close, dock, or resize controls, filling its parent. It takes `maxEvents` and an optional `theme` of `"light"` or `"dark"`, follows the system colour scheme without one, and follows the provider's client after mount.
+- `SimulcastDevtoolsPanel` from the package root mounts the same embedded inspector into an element of your own with `mount(container, { theme })`. Mounting into the same container again only applies the theme, and another container moves the panel. `unmount()` stops recording and keeps the recorded events for the next mount; `setClient` and `setMaxEvents` work as on `SimulcastDevtools`.
+- New types: `SimulcastDevtoolsPanelOptions` and `DevtoolsTheme` from the package root, and `SimulcastDevtoolsPanelProps` from `@priemskiyyy/simulcast-devtools/react`.
+- Ships the `realtime-devtools` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
+## @priemskiyyy/simulcast-codegen 0.4.1 - 2026-12-14
+
+- Declares `effect` as `^3.22.6` instead of exactly `3.22.2`. npm now installs one copy of Effect shared with `@effect/cli` and `@effect/platform-node`. With the exact pin, consumers got two copies, and the `simulcast-codegen` CLI printed "Executing an Effect versioned ... with a Runtime of version ..." warnings.
+- Ships the `generate-event-hooks` agent skill. `npx @tanstack/intent@latest install` adds guidance to load it to an agent config file.
+
 ## @priemskiyyy/simulcast 0.4.0 - 2026-09-17
 
 - A channel handle exposes `native`, the adapter's subscription for that channel, or `null` while none exists. Observing it registers as a passive consumer, so it never creates demand.
