@@ -5,8 +5,8 @@ description: "Use when adding realtime updates to a Solid or SolidStart
   component and its session prop, useChannel with a value or accessor
   channel, parse and an accessor enabled option, accessors from
   useChannelStatus, useConnectionState, useNativeConnection and
-  useNativeChannel, tracking them in createEffect instead of an onChange
-  callback, useChannelDemand, createChannelEventHooks, registering the client
+  useNativeChannel, subscribing to status changes in createEffect instead of
+  an onChange callback, useChannelDemand, createChannelEventHooks, registering the client
   type, why a plain props string never resubscribes, and ownership rules for
   primitives."
 metadata:
@@ -66,9 +66,9 @@ import type { ParentProps } from "solid-js";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-solid";
 import { realtime } from "src/realtime";
 
-export const Application = (
-  props: ParentProps<{ accountId: string | null }>,
-) => (
+type ApplicationProps = ParentProps<{ accountId: string | null }>;
+
+export const Application = (props: ApplicationProps) => (
   <RealtimeProvider
     client={realtime}
     session={{
@@ -96,7 +96,9 @@ import { useChannel } from "@priemskiyyy/simulcast-solid";
 
 const MessageSchema = z.object({ id: z.string(), text: z.string() });
 
-export const RoomMessages = (props: { roomId: string; isOpen: boolean }) => {
+type RoomMessagesProps = { roomId: string; isOpen: boolean };
+
+export const RoomMessages = (props: RoomMessagesProps) => {
   const [messages, setMessages] = createSignal<string[]>([]);
 
   useChannel(
@@ -113,40 +115,44 @@ export const RoomMessages = (props: { roomId: string; isOpen: boolean }) => {
 
 An accessor channel resubscribes when its value changes, and only then: names are memoized, so an accessor that recomputes to the same string keeps the subscription. A plain string is fixed for the owner's lifetime. `enabled` takes a boolean or an accessor. The handler is a plain function; it reads props and signals when it runs, so it needs no wrapping. It must return nothing or a promise, and a Solid setter returns its value, so call setters in a block body. The subscription is released when the owning component or root is disposed. Several components on one channel share one native subscription.
 
-### Track status in an effect instead of an `onChange` callback
+### Subscribe to status changes instead of tracking the accessor
 
 ```tsx
 // src/RoomHeader.tsx
 /** @jsxImportSource solid-js */
-import { createEffect, on } from "solid-js";
-import type { ChannelStatus } from "@priemskiyyy/simulcast";
+import { createEffect, onCleanup } from "solid-js";
 import {
   useChannelDemand,
   useChannelStatus,
   useConnectionState,
+  useRealtimeClient,
 } from "@priemskiyyy/simulcast-solid";
 
-export const RoomHeader = (props: {
-  roomId: string;
-  refetch: () => Promise<unknown>;
-}) => {
+type RoomHeaderProps = { roomId: string; refetch: () => Promise<unknown> };
+
+export const RoomHeader = (props: RoomHeaderProps) => {
   const channel = () => `rooms:${props.roomId}`;
+  const client = useRealtimeClient();
   const connection = useConnectionState();
   const status = useChannelStatus(channel);
 
   useChannelDemand(channel);
 
-  createEffect(
-    on(
-      status,
-      (next: ChannelStatus) => {
-        if (next.state === "subscribed" && !next.recovered) {
-          props.refetch().catch(reportError);
+  createEffect(() => {
+    const channelStatus = client().channel(channel()).status;
+
+    onCleanup(
+      channelStatus.subscribe(() => {
+        const { state, recovered } = channelStatus.get();
+
+        if (state !== "subscribed" || recovered) {
+          return;
         }
-      },
-      { defer: true },
-    ),
-  );
+
+        props.refetch().catch(reportError);
+      }),
+    );
+  });
 
   return (
     <p>{connection() === "connected" ? status().state : "Reconnecting..."}</p>
@@ -154,7 +160,7 @@ export const RoomHeader = (props: {
 };
 ```
 
-`useChannelStatus`, `useConnectionState`, `useNativeConnection` and `useNativeChannel` return accessors: call them in JSX, `createMemo` or `createEffect`. None of them subscribes a channel; `useChannelDemand` above keeps it open while the header is mounted. A component that already calls `useChannel` for the name needs no demand.
+`useChannelStatus`, `useConnectionState`, `useNativeConnection` and `useNativeChannel` return accessors for rendering: call them in JSX or `createMemo`. To act on a change, subscribe to the observable itself, as above. The effect tracks only the client and the channel name, so it resubscribes when the room changes, and `onCleanup` unsubscribes on disposal; it never runs on the server. The listener runs on every change and never with the current value, so it does not fire on mount. None of these subscribes a channel; `useChannelDemand` above keeps it open while the header is mounted. A component that already calls `useChannel` for the name needs no demand.
 
 ### Typed events and native objects
 
@@ -177,10 +183,9 @@ Wrong:
 /** @jsxImportSource solid-js */
 import { useChannel } from "@priemskiyyy/simulcast-solid";
 
-export const RoomFeed = (props: {
-  roomId: string;
-  onText: (text: string) => void;
-}) => {
+type RoomFeedProps = { roomId: string; onText: (text: string) => void };
+
+export const RoomFeed = (props: RoomFeedProps) => {
   useChannel(`rooms:${props.roomId}`, (message: { text: string }) =>
     props.onText(message.text),
   );
@@ -197,7 +202,7 @@ The provider is found through Solid context, so a primitive called in a module, 
 
 ### HIGH: Reading an accessor once
 
-`const { state } = useChannelStatus(channel)()` in the component body captures one value. Call the accessor where you need it: JSX, `createMemo` or `createEffect`. Source: src/primitives/internal/useObservableValue.ts.
+`const { state } = useChannelStatus(channel)()` in the component body captures one value. Call the accessor where you render it: JSX or `createMemo`. Source: src/primitives/internal/useObservableValue.ts.
 
 ### HIGH: Expecting `useChannelStatus` to subscribe
 
@@ -209,11 +214,11 @@ Context only reaches the provider's children, so a primitive in the same compone
 
 ### MEDIUM: Looking for `onChange`
 
-The Solid primitives take no `onChange` argument, unlike React's. Track the accessor with `createEffect(on(status, ...))`. An effect also runs once with the current value; pass `{ defer: true }` to `on` to react only to changes. Source: docs/solid.md#primitives.
+The Solid primitives take no `onChange` argument, unlike React's, and tracking the accessor in `createEffect` is not a substitute: the effect also runs once with the current value, reacts one step after the change, and sees only the last value of a batch. Subscribe to `client().channel(name).status` inside `createEffect` and release it with `onCleanup`, as in "Subscribe to status changes instead of tracking the accessor". Source: docs/solid.md#primitives.
 
 ## Completion
 
 - One `RealtimeProvider` near the root with `session.id` and `session.enabled` wired to authentication.
 - Every channel argument that depends on props or signals is an accessor; switching rooms moves the subscription (devtools shows the old channel released).
-- Status and native accessors are called in tracked scopes, never read once into a variable.
+- Status and native accessors are called in JSX or `createMemo`, never read once into a variable; reactions subscribe to the status observable.
 - `REGISTRATION_APPLIED` compiles.
