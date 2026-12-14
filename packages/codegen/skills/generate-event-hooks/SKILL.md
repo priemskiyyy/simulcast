@@ -100,7 +100,9 @@ Every command takes `--config path/to/realtime.config.json`. `output` receives o
 import { useState } from "react";
 import { useMemberJoined, useMessageCreated } from "src/hooks/generated";
 
-export const RoomFeed = ({ roomId }: { roomId: string }) => {
+type RoomFeedProps = { roomId: string };
+
+export const RoomFeed = ({ roomId }: RoomFeedProps) => {
   const [lines, setLines] = useState<string[]>([]);
 
   useMessageCreated(`rooms:${roomId}`, (message) => {
