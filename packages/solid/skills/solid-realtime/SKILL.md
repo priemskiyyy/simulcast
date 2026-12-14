@@ -137,12 +137,25 @@ Use this to refetch, log or notify when a channel's status changes.
 // src/RoomHeader.tsx
 /** @jsxImportSource solid-js */
 import { createEffect, onCleanup } from "solid-js";
+import type { ChannelState, ConnectionState } from "@priemskiyyy/simulcast";
 import {
   useChannelDemand,
   useChannelStatus,
   useConnectionState,
   useRealtimeClient,
 } from "@priemskiyyy/simulcast-solid";
+
+const OFFLINE_LABELS = {
+  connecting: "Connecting...",
+  disconnected: "Offline",
+} satisfies Record<Exclude<ConnectionState, "connected">, string>;
+
+const CHANNEL_LABELS = {
+  detached: "Not joined",
+  subscribing: "Joining...",
+  subscribed: "Live",
+  unsubscribed: "Unavailable",
+} satisfies Record<ChannelState, string>;
 
 type RoomHeaderProps = { roomId: string; refetch: () => Promise<unknown> };
 
@@ -170,9 +183,17 @@ export const RoomHeader = (props: RoomHeaderProps) => {
     );
   });
 
-  return (
-    <p>{connection() === "connected" ? status().state : "Reconnecting..."}</p>
-  );
+  const label = () => {
+    const state = connection();
+
+    if (state === "connected") {
+      return CHANNEL_LABELS[status().state];
+    }
+
+    return OFFLINE_LABELS[state];
+  };
+
+  return <p>{label()}</p>;
 };
 ```
 
@@ -186,6 +207,8 @@ These primitives return accessors for rendering, to call in JSX or `createMemo`:
 | `useNativeChannel`    | the native subscription of a channel |
 
 To act on a change, subscribe to the observable itself, as above.
+
+`label` gives every state its own text, checked by `satisfies Record`, so a new state fails to compile. It is an accessor, so it follows both primitives; an `if` in the component body would run once. `disconnected` means no session or a stopped provider, so it never reads as retrying, and `unsubscribed` means the provider will not resume the channel.
 
 - The effect tracks only the client and the channel name, so it resubscribes when the room changes. `onCleanup` unsubscribes on disposal, and the effect never runs on the server.
 - The listener runs on every change and never with the current value, so it does not fire on mount.
