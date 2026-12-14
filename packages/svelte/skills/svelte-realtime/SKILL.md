@@ -5,7 +5,8 @@ description: "Use when adding realtime updates to a Svelte 5 or SvelteKit
   component and its session prop, useChannel with a value or getter channel,
   parse and a getter enabled option, boxes read through current from
   useChannelStatus, useConnectionState, useNativeConnection and
-  useNativeChannel, reacting in $effect instead of an onChange callback,
+  useNativeChannel, subscribing to status changes instead of an onChange
+  callback,
   useChannelDemand, createChannelEventHooks, registering the client type,
   why a plain props string never resubscribes, and calling utilities during
   component initialisation."
@@ -60,13 +61,15 @@ export const REGISTRATION_APPLIED: [RegisteredNativeConnection] extends [
 ```
 
 ```svelte
+<!-- src/lib/Application.svelte -->
 <script lang="ts">
   import type { Snippet } from "svelte";
   import { RealtimeProvider } from "@priemskiyyy/simulcast-svelte";
   import { realtime } from "$lib/realtime";
 
-  let { accountId, children }: { accountId: string | null; children: Snippet } =
-    $props();
+  type ApplicationProps = { accountId: string | null; children: Snippet };
+
+  let { accountId, children }: ApplicationProps = $props();
 </script>
 
 <RealtimeProvider
@@ -104,7 +107,7 @@ export const useRoomMessages = (
   roomId: () => string,
   isOpen: () => boolean,
 ) => {
-  let messages = $state<string[]>([]);
+  const messages = $state<string[]>([]);
 
   useChannel(
     () => `rooms:${roomId()}`,
@@ -123,10 +126,13 @@ export const useRoomMessages = (
 ```
 
 ```svelte
+<!-- src/lib/RoomView.svelte -->
 <script lang="ts">
   import { useRoomMessages } from "$lib/roomMessages.svelte";
 
-  let { roomId, isOpen }: { roomId: string; isOpen: boolean } = $props();
+  type RoomViewProps = { roomId: string; isOpen: boolean };
+
+  let { roomId, isOpen }: RoomViewProps = $props();
 
   const messages = useRoomMessages(
     () => roomId,
@@ -139,32 +145,35 @@ export const useRoomMessages = (
 
 Call utilities while the component initialises, in its `<script>` or in a helper it calls there; a helper that uses runes lives in a `.svelte.ts` file. A getter channel resubscribes when its value changes, and only then; a plain string is fixed for the component's lifetime. `enabled` takes a boolean or a getter. The handler is a plain function; it reads props and state when it runs, so it needs no wrapping. The subscription is released when the component is destroyed. Several components on one channel share one native subscription.
 
-### React to status in `$effect` instead of an `onChange` callback
+### Subscribe to status changes instead of reading `.current` in `$effect`
 
 ```ts
 // src/lib/refetchAfterGap.svelte.ts
-import type { ChannelStatus } from "@priemskiyyy/simulcast";
-import { useChannelStatus } from "@priemskiyyy/simulcast-svelte";
+import { useRealtimeClient } from "@priemskiyyy/simulcast-svelte";
 
 export const useRefetchAfterGap = (
   channel: () => string,
   refetch: () => Promise<unknown>,
 ) => {
-  const status = useChannelStatus(channel);
+  const client = useRealtimeClient();
 
   $effect(() => {
-    const { state, recovered }: ChannelStatus = status.current;
+    const status = client.current.channel(channel()).status;
 
-    if (state === "subscribed" && !recovered) {
+    return status.subscribe(() => {
+      const { state, recovered } = status.get();
+
+      if (state !== "subscribed" || recovered) {
+        return;
+      }
+
       refetch().catch(reportError);
-    }
+    });
   });
-
-  return status;
 };
 ```
 
-`useChannelStatus`, `useConnectionState`, `useNativeConnection` and `useNativeChannel` return boxes: read `.current` in templates, `$derived` and `$effect`, the same shape as `MediaQuery` from `svelte/reactivity`. `$effect` also runs once with the current value. None of them subscribes a channel, so pair `useRefetchAfterGap` with `useChannel` or `useChannelDemand` for the same name.
+`useChannelStatus`, `useConnectionState`, `useNativeConnection` and `useNativeChannel` return boxes for rendering: read `.current` in templates and `$derived`, the same shape as `MediaQuery` from `svelte/reactivity`. To act on a change, subscribe to the observable itself, as above: the `$effect` tracks only the client and the channel name, returns the unsubscribe as its teardown and never runs during server rendering. The listener runs on every change and never with the current value, so it does not fire on mount. None of these subscribes a channel, so pair `useRefetchAfterGap` with `useChannel` or `useChannelDemand` for the same name.
 
 ### Typed events, native objects and devtools
 
@@ -201,7 +210,11 @@ The provider is found through `getContext`, which Svelte only allows while a com
 
 ### HIGH: Destructuring `.current` once
 
-`const { state } = status.current` at the top of a script captures one value. Read `status.current` in the template, `$derived` or `$effect`. Source: src/utilities/internal/useObservableValue.svelte.ts.
+`const { state } = status.current` at the top of a script captures one value. Read `status.current` in the template or `$derived`. Source: src/utilities/internal/useObservableValue.svelte.ts.
+
+### MEDIUM: Acting on `status.current` in `$effect`
+
+An effect that reads `status.current` and refetches runs once on mount with the current value and reacts a tick after the change. Subscribe to `client.current.channel(name).status` inside `$effect`, as in "Subscribe to status changes instead of reading `.current` in `$effect`". Source: docs/svelte.md#utilities.
 
 ### HIGH: Expecting `useChannelStatus` to subscribe
 
@@ -215,5 +228,5 @@ A component that only shows `useChannelStatus("rooms:1").current` sees `detached
 
 - One `RealtimeProvider` near the root with `session.id` and `session.enabled` wired to authentication.
 - Every channel argument that depends on props or state is a getter; switching rooms moves the subscription (devtools shows the old channel released).
-- Status and native boxes are read through `.current` in reactive scopes.
+- Status and native boxes are read through `.current` in templates and `$derived`; reactions subscribe to the status observable.
 - `REGISTRATION_APPLIED` compiles.
