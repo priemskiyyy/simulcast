@@ -10,7 +10,7 @@ channel state. The adapter creates native resources and forwards their events.
 
 ## The contract
 
-```ts
+```ts no-check
 type RealtimeAdapter<TNativeConnection, TNativePublication, TNativeSubscription> = {
   name: string;
   connect: (observer: AdapterConnectionObserver) => AdapterConnection<...>;
@@ -70,7 +70,16 @@ disposed connection. Explicit generics are required, since the publication type
 cannot be inferred from how a callback parameter is used.
 
 ```ts
+// src/provider.ts
+import { Client } from "provider-sdk";
+import type {
+  Channel,
+  Message,
+  ProviderOptions,
+  ProviderState,
+} from "provider-sdk";
 import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
+import { CONNECTION_STATES } from "src/utils/constants/connectionStates";
 
 export const provider = (options: ProviderOptions) =>
   createRealtimeAdapter<Client, Message, Channel>({

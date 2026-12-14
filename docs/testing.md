@@ -113,6 +113,8 @@ provider that fails while creating a resource; the runtime rolls back and the
 mock records nothing.
 
 ```ts
+import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
+
 const { adapter } = createMockAdapter({
   onConnect: (connection) => connection.observer.state("connecting"),
   onSubscribe: (subscription) => subscription.observer.state("subscribing"),
@@ -125,6 +127,8 @@ Every recorded connection and subscription carries a `disposeCount`, so tests
 can assert that unmounting released exactly what it created:
 
 ```ts
+import { expect } from "vitest";
+
 unmount();
 expect(connections[0]?.disposeCount).toBe(1);
 expect(connections[0]?.subscriptions.every((s) => s.disposeCount === 1)).toBe(
