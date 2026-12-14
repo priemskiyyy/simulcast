@@ -1,15 +1,12 @@
 ---
 name: svelte-realtime
 description: "Use when adding realtime updates to a Svelte 5 or SvelteKit
-  application with @priemskiyyy/simulcast-svelte: the RealtimeProvider
-  component and its session prop, useChannel with a value or getter channel,
-  parse and a getter enabled option, boxes read through current from
-  useChannelStatus, useConnectionState, useNativeConnection and
-  useNativeChannel, subscribing to status changes instead of an onChange
-  callback,
-  useChannelDemand, createChannelEventHooks, registering the client type,
-  why a plain props string never resubscribes, and calling utilities during
-  component initialisation."
+  application with @priemskiyyy/simulcast-svelte: mounting RealtimeProvider,
+  reconnecting on sign-in or account switch, subscribing to a channel that
+  follows props, showing connection and channel status, refetching when a
+  status changes, reaching the native client, typing every utility through
+  Register, and calling utilities during component initialisation. Not for
+  code outside components, such as stores (realtime-client)."
 metadata:
   purpose: "Teach the Svelte binding's model: the provider owns the session, utilities called during component initialisation hold their channel demand until the component is destroyed, channels follow getters, and state arrives as boxes read through current."
   type: framework
@@ -32,7 +29,16 @@ requires:
 
 # Realtime in Svelte
 
-This skill builds on `@priemskiyyy/simulcast#realtime-client` (the client, sessions and channel status) and `@priemskiyyy/simulcast#typed-events` (parsers and event maps). `@priemskiyyy/simulcast-svelte` is built on runes and needs Svelte 5.
+This skill builds on `@priemskiyyy/simulcast#realtime-client`, which covers the client, sessions and channel status, and on `@priemskiyyy/simulcast#typed-events`, which covers parsers and event maps. `@priemskiyyy/simulcast-svelte` is built on runes and needs Svelte 5.
+
+## Rules
+
+- Mount one `RealtimeProvider` near the root and wire its `session` to authentication (Setup).
+- Call utilities while a component below the provider initialises, never in `onMount`, a handler or after an `await` ("Subscribe with a getter channel").
+- Pass a channel that depends on props or state as a getter ("Subscribe with a getter channel").
+- Read boxes through `.current` in templates and `$derived` ("Subscribe to status changes instead of reading the box").
+- React to a status change by subscribing to the status observable in `$effect`, not by reading `.current` there ("Subscribe to status changes instead of reading the box").
+- Pair status and native utilities with `useChannel` or `useChannelDemand` (Common Mistakes).
 
 ## Setup
 
@@ -80,11 +86,15 @@ export const REGISTRATION_APPLIED: [RegisteredNativeConnection] extends [
 </RealtimeProvider>
 ```
 
-The provider connects in an effect, so server rendering opens nothing, and releases the session when it is destroyed. Changing `session.id` replaces the connection; `session.enabled: false` releases it; both are derived by value, so a new object with the same values does nothing. The registration types every utility; a registration that names anything but a `RealtimeClient` falls back to `unknown`, which `REGISTRATION_APPLIED`, naming the adapter's native client, turns into a compile error.
+- The provider connects in an effect, so server rendering opens nothing. It releases the session when it is destroyed.
+- Changing `session.id` replaces the connection, and `session.enabled: false` releases it. Both are derived by value, so a new object with the same values does nothing.
+- The registration types every utility. A registration that names anything but a `RealtimeClient` falls back to `unknown`. `REGISTRATION_APPLIED` names the adapter's native client and turns that into a compile error.
 
 ## Core Patterns
 
 ### Subscribe with a getter channel
+
+Use this for every component that renders publications.
 
 ```ts
 // src/lib/roomMessages.svelte.ts
@@ -143,9 +153,14 @@ export const useRoomMessages = (
 <p>{messages.current.length} messages</p>
 ```
 
-Call utilities while the component initialises, in its `<script>` or in a helper it calls there; a helper that uses runes lives in a `.svelte.ts` file. A getter channel resubscribes when its value changes, and only then; a plain string is fixed for the component's lifetime. `enabled` takes a boolean or a getter. The handler is a plain function; it reads props and state when it runs, so it needs no wrapping. The subscription is released when the component is destroyed. Several components on one channel share one native subscription.
+- Call utilities while the component initialises, in its `<script>` or in a helper it calls there. A helper that uses runes lives in a `.svelte.ts` file.
+- A getter channel resubscribes when its value changes, and only then; a plain string is fixed for the component's lifetime. `enabled` takes a boolean or a getter.
+- The handler is a plain function that reads props and state when it runs, so it needs no wrapping.
+- The subscription is released when the component is destroyed. Several components on one channel share one native subscription.
 
-### Subscribe to status changes instead of reading `.current` in `$effect`
+### Subscribe to status changes instead of reading the box
+
+Use this to refetch, log or notify when a channel's status changes.
 
 ```ts
 // src/lib/refetchAfterGap.svelte.ts
@@ -173,18 +188,34 @@ export const useRefetchAfterGap = (
 };
 ```
 
-`useChannelStatus`, `useConnectionState`, `useNativeConnection` and `useNativeChannel` return boxes for rendering: read `.current` in templates and `$derived`, the same shape as `MediaQuery` from `svelte/reactivity`. To act on a change, subscribe to the observable itself, as above: the `$effect` tracks only the client and the channel name, returns the unsubscribe as its teardown and never runs during server rendering. The listener runs on every change and never with the current value, so it does not fire on mount. None of these subscribes a channel, so pair `useRefetchAfterGap` with `useChannel` or `useChannelDemand` for the same name.
+These utilities return boxes for rendering:
 
-### Typed events, native objects and devtools
+| Utility               | Follows                              |
+| --------------------- | ------------------------------------ |
+| `useChannelStatus`    | the channel's status                 |
+| `useConnectionState`  | the connection state                 |
+| `useNativeConnection` | the native client of the session     |
+| `useNativeChannel`    | the native subscription of a channel |
+
+Read `.current` in templates and `$derived`. The boxes have the same shape as `MediaQuery` from `svelte/reactivity`.
+
+- To act on a change, subscribe to the observable itself, as above. The `$effect` tracks only the client and the channel name, returns the unsubscribe as its teardown and never runs during server rendering.
+- The listener runs on every change and never with the current value, so it does not fire on mount.
+- None of these utilities subscribes a channel, so pair `useRefetchAfterGap` with `useChannel` or `useChannelDemand` for the same name.
+
+### Pick the utility for typed events, native objects and devtools
+
+Use this table when a component needs more than one channel's publications.
 
 | Need                                         | Utility                                                                                 |
 | -------------------------------------------- | --------------------------------------------------------------------------------------- |
 | Several event types on one channel           | `createChannelEventHooks<Events>()` in a module (typed-events)                          |
-| The provider's client: publish, RPC, history | `useNativeConnection()`, `null` while no session is active                              |
+| The provider's client: publish, RPC, history | `useNativeConnection()`, which is `null` while no session is active                     |
 | The provider's subscription: presence        | `useNativeChannel(channel)` with `useChannelDemand(channel)` (presence-and-native-apis) |
 | The client itself, imperatively              | `useRealtimeClient()`, a box                                                            |
 
-Code generation targets Svelte with `"runtime": "@priemskiyyy/simulcast-svelte"` (generate-event-hooks). The devtools attachment, `createDevtools` from `@priemskiyyy/simulcast-devtools/svelte`, uses `{@attach}` and needs Svelte 5.29 or later (realtime-devtools).
+- Code generation targets Svelte with `"runtime": "@priemskiyyy/simulcast-svelte"` (generate-event-hooks).
+- The devtools attachment, `createDevtools` from `@priemskiyyy/simulcast-devtools/svelte`, uses `{@attach}` and needs Svelte 5.29 or later (realtime-devtools).
 
 ## Common Mistakes
 
@@ -195,38 +226,134 @@ Wrong:
 ```ts
 import { useChannel } from "@priemskiyyy/simulcast-svelte";
 
-export const useRoomFeed = (roomId: string, onText: (text: string) => void) => {
-  useChannel(`rooms:${roomId}`, (message: { text: string }) =>
-    onText(message.text),
+export const useRoomFeed = (roomId: string, onPublication: () => void) => {
+  useChannel(`rooms:${roomId}`, () => onPublication());
+};
+```
+
+Correct:
+
+```ts
+import { useChannel } from "@priemskiyyy/simulcast-svelte";
+
+export const useRoomFeed = (
+  roomId: () => string,
+  onPublication: () => void,
+) => {
+  useChannel(
+    () => `rooms:${roomId()}`,
+    () => onPublication(),
   );
 };
 ```
 
-The string is built once, so the first room's subscription stays when `roomId` changes. The same happens with a props value written straight into a component's script. Pass `` () => `rooms:${roomId}` ``. Source: src/utilities/useChannel.svelte.ts.
+The string is built once, so the first room's subscription stays when `roomId` changes. The same happens with a props value written straight into a component's script. Pass a getter such as `` () => `rooms:${roomId}` ``. Source: src/utilities/useChannel.svelte.ts.
 
 ### HIGH: Calling utilities after initialisation
 
-The provider is found through `getContext`, which Svelte only allows while a component initialises. Calling a utility in `onMount`, an event handler, after an `await` or in a module fails; for code outside components, use `realtime.channel(name).subscribe` and keep its cleanup (realtime-client). Source: src/utilities/useRealtimeClient.ts.
+Wrong:
+
+```ts
+import { onMount } from "svelte";
+import { useChannel } from "@priemskiyyy/simulcast-svelte";
+
+export const useRoomFeed = (onPublication: () => void) => {
+  onMount(() => {
+    useChannel("rooms:1", () => onPublication());
+  });
+};
+```
+
+Correct:
+
+```ts
+import { useChannel } from "@priemskiyyy/simulcast-svelte";
+
+export const useRoomFeed = (onPublication: () => void) => {
+  useChannel("rooms:1", () => onPublication());
+};
+```
+
+The provider is found through `getContext`, which Svelte only allows while a component initialises. Calling a utility in `onMount`, an event handler, after an `await` or in a module fails. For code outside components, use `realtime.channel(name).subscribe` and keep its cleanup (realtime-client). Source: src/utilities/useRealtimeClient.ts.
 
 ### HIGH: Destructuring `.current` once
 
-`const { state } = status.current` at the top of a script captures one value. Read `status.current` in the template or `$derived`. Source: src/utilities/internal/useObservableValue.svelte.ts.
+Wrong:
 
-### MEDIUM: Acting on `status.current` in `$effect`
+```svelte
+<!-- src/lib/RoomState.svelte -->
+<script lang="ts">
+  import {
+    useChannelDemand,
+    useChannelStatus,
+  } from "@priemskiyyy/simulcast-svelte";
 
-An effect that reads `status.current` and refetches runs once on mount with the current value and reacts a tick after the change. Subscribe to `client.current.channel(name).status` inside `$effect`, as in "Subscribe to status changes instead of reading `.current` in `$effect`". Source: docs/svelte.md#utilities.
+  const { state } = useChannelStatus("rooms:1").current;
+
+  useChannelDemand("rooms:1");
+</script>
+
+<p>{state}</p>
+```
+
+Correct:
+
+```svelte
+<!-- src/lib/RoomState.svelte -->
+<script lang="ts">
+  import {
+    useChannelDemand,
+    useChannelStatus,
+  } from "@priemskiyyy/simulcast-svelte";
+
+  const status = useChannelStatus("rooms:1");
+
+  useChannelDemand("rooms:1");
+</script>
+
+<p>{status.current.state}</p>
+```
+
+Destructuring `status.current` at the top of a script captures one value. Read `status.current` in the template or `$derived`. Source: src/utilities/internal/useObservableValue.svelte.ts.
 
 ### HIGH: Expecting `useChannelStatus` to subscribe
 
+Wrong:
+
+```ts
+import { useChannelStatus } from "@priemskiyyy/simulcast-svelte";
+
+export const useRoomStatus = () => useChannelStatus("rooms:1");
+```
+
+Correct:
+
+```ts
+import {
+  useChannelDemand,
+  useChannelStatus,
+} from "@priemskiyyy/simulcast-svelte";
+
+export const useRoomStatus = () => {
+  useChannelDemand("rooms:1");
+
+  return useChannelStatus("rooms:1");
+};
+```
+
 A component that only shows `useChannelStatus("rooms:1").current` sees `detached`. Add `useChannel` or `useChannelDemand` for that name. Source: docs/svelte.md#utilities.
+
+### MEDIUM: Acting on `status.current` in `$effect`
+
+An effect that reads `status.current` and refetches runs once on mount with the current value, and reacts a tick after the change. Subscribe to the channel's status observable inside `$effect` instead, as in "Subscribe to status changes instead of reading the box". Source: docs/svelte.md#utilities.
 
 ### MEDIUM: Using utilities in the component that renders the provider
 
-`setContext` only reaches the provider's children, so a utility in the same component that renders `<RealtimeProvider>` throws `Simulcast utilities must be used within a RealtimeProvider.` Move realtime code into a child component. Source: src/components/RealtimeProvider.svelte.
+`setContext` only reaches the provider's children. A utility in the same component that renders `<RealtimeProvider>` throws `Simulcast utilities must be used within a RealtimeProvider.` Move realtime code into a child component. Source: src/components/RealtimeProvider.svelte.
 
 ## Completion
 
-- One `RealtimeProvider` near the root with `session.id` and `session.enabled` wired to authentication.
-- Every channel argument that depends on props or state is a getter; switching rooms moves the subscription (devtools shows the old channel released).
-- Status and native boxes are read through `.current` in templates and `$derived`; reactions subscribe to the status observable.
-- `REGISTRATION_APPLIED` compiles.
+- Check the root component. One `RealtimeProvider` should get `session.id` and `session.enabled` from authentication. If the account switch keeps the old connection, pass the account id as `session.id`.
+- Switch rooms with devtools open. The old channel should be released and the new one subscribed. If the old one stays, pass the channel as a getter.
+- Search for `.current` destructuring and for `$effect` blocks that read a status box. Boxes should be read in templates and `$derived`, and reactions should subscribe to the status observable. If you find either, read the box where it renders, or move the reaction to a status subscription.
+- Run `svelte-check`. `REGISTRATION_APPLIED` should compile. If it fails, register `typeof realtime`.
