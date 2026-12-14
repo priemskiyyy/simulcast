@@ -40,7 +40,9 @@ import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/react";
 import { realtime } from "src/realtime";
 
-export const Application = ({ children }: { children: ReactNode }) => (
+type ApplicationProps = { children: ReactNode };
+
+export const Application = ({ children }: ApplicationProps) => (
   <RealtimeProvider client={realtime}>
     {children}
     {import.meta.env.DEV ? (
