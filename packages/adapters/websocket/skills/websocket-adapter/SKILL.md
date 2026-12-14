@@ -48,7 +48,7 @@ const readFrame = (data: unknown) => {
   }
 };
 
-export const protocol: WebSocketProtocol = {
+export const protocol = {
   subscribe: (channel) => JSON.stringify({ type: "subscribe", channel }),
   unsubscribe: (channel) => JSON.stringify({ type: "unsubscribe", channel }),
   decode: ({ data }) => {
@@ -75,7 +75,7 @@ export const protocol: WebSocketProtocol = {
       ? { channel: frame.channel, data: frame.data }
       : { channel: frame.channel, data: frame.data, event };
   },
-};
+} satisfies WebSocketProtocol;
 ```
 
 ```ts
@@ -159,11 +159,11 @@ Wrong:
 ```ts
 import type { WebSocketProtocol } from "@priemskiyyy/simulcast-websocket";
 
-export const protocol: WebSocketProtocol = {
+export const protocol = {
   subscribe: (channel) => JSON.stringify({ type: "subscribe", channel }),
   unsubscribe: (channel) => JSON.stringify({ type: "unsubscribe", channel }),
   decode: ({ data }) => JSON.parse(data),
-};
+} satisfies WebSocketProtocol;
 ```
 
 Every non-JSON frame throws from the socket listener, and every JSON frame is trusted as `{ channel, data }`. Parse defensively and return `null`, as in Setup. Source: src/websocket.ts.
