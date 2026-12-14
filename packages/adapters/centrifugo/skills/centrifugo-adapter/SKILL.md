@@ -31,15 +31,18 @@ This skill builds on `@priemskiyyy/simulcast#realtime-client`. Install `@priemsk
 
 ```ts
 // src/realtime.ts
+import { z } from "zod";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
+
+const TokenResponseSchema = z.object({ token: z.string() });
 
 const fetchToken = async (path: string, body: object) => {
   const response = await fetch(path, {
     method: "POST",
     body: JSON.stringify(body),
   });
-  const { token }: { token: string } = await response.json();
+  const { token } = TokenResponseSchema.parse(await response.json());
 
   return token;
 };
