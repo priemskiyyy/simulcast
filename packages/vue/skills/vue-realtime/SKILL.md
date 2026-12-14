@@ -4,8 +4,8 @@ description: "Use when adding realtime updates to a Vue 3.5+ or Nuxt
   application with @priemskiyyy/simulcast-vue: the RealtimeProvider component
   and its session prop, useChannel with a ref or getter channel, parse and a
   reactive enabled option, readonly shallow refs from useChannelStatus,
-  useConnectionState, useNativeConnection and useNativeChannel, watching them
-  instead of an onChange callback, useChannelDemand, createChannelEventHooks,
+  useConnectionState, useNativeConnection and useNativeChannel, subscribing to
+  status changes instead of an onChange callback, useChannelDemand, createChannelEventHooks,
   registering the client type, why a plain props string never resubscribes,
   and why composables must run in a component's setup."
 metadata:
@@ -59,12 +59,15 @@ export const REGISTRATION_APPLIED: [RegisteredNativeConnection] extends [
 ```
 
 ```vue
+<!-- src/Application.vue -->
 <script setup lang="ts">
 import { RealtimeProvider } from "@priemskiyyy/simulcast-vue";
 import { realtime } from "src/realtime";
 import RoomView from "src/RoomView.vue";
 
-const props = defineProps<{ accountId: string | null; roomId: string }>();
+type ApplicationProps = { accountId: string | null; roomId: string };
+
+const props = defineProps<ApplicationProps>();
 </script>
 
 <template>
@@ -75,7 +78,7 @@ const props = defineProps<{ accountId: string | null; roomId: string }>();
       enabled: props.accountId !== null,
     }"
   >
-    <RoomView :room-id="props.roomId" />
+    <RoomView :room-id="props.roomId" :is-open="true" />
   </RealtimeProvider>
 </template>
 ```
@@ -114,10 +117,13 @@ export const useRoomMessages = (
 ```
 
 ```vue
+<!-- src/RoomView.vue -->
 <script setup lang="ts">
 import { useRoomMessages } from "src/composables/useRoomMessages";
 
-const props = defineProps<{ roomId: string; isOpen: boolean }>();
+type RoomViewProps = { roomId: string; isOpen: boolean };
+
+const props = defineProps<RoomViewProps>();
 const messages = useRoomMessages(
   () => props.roomId,
   () => props.isOpen,
@@ -131,31 +137,39 @@ const messages = useRoomMessages(
 
 `useChannel` subscribes once the component mounts and releases on unmount. A ref or getter channel resubscribes when its value changes; a plain string is fixed for the component's lifetime. `enabled` takes a boolean, ref or getter. The handler is a plain function captured in setup; it reads refs and props when it runs, so it needs no wrapping. Several components on one channel share one native subscription.
 
-### Watch status instead of an `onChange` callback
+### Subscribe to status changes instead of watching the ref
 
 ```ts
 // src/composables/useRefetchAfterGap.ts
-import { watch } from "vue";
+import { toValue, watchPostEffect } from "vue";
 import type { MaybeRefOrGetter } from "vue";
-import { useChannelStatus } from "@priemskiyyy/simulcast-vue";
+import { useRealtimeClient } from "@priemskiyyy/simulcast-vue";
 
 export const useRefetchAfterGap = (
   channel: MaybeRefOrGetter<string>,
   refetch: () => Promise<unknown>,
 ) => {
-  const status = useChannelStatus(channel);
+  const client = useRealtimeClient();
 
-  watch(status, (next) => {
-    if (next.state === "subscribed" && !next.recovered) {
-      refetch().catch(reportError);
-    }
+  watchPostEffect((onCleanup) => {
+    const status = client.value.channel(toValue(channel)).status;
+
+    onCleanup(
+      status.subscribe(() => {
+        const { state, recovered } = status.get();
+
+        if (state !== "subscribed" || recovered) {
+          return;
+        }
+
+        refetch().catch(reportError);
+      }),
+    );
   });
-
-  return status;
 };
 ```
 
-`useChannelStatus`, `useConnectionState`, `useNativeConnection` and `useNativeChannel` return readonly shallow refs: read `status.value.state` in script, `status.state` in templates, and `watch` them for side effects. They start from the current value during setup and follow changes after mount. None of them subscribes a channel, so pair `useRefetchAfterGap` with a `useChannel` or `useChannelDemand` for the same name.
+`useChannelStatus`, `useConnectionState`, `useNativeConnection` and `useNativeChannel` return readonly shallow refs for rendering: read `status.value.state` in script and `status.state` in templates. They start from the current value during setup and follow changes after mount. To act on a change, subscribe to the observable itself, as above: `watchPostEffect` tracks only the client and the channel name, resubscribes when the name changes, unsubscribes on unmount and never runs during server rendering. The listener runs on every change and never with the current value. None of these subscribes a channel, so pair `useRefetchAfterGap` with a `useChannel` or `useChannelDemand` for the same name.
 
 ### Typed events and native objects
 
@@ -195,7 +209,7 @@ The provider is found through `inject`, so a composable called in a Pinia store,
 
 ### HIGH: Unwrapping a ref once
 
-`const { state } = useChannelStatus(channel).value` captures one snapshot and never updates. Keep the ref and read `.value` where you need it, or use `computed`. Source: src/composables/internal/useObservableValue.ts.
+`const { state } = useChannelStatus(channel).value` captures one snapshot and never updates. Keep the ref and read `.value` where you render it, or use `computed`. Source: src/composables/internal/useObservableValue.ts.
 
 ### HIGH: Expecting `useChannelStatus` to subscribe
 
@@ -207,11 +221,11 @@ A component that only shows `useChannelStatus("rooms:1")` sees `detached`: obser
 
 ### MEDIUM: Looking for `onChange`
 
-The Vue composables take no `onChange` argument, unlike React's. `watch` the returned ref; it fires on changes, not with the initial value unless you pass `{ immediate: true }`. Source: docs/vue.md#composables.
+The Vue composables take no `onChange` argument, unlike React's, and `watch` on the returned ref is not a substitute: it reacts a tick after the change and sees only the last value of a tick. Subscribe to `client.value.channel(name).status` in `watchPostEffect`, as in "Subscribe to status changes instead of watching the ref". Source: docs/vue.md#composables.
 
 ## Completion
 
 - One `RealtimeProvider` near the root with `session.id` and `session.enabled` wired to authentication.
 - Every channel argument that depends on props or state is a getter or ref; switching rooms moves the subscription (devtools shows the old channel released).
-- Status and native refs are read through `.value` or the template, never unwrapped once.
+- Status and native refs are read through `.value` or the template, never unwrapped once; reactions subscribe to the status observable instead of watching the ref.
 - `REGISTRATION_APPLIED` compiles.
