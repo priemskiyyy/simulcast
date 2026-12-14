@@ -51,20 +51,20 @@ import type {
   ConnectionState,
 } from "@priemskiyyy/simulcast";
 
-const CONNECTION_STATES: Record<AcmeState, ConnectionState> = {
+const CONNECTION_STATES = {
   idle: "disconnected",
   connecting: "connecting",
   open: "connected",
   reconnecting: "connecting",
   closed: "disconnected",
-};
+} satisfies Record<AcmeState, ConnectionState>;
 
-const ROOM_STATES: Record<AcmeRoomState, AdapterSubscriptionState> = {
+const ROOM_STATES = {
   joining: "subscribing",
   joined: "subscribed",
   rejoining: "subscribing",
   rejected: "unsubscribed",
-};
+} satisfies Record<AcmeRoomState, AdapterSubscriptionState>;
 
 export type AcmeAdapterOptions = { url: string };
 

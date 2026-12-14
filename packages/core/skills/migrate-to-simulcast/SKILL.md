@@ -39,7 +39,9 @@ import { Centrifuge } from "centrifuge";
 const centrifuge = new Centrifuge("wss://example.com/connection/websocket");
 centrifuge.connect();
 
-export const Room = ({ roomId }: { roomId: string }) => {
+type RoomProps = { roomId: string };
+
+export const Room = ({ roomId }: RoomProps) => {
   const [messages, setMessages] = useState<string[]>([]);
 
   useEffect(() => {
@@ -67,7 +69,9 @@ import { useState } from "react";
 import { useChannel } from "@priemskiyyy/simulcast-react";
 import { MessageSchema } from "src/realtime/MessageSchema";
 
-export const Room = ({ roomId }: { roomId: string }) => {
+type RoomProps = { roomId: string };
+
+export const Room = ({ roomId }: RoomProps) => {
   const [messages, setMessages] = useState<string[]>([]);
 
   useChannel(
@@ -98,13 +102,16 @@ Each step leaves the application working; migrate screen by screen when the code
 
 ```ts
 // src/realtime.ts
+import { z } from "zod";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
 import { pusher } from "@priemskiyyy/simulcast-pusher";
 
+const TokenResponseSchema = z.object({ token: z.string() });
+
 const fetchConnectionToken = async () => {
   const response = await fetch("/realtime/token", { method: "POST" });
-  const { token }: { token: string } = await response.json();
+  const { token } = TokenResponseSchema.parse(await response.json());
 
   return token;
 };
@@ -146,13 +153,9 @@ import type { ReactNode } from "react";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { centrifugoRealtime, pusherRealtime } from "src/realtime";
 
-export const Application = ({
-  legacy,
-  migrated,
-}: {
-  legacy: ReactNode;
-  migrated: ReactNode;
-}) => (
+type ApplicationProps = { legacy: ReactNode; migrated: ReactNode };
+
+export const Application = ({ legacy, migrated }: ApplicationProps) => (
   <RealtimeProvider client={pusherRealtime}>
     {legacy}
     <RealtimeProvider client={centrifugoRealtime}>{migrated}</RealtimeProvider>
@@ -193,7 +196,7 @@ Pusher private channels need the `private-` prefix and an authorization endpoint
 
 ### MEDIUM: Keeping hand-written reconnect loops
 
-Provider SDKs (and the WebSocket adapter) own retries. An application timer that reconnects races the SDK, and calling `connect()` from it replaces the whole session. Watch `useConnectionState` and the channel status instead. Source: docs/error-handling.md#reconnects.
+Provider SDKs (and the WebSocket adapter) own retries. An application timer that reconnects races the SDK, and calling `connect()` from it replaces the whole session. Render `useConnectionState` and the channel status, and put reactions such as a refetch in their `onChange` callbacks. Source: docs/error-handling.md#reconnects.
 
 ### MEDIUM: Keeping SDK mocks in tests
 

@@ -48,7 +48,9 @@ import { useState } from "react";
 import { useChannel } from "@priemskiyyy/simulcast-react";
 import { MessageSchema } from "src/realtime/MessageSchema";
 
-export const MessagePreview = ({ roomId }: { roomId: string }) => {
+type MessagePreviewProps = { roomId: string };
+
+export const MessagePreview = ({ roomId }: MessagePreviewProps) => {
   const [text, setText] = useState("Waiting for a message");
 
   useChannel(`rooms:${roomId}`, (message) => setText(message.text), {
@@ -199,13 +201,9 @@ export const { useChannelEvent } = createChannelEventHooks<Events>();
 import { useChannelEvent } from "src/realtime/useChannelEvent";
 import { MessageSchema } from "src/realtime/MessageSchema";
 
-export const RoomFeed = ({
-  roomId,
-  onMessage,
-}: {
-  roomId: string;
-  onMessage: (text: string) => void;
-}) => {
+type RoomFeedProps = { roomId: string; onMessage: (text: string) => void };
+
+export const RoomFeed = ({ roomId, onMessage }: RoomFeedProps) => {
   useChannelEvent(
     `rooms:${roomId}`,
     "message.created",
@@ -295,7 +293,9 @@ Wrong:
 import { useChannel } from "@priemskiyyy/simulcast-react";
 import { MessageSchema } from "src/realtime/MessageSchema";
 
-export const useLatestMessage = (onText: (text: string) => void) => {
+type LatestMessageProps = { onText: (text: string) => void };
+
+export const LatestMessage = ({ onText }: LatestMessageProps) => {
   useChannel(
     "rooms:demo",
     (message) => {
@@ -307,6 +307,8 @@ export const useLatestMessage = (onText: (text: string) => void) => {
     },
     { parse: (data: unknown) => MessageSchema.safeParse(data).data ?? null },
   );
+
+  return null;
 };
 ```
 

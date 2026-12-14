@@ -75,7 +75,7 @@ test("renders a publication and releases the subscription on unmount", () => {
       native: null,
     });
   });
-  expect(screen.getByText("hello").textContent).toBe("hello");
+  expect(screen.getByRole("paragraph").textContent).toBe("hello");
 
   unmount();
   expect(subscription.disposeCount).toBe(1);
@@ -152,7 +152,7 @@ import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import {
   RealtimeProvider,
-  useChannel,
+  useChannelDemand,
   useChannelStatus,
   useConnectionState,
 } from "@priemskiyyy/simulcast-react";
@@ -161,7 +161,7 @@ const ConnectionBadge = () => {
   const connection = useConnectionState();
   const status = useChannelStatus("rooms:demo");
 
-  useChannel("rooms:demo", () => {});
+  useChannelDemand("rooms:demo");
 
   return <p>{`${connection}/${status.state}`}</p>;
 };
@@ -184,7 +184,9 @@ test("shows the provider's states", () => {
       <ConnectionBadge />
     </RealtimeProvider>,
   );
-  expect(screen.getByText("connecting/subscribing").textContent).toBeTruthy();
+  expect(screen.getByRole("paragraph").textContent).toBe(
+    "connecting/subscribing",
+  );
 
   const connection = connections[0];
   const subscription = connection?.subscriptions[0];
@@ -197,7 +199,9 @@ test("shows the provider's states", () => {
     connection.observer.state("connected");
     subscription.observer.state("subscribed");
   });
-  expect(screen.getByText("connected/subscribed").textContent).toBeTruthy();
+  expect(screen.getByRole("paragraph").textContent).toBe(
+    "connected/subscribed",
+  );
 });
 ```
 

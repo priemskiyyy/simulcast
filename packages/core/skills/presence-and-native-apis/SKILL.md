@@ -41,19 +41,38 @@ Both are observables, and both change identity when a session is replaced. Bind 
 
 ## Setup
 
-Register the client with your binding so these values carry the adapter's types (see the framework skill). In React, with a Centrifugo client registered:
+Register the client with your binding so these values carry the adapter's types (see the framework skill). In React, with a Centrifugo client registered and TanStack Query owning server state:
 
 ```tsx
 // src/OnlineUsers.tsx
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent } from "react";
+import { skipToken, useQuery, useQueryClient } from "@tanstack/react-query";
 import {
   useChannelDemand,
   useNativeChannel,
 } from "@priemskiyyy/simulcast-react";
 
-const useOnlineUsers = (channel: string) => {
-  const [users, setUsers] = useState<string[]>([]);
+type OnlineUsersProps = { roomId: string };
+
+export const OnlineUsers = ({ roomId }: OnlineUsersProps) => {
+  const channel = `rooms:${roomId}`;
+  const queryKey = ["presence", channel];
+  const queryClient = useQueryClient();
   const subscription = useNativeChannel(channel);
+  const { data: users = [] } = useQuery({
+    queryKey,
+    queryFn:
+      subscription === null
+        ? skipToken
+        : async () => {
+            const { clients } = await subscription.presence();
+
+            return [...new Set(Object.values(clients).map(({ user }) => user))];
+          },
+  });
+  const refetchPresence = useEffectEvent(() =>
+    queryClient.invalidateQueries({ queryKey }),
+  );
 
   useChannelDemand(channel);
 
@@ -62,45 +81,24 @@ const useOnlineUsers = (channel: string) => {
       return;
     }
 
-    let active = true;
-    const refresh = () => {
-      subscription
-        .presence()
-        .then(({ clients }) => {
-          if (!active) {
-            return;
-          }
-
-          setUsers([
-            ...new Set(Object.values(clients).map(({ user }) => user)),
-          ]);
-        })
-        .catch(reportError);
-    };
-
-    subscription.on("subscribed", refresh);
-    subscription.on("join", refresh);
-    subscription.on("leave", refresh);
+    subscription.on("subscribed", refetchPresence);
+    subscription.on("join", refetchPresence);
+    subscription.on("leave", refetchPresence);
 
     return () => {
-      active = false;
-      subscription.off("subscribed", refresh);
-      subscription.off("join", refresh);
-      subscription.off("leave", refresh);
+      subscription.off("subscribed", refetchPresence);
+      subscription.off("join", refetchPresence);
+      subscription.off("leave", refetchPresence);
     };
   }, [subscription]);
-
-  return users;
-};
-
-export const OnlineUsers = ({ roomId }: { roomId: string }) => {
-  const users = useOnlineUsers(`rooms:${roomId}`);
 
   return <p>{users.length} online</p>;
 };
 ```
 
-`useChannelDemand(channel)` is a consumer that ignores publications, so the native subscription exists while this component is mounted. A component that already calls `useChannel` for the same name needs no extra demand. `useNativeChannel` returns `null` until the subscription exists and a new object after a session replacement, so the effect rebinds at the right moment. Vue, Solid and Svelte export the same `useNativeChannel`, `useChannelDemand` and `useNativeConnection`, returning a ref, accessor or box.
+`useChannelDemand(channel)` is a consumer that ignores publications, so the native subscription exists while this component is mounted. A component that already calls `useChannel` for the same name needs no extra demand. `useNativeChannel` returns `null` until the subscription exists and a new object after a session replacement, so the effect rebinds at the right moment.
+
+The query owns the member list; the provider's events only say that it changed. Its first fetch reads the current members, because the listeners fire on changes only, and `skipToken` holds it while there is no subscription. The key names the channel, not the subscription object: after a session replacement, `subscribed` refetches through the new subscription. `refetchPresence` is an Effect Event, so the listeners stay bound for the subscription's lifetime. Vue, Solid and Svelte export the same `useNativeChannel`, `useChannelDemand` and `useNativeConnection`, returning a ref, accessor or box.
 
 ## Core Patterns
 
@@ -108,6 +106,7 @@ export const OnlineUsers = ({ roomId }: { roomId: string }) => {
 
 ```ts
 // src/realtime/watchPresence.ts
+import { SubscriptionState } from "centrifuge";
 import { realtime } from "src/realtime";
 
 export const watchPresence = (
@@ -137,6 +136,11 @@ export const watchPresence = (
     subscription.on("subscribed", refresh);
     subscription.on("join", refresh);
     subscription.on("leave", refresh);
+
+    if (subscription.state === SubscriptionState.Subscribed) {
+      refresh();
+    }
+
     unbind = () => {
       subscription.off("subscribed", refresh);
       subscription.off("join", refresh);
@@ -155,7 +159,7 @@ export const watchPresence = (
 };
 ```
 
-The empty consumer creates the demand; `room.native` follows the subscription it opens. The returned cleanup removes the provider listeners and the demand together.
+The empty consumer creates the demand; `room.native` follows the subscription it opens. `subscribe` never calls `bind` with the current value, so it runs once by hand, and a subscription that is already subscribed (another consumer opened it) reads its count at once instead of waiting for the next `join` or `leave`. The returned cleanup removes the provider listeners and the demand together.
 
 ### Publish, read history and call RPC through the native client
 
@@ -163,15 +167,17 @@ The empty consumer creates the demand; `room.native` follows the subscription it
 // src/Composer.tsx
 import { useNativeConnection } from "@priemskiyyy/simulcast-react";
 
-export const Composer = ({ roomId }: { roomId: string }) => {
+type ComposerProps = { roomId: string };
+
+export const Composer = ({ roomId }: ComposerProps) => {
   const centrifuge = useNativeConnection();
 
-  const send = async (text: string) => {
+  const send = (text: string) => {
     if (centrifuge === null) {
       return;
     }
 
-    await centrifuge.publish(`rooms:${roomId}`, { text });
+    centrifuge.publish(`rooms:${roomId}`, { text }).catch(reportError);
   };
 
   return (
@@ -182,7 +188,7 @@ export const Composer = ({ roomId }: { roomId: string }) => {
 };
 ```
 
-The native client is `null` during server rendering, before the provider's effect runs, between sessions and after release: guard every call. Outside components, read `realtime.native.get()` at the moment of the call. Centrifugo also offers `history`, `rpc`, `presence` and `presenceStats` on the client, and `publish`, `history`, `presence` and `presenceStats` on the subscription.
+The native client is `null` during server rendering, before the provider's effect runs, between sessions and after release: guard every call. `publish` rejects when the server refuses it or the connection drops, so handle the promise instead of returning it to `onClick`. Outside components, read `realtime.native.get()` at the moment of the call. Centrifugo also offers `history`, `rpc`, `presence` and `presenceStats` on the client, and `publish`, `history`, `presence` and `presenceStats` on the subscription.
 
 ### Know where each provider keeps presence
 
@@ -251,6 +257,10 @@ Storing `realtime.native.get()` in a module variable, or binding listeners once 
 ### HIGH: Expecting presence events as publications
 
 Centrifugo `join`/`leave`, Pusher `pusher:member_added`/`pusher:member_removed` and Supabase presence never reach `useChannel` handlers; only Phoenix forwards `presence_state` and `presence_diff`. Listen on the native object. Source: packages/adapters/supabase/src/supabase.ts.
+
+### MEDIUM: Copying presence into `useState` from an effect
+
+An effect that calls `subscription.presence()` on `join` and `leave` and stores the result with `setUsers` shows nothing until the next event when another consumer already subscribed the channel, and an older response can overwrite a newer one. Let a query own the list and the listeners invalidate it, as in Setup. Source: docs/recipes.md#refresh-a-query-when-a-publication-arrives.
 
 ### MEDIUM: Supabase presence that never syncs
 

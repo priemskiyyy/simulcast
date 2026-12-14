@@ -33,14 +33,17 @@ requires: []
 
 ```ts
 // src/realtime.ts
+import { z } from "zod";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
 
+const TokenResponseSchema = z.object({ token: z.string() });
+
 const fetchConnectionToken = async () => {
   const response = await fetch("/realtime/token", { method: "POST" });
-  const body: { token: string } = await response.json();
+  const { token } = TokenResponseSchema.parse(await response.json());
 
-  return body.token;
+  return token;
 };
 
 export const realtime = new RealtimeClient({
@@ -104,18 +107,17 @@ export const signOut = () => {
 ```ts
 import { realtime } from "src/realtime";
 
-type Message = { id: string; text: string };
+type Message = ReturnType<typeof parseMessage>;
 
 export const watchRoom = (
   roomId: string,
   onMessage: (message: Message) => void,
 ) =>
   realtime.channel(`rooms:${roomId}`).subscribe((publication) => {
-    const message: Message = parseMessage(publication.data);
-    onMessage(message);
+    onMessage(parseMessage(publication.data));
   });
 
-const parseMessage = (data: unknown): Message => {
+const parseMessage = (data: unknown) => {
   if (typeof data !== "object" || data === null) {
     throw new Error("Expected a message object");
   }
