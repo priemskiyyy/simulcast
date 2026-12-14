@@ -470,16 +470,15 @@
       ]
     },
     "source:.github/workflows/docs.test.yml": {
-      "fingerprint": "7ef24bc0a8221beaa42776a5312c02c00fe1362259cd01ef43071e0c801b164a",
+      "fingerprint": "bf862631efa8ad9ff32e2d2b56c66891b3dcb2ceb34300c13eecccdc438a8c4b",
       "snapshot": {
-        ".github/workflows/docs.test.yml": "e2890ce4057215afe55f4794cfcd047d7eb8ec8d0db5f20e0365dd1bd4efa7ed"
+        ".github/workflows/docs.test.yml": "0ca95b645d8877bc827392f383aa006ac1d475c562497ffb123e471983ac6347"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "2f26e1f37bf37ce2862fd6d633574001b955e0d8",
       "outcome": "no-change",
-      "reason": "CI now builds the packages and runs verify:snippets; no skill guidance changed",
+      "reason": "CI trigger only: the docs workflow also runs on pushes to main",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: .github/workflows/docs.test.yml"
+        "Changed: .github/workflows/docs.test.yml at 2f26e1f37bf37ce2862fd6d633574001b955e0d8"
       ]
     },
     "source:packages/solid/README.md": {
