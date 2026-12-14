@@ -3,78 +3,78 @@
   "baseline": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
   "items": {
     "skill:packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": {
-      "fingerprint": "6430708d8a1243cb57aa8e7edbaaa09c4a47d49914f45c764de865b49b70d3fb",
+      "fingerprint": "200e381cbf521244ae59c332b466ee2521514860a57c3e30e814b1ff5e784757",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "5059d6f5349bc28b28465fcdd8ec03afd929778b27fb142725f5c25a0ec7d4fd",
+        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "91a6f18273ddc407208976de2a21d7d240dcefea924a98820b2eb48daee51c6a",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": {
-      "fingerprint": "887228c0435fba5e26b62c5fcd55737b8cfb7b9fa2cd3af70f958945806d67c5",
+      "fingerprint": "e6200d49ad7e85a9620722b43464c913d3286bf646488c702364a998f93883e1",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
-        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "079a599bf8314af7758745b4d15fa052abecfda1c3f94e10eeb1ba2b9c6f6267",
+        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "2a4b39d771a33cff09175966f872cf0a0bc190168185299a9798383aa4880593",
         "packages/adapters/centrifugo/src/centrifugo.ts": "c61f24f14e1fed085e88328e633f54656e6826231f1dd6300dc0ca41b655f354",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "fa6e2b80a29673fad3fb8945e2bbb29d2608df46afb62c5f779b23ba9acaec58",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "27af4f08c6ab75d09914ca2aaf97ca81edced1be38645381312d2fdb38d31a24"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/adapters/pusher/skills/pusher-adapter/SKILL.md": {
-      "fingerprint": "5bc7c3ae6f2b3acbf813babfef6637fcf48a1c35de2361223bc382ce83ff3d91",
+      "fingerprint": "d31ddbb89502ddbde08c55b47e693501cad46876cf70f1ee12171510f12ea2ae",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "675434ede6679456589cade236a0e274f4fb97da4891be5d6fbcbe13bc32ea30",
+        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "334df14c18e092ff30c1e1c16be8867aa306b3aef6280a59e7633d61855bb1e9",
         "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/pusher/skills/pusher-adapter/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/adapters/pusher/skills/pusher-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/adapters/websocket/skills/websocket-adapter/SKILL.md": {
-      "fingerprint": "a27c05e2cf88dd4ad9cc1ee9f8ff727c04d03a95b35a4ecc62ba93718756784b",
+      "fingerprint": "e0887f2751ac13a0b9db032163c3f754e36790b0c51ad13a081681c99d79829f",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "02e1f877521dd51a0d338955fd4ee0d549aa578e911d649596c5503cf34c90a3",
+        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "d80941a4e1f44c351ebc836846c32d30e3eba247647f60b696ddac1337885d11",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/websocket/skills/websocket-adapter/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/adapters/websocket/skills/websocket-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
-      "fingerprint": "a6f2234e6684b5354b4c00c07ab899c9c6d2650f1975b73dcf5f1b776425a13b",
+      "fingerprint": "280b4fb4f54443ac6ae8872d4bc9c7f01bc4ad2679267953ff384566aa6625db",
       "snapshot": {
         "docs/codegen.md": "6187551b2a597a9599735f26e6ddc21a8632532b272a70525bcfe31ef1717ac7",
         "docs/typed-events.md": "2385a2d439b273d3acfdfac8806b2e9668f017aab7e5f0a420ea32218dfee02e",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "7b6b1785a56dcf7fa2a3dae23148676b1d9a01211b5e83a10331141016c0af97",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "30c8768c02158b7150c4ead0a627641ce9048e7f0853abe0e1faf89d2c547807",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -83,32 +83,32 @@
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
         "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "93571f21cada0bf0bf647dd477fafe00e7f8b294e56926f403a964ca985cea14",
+      "fingerprint": "f721f0e000d85615b0ed61e83eb884641631558476def2744911c2c56621f24b",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/hooks.md": "fa9773e4a5d25506693a72f7c7378679971ef2341f471907290043ab94e5e176",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "eeb103b3360f9ab501875e7143cf0b403b965c02b562d0e3b99427942ae38d4d",
-        "packages/core/skills/migrate-to-simulcast/SKILL.md": "62e687edf4ec8c29317796a36e8c33dd64868879df42aa2da59fc4f024c2872a",
+        "packages/core/skills/migrate-to-simulcast/SKILL.md": "ee2715f1d5d687c867322d5e74360399fecf6e3181022c3a0e44b51cfc593e2a",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: docs/adapters.md, packages/core/skills/migrate-to-simulcast/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/core/skills/migrate-to-simulcast/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "b3df5ebfa108e5756fc1158b1d9bd16d14783af288ea98e2d2cd28e76f5c19b7",
+      "fingerprint": "56fb83fcb86ef31e61235e19a1bd0387947a48fa1ddb84ed64a9896c12bd5aa1",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
@@ -117,76 +117,79 @@
         "packages/adapters/phoenix/src/phoenix.ts": "63213bf3728d2cc8b4e08367401cac923a57232fe1db8d8977bb00db29bc2820",
         "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
         "packages/adapters/supabase/src/supabase.ts": "e7a5615eebfd81f3a49b5e5220feb7a4d435ef4a78214302bf0c05cfd8a663a3",
-        "packages/core/skills/presence-and-native-apis/SKILL.md": "022aaf2611e9a532187885b8aaba73e4218807e5c1f159057bf10b96e8c39ae9",
+        "packages/core/skills/presence-and-native-apis/SKILL.md": "ebc9389a48a4fc888e4ab6e4ea89d7b3aa36bcb660118c17b83d53d90ac99a22",
+        "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
         "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: docs/adapters.md, packages/core/skills/presence-and-native-apis/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/core/skills/presence-and-native-apis/SKILL.md, packages/core/skills/presence-and-native-apis/references/supabase-presence.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
-      "fingerprint": "65e37b3fd1784288a663d51fdef61aeb0f7510a8afb0c30ed856b701dcb96f25",
+      "fingerprint": "2eddfc3b1265aa4f642f5b5121b6fea0870dfe44f2c33700f95ac30f4a517feb",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
         "docs/internals/architecture.md": "b217f5d817aa69325ff9077c4546851d792e0d878f79301de3223101946c1aa4",
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "74b307b6c13a9b2b4610ec85ad429c0615ad6aa16b0f0cf711ff550e24141c7c",
-        "packages/core/skills/realtime-client/SKILL.md": "60a8153ffd0d75cdcbe5cf5b2ec1a455ba896b6ac7f7444a9035307bea2b764c",
+        "packages/core/skills/realtime-client/SKILL.md": "663506508fc0c1eb3fb2f3a6d8dea9f11eab3e649cf9f7c843fbd1d75ce6e22a",
         "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
         "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/core/skills/realtime-client/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/core/skills/realtime-client/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/core/skills/test-realtime/SKILL.md": {
-      "fingerprint": "21fb27d5b99ad0ba09acd7fd1496e800d39616d755c9a47cab3bbe11ebc23612",
+      "fingerprint": "080e898fbc3bf45e1639d90a36542b594b5bda890f82b0ead333ce26e4501585",
       "snapshot": {
         "docs/integration-testing.md": "a56a07e970ef1114bf730594bcc365f0cffae4c4948c6a3dd4159906f3026c64",
         "docs/testing.md": "785230b713c85798bd7f6a93501d1c2f33cc296f777772a82da83dfb08c64d7a",
-        "packages/core/skills/test-realtime/SKILL.md": "c791339dfdd6e68655e254b018f22bf3670b4e92de37dac9a3d1f6ff5df7912b",
+        "packages/core/skills/test-realtime/SKILL.md": "f0f43a6155c21c5dc9a907a8bdb4b3dc03e2bd1b35e285c176d8f3f1768c9b82",
         "packages/core/src/mock/createMockAdapter.ts": "2f9e492bf11b93ae0f44d6e4a0eb59ad6a974f50189daeab24ac53e1eca1ba38"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/core/skills/test-realtime/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/core/skills/test-realtime/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/core/skills/typed-events/SKILL.md": {
-      "fingerprint": "33caa027edfa0adbfed7cb585deea520942354647de0dab1e47bb3944ef406dd",
+      "fingerprint": "4be121b4df7ce50586aa7746258c6c74f071f474d89b6773fa964b46f1bf444c",
       "snapshot": {
         "docs/parsing.md": "8400152443388630bfc7b158684af8b322ec25801a9bf61e75bfc1bc2ea67e7f",
         "docs/typed-events.md": "2385a2d439b273d3acfdfac8806b2e9668f017aab7e5f0a420ea32218dfee02e",
-        "packages/core/skills/typed-events/SKILL.md": "b5195f335056aef2f310d92561071f45696e3b5ac06390cec5af05286a741287",
+        "packages/core/skills/typed-events/SKILL.md": "1c7f87827893114cd2c4144613bc0f9eef15aa60d63612e40768d5e54d14518d",
+        "packages/core/skills/typed-events/references/outside-components.md": "56f13f0fe19d25494bc84be971e7f538abf0f2675b1394c16edc4ef3c8b72117",
+        "packages/core/skills/typed-events/references/wire-formats.md": "076e3a9e4f30160447ccd128bbe9ad63bf11eb8dc4ed994380014d2f9973191d",
         "packages/core/src/types/ChannelEventConfiguration.ts": "f2be6c7ce14263828faf61384a0794f15c2bafcba14d1e89115ffc15377c3d0c",
         "packages/core/src/types/EventDefinition.ts": "93909e6e71b793b4146b5f56c52273d69bfc816dbe4177542e6dda8a202d2ba8",
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/core/skills/typed-events/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/core/skills/typed-events/SKILL.md, packages/core/skills/typed-events/references/outside-components.md, packages/core/skills/typed-events/references/wire-formats.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "854a8edfae3a51b3f0944aea1fa886ac3a9b38278cbcaf2d452d5f7390ebc5e4",
+      "fingerprint": "b6c4cf2e21d5eeb25794fa5a6a7d2d732312fd02d2fe66e53a36355be143d001",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/writing-an-adapter.md": "21c910b0a5a1cf80458c2389cc80adf2a24a299c48b64560099348571b14de3e",
-        "packages/core/skills/write-adapter/SKILL.md": "6d588590d16c768293c95ef316c4498fb047e4e718018097ffff517e9f3d1189",
+        "packages/core/skills/write-adapter/SKILL.md": "221f36242580b7ce3eb4ca47b3a65c11d3bdc46da2ed01a0083fc850a2a83aa5",
         "packages/core/src/testing/testRealtimeAdapter.ts": "a2c9f85f8d5be0bae028ba6ad5774e0c209d597379adad2349c491de6d600e95",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
         "packages/core/src/types/AdapterSubscription.ts": "202a5860de59f56c00c4690edccb82d6d36d4ea09ee3097b4b58b2009a961769",
@@ -194,19 +197,19 @@
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: docs/adapters.md, docs/writing-an-adapter.md, packages/core/skills/write-adapter/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/core/skills/write-adapter/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/devtools/skills/realtime-devtools/SKILL.md": {
-      "fingerprint": "f8014b6cfe362f1e2cb3b546ec865667e69be3c749ba98d9e8312e19393f7f96",
+      "fingerprint": "00afb59dd8416277cb629a2c807752150cdd6f3baae0463f72207e1605a2e561",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/devtools.md": "4865fabc0bfaa936963c52f2ea799d246c0baa53652f6ca247de9d7a7e52d30a",
-        "packages/devtools/skills/realtime-devtools/SKILL.md": "3a9915a314365763afb3f456ad53c369677280f97a6409db538cca9ed23705cc",
+        "packages/devtools/skills/realtime-devtools/SKILL.md": "4839bc0e20b252cea986e1ffdfca04da181f2cd1fd0b5fb2b83e8db3444b8941",
         "packages/devtools/src/SimulcastDevtools.ts": "1c82edec5e661137f727648d52849fcfd875723e69e5b65f61b7a9ec1fc1c287",
         "packages/devtools/src/SimulcastDevtoolsPanel.ts": "6f27a0ac4a685f7020eafc338125abeea7210a0671380598d0c905e8693fe31a",
         "packages/devtools/src/react.ts": "99aa01bf84e3a9a3a2679c233abf0b97b0876208bb9b8ae9f88308d56de077e0",
@@ -214,21 +217,21 @@
         "packages/devtools/src/svelte.ts": "1ac1034208c3e87740536219afba12174604f725a9d4a864b9349912d0777006",
         "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/devtools/skills/realtime-devtools/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/devtools/skills/realtime-devtools/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/react/skills/react-realtime/SKILL.md": {
-      "fingerprint": "a47585eac39c2d2c05f0aa08e0c72a9a602b9447a54fb3a05d6f60c597576c3a",
+      "fingerprint": "ac4e0fcd2093baca99f4a623dc29e30d9842f14496cc0f754d83ab86934d795f",
       "snapshot": {
         "docs/hooks.md": "fa9773e4a5d25506693a72f7c7378679971ef2341f471907290043ab94e5e176",
-        "docs/react-native.md": "987d67d05fc9a9dca5de0591af3e373ec80e39d71b2a702c4e87ca7680edab43",
+        "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "74b307b6c13a9b2b4610ec85ad429c0615ad6aa16b0f0cf711ff550e24141c7c",
-        "packages/react/skills/react-realtime/SKILL.md": "bd98798d9b52b58ba852f9c6b21fde2f7977fab9c183ddbe08aaa8a9d0e937f6",
+        "packages/react/skills/react-realtime/SKILL.md": "32625ce3811ea535f9c4d531625520ff9768cdb8fede984d20bbb04fd2b0c882",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
         "packages/react/src/hooks/internal/useObservableValue.ts": "bf80b03f2d00bd2994a2acd274e20078ff141df304f6a478b7df942ab9333174",
@@ -238,19 +241,19 @@
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/react/skills/react-realtime/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: docs/react-native.md, packages/react/skills/react-realtime/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/solid/skills/solid-realtime/SKILL.md": {
-      "fingerprint": "b8ac37dfd8dbffc1f35b6367634a769255e70a2843aca02d44a2916b903250b4",
+      "fingerprint": "f513b8aa3cc2aebeefafc046f0e60fa977bceb9af9312ec40bfeb261b2a6046a",
       "snapshot": {
         "docs/sessions.md": "74b307b6c13a9b2b4610ec85ad429c0615ad6aa16b0f0cf711ff550e24141c7c",
-        "docs/solid.md": "2ba06dc8ab05a3f7a97d89ec5f58d32650013f9cee2d0f5f08f64b441c456e8d",
-        "packages/solid/skills/solid-realtime/SKILL.md": "57971edddd0a7ac50500391580ac886f8c4687320631c1a4f0bdf443ba5f0e80",
+        "docs/solid.md": "f5fecb206a4eed675f22fb66e6768e676e4da2b1278cbb98f1c59dd0df702085",
+        "packages/solid/skills/solid-realtime/SKILL.md": "a585270bb016741aa6cbbc516692a421a10710d5e7b76e46f5bf2597396fcdd3",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "af6fa1efdda1c9d2add13279edba104e5d8057b3237e37beed6732b9964d3fc6",
         "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
@@ -258,19 +261,19 @@
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/solid/skills/solid-realtime/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: docs/solid.md, packages/solid/skills/solid-realtime/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/svelte/skills/svelte-realtime/SKILL.md": {
-      "fingerprint": "459cfaa38dd97167cc0cf02e03eedecb1321549364f01af26dfa5dc3919698be",
+      "fingerprint": "e798b41f919c22ea44f0b348c614bc6b2cc42894bbaecf211ee8d061857f89c4",
       "snapshot": {
         "docs/sessions.md": "74b307b6c13a9b2b4610ec85ad429c0615ad6aa16b0f0cf711ff550e24141c7c",
-        "docs/svelte.md": "5a5ed4399a564d4089cb0d24101c97673801e406779c7b22c5dab2a9b020c6ef",
-        "packages/svelte/skills/svelte-realtime/SKILL.md": "8c1111336580c949ccf1133327b3f18173b3384c5129b4232e2b9361788f2fb6",
+        "docs/svelte.md": "0f85767a0b70b5c78834fffee894b4148ffec85b505582031c9965c80aad37f7",
+        "packages/svelte/skills/svelte-realtime/SKILL.md": "c45ac84802191a686a1c5f44267f2ce1e7eaba3b8c02b84a370629c08b66854e",
         "packages/svelte/src/components/RealtimeProvider.svelte": "016d4397607434d4464492f59346a0c437c62705492095919cec53e157460a46",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
@@ -278,19 +281,19 @@
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-realtime/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: docs/svelte.md, packages/svelte/skills/svelte-realtime/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "skill:packages/vue/skills/vue-realtime/SKILL.md": {
-      "fingerprint": "2ba05a26ac5e740c2eaff8997aeaa88d89f295411c13018f703e738b93936e36",
+      "fingerprint": "6f48c8fb808990ec77ea5416c02385ceba51925842365f7247d25eef5b053f75",
       "snapshot": {
         "docs/sessions.md": "74b307b6c13a9b2b4610ec85ad429c0615ad6aa16b0f0cf711ff550e24141c7c",
-        "docs/vue.md": "6d7928c5b5fc5fbad4187b5a853df9e9840585dc8f77ff89ebac4a79f0e84408",
-        "packages/vue/skills/vue-realtime/SKILL.md": "3df07bd6f10deb67c35c3e29528b0bb63bd7248ffd736154deb1c997cc87b205",
+        "docs/vue.md": "753be78c52b6c54797eab490895d2510e0fa1bdf2f13a0885a3c5d0b8282d911",
+        "packages/vue/skills/vue-realtime/SKILL.md": "4e3abf276946b1e28b4e2bd5607bfb9b8447368828272871dfb6783df47e60ca",
         "packages/vue/src/components/RealtimeProvider.ts": "ed459095c37f65ab40873e949c3ecbf5717f15473bac10d62b307d00b7eedf33",
         "packages/vue/src/composables/internal/useObservableValue.ts": "4577e04613cd88a032726283c32a3079bfd4fc4396d9a1b7a0cf9686a54cf5b9",
         "packages/vue/src/composables/useChannel.ts": "0df3376d1d8b0901274f23791c2e9db4d8530ec6e2bcc9f6379fd2e2e80866b1",
@@ -298,19 +301,19 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: packages/vue/skills/vue-realtime/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: docs/vue.md, packages/vue/skills/vue-realtime/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "029206882c0af57a0ad4625ad714ecdef8778327a80eea3404cd3986522ee01e",
+      "fingerprint": "809943b95dfa243bb2fb11f4b2f2fbc34e79072b2f1e8f7d3ea80015e5e36053",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
-        "_artifacts/skill_tree.yaml": "36ff587d4c84f2aa85c722f713ecdb534e89fe41c0dbe411cb73228d970c385b",
+        "_artifacts/skill_tree.yaml": "64d7186604a158cb65d3ed37b4482b3ed4ad51d1257952ccf7404cd00da59cda",
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/codegen.md": "6187551b2a597a9599735f26e6ddc21a8632532b272a70525bcfe31ef1717ac7",
@@ -321,37 +324,37 @@
         "docs/integration-testing.md": "a56a07e970ef1114bf730594bcc365f0cffae4c4948c6a3dd4159906f3026c64",
         "docs/internals/architecture.md": "b217f5d817aa69325ff9077c4546851d792e0d878f79301de3223101946c1aa4",
         "docs/parsing.md": "8400152443388630bfc7b158684af8b322ec25801a9bf61e75bfc1bc2ea67e7f",
-        "docs/react-native.md": "987d67d05fc9a9dca5de0591af3e373ec80e39d71b2a702c4e87ca7680edab43",
+        "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
         "docs/recipes.md": "eeb103b3360f9ab501875e7143cf0b403b965c02b562d0e3b99427942ae38d4d",
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "74b307b6c13a9b2b4610ec85ad429c0615ad6aa16b0f0cf711ff550e24141c7c",
-        "docs/solid.md": "2ba06dc8ab05a3f7a97d89ec5f58d32650013f9cee2d0f5f08f64b441c456e8d",
-        "docs/svelte.md": "5a5ed4399a564d4089cb0d24101c97673801e406779c7b22c5dab2a9b020c6ef",
+        "docs/solid.md": "f5fecb206a4eed675f22fb66e6768e676e4da2b1278cbb98f1c59dd0df702085",
+        "docs/svelte.md": "0f85767a0b70b5c78834fffee894b4148ffec85b505582031c9965c80aad37f7",
         "docs/testing.md": "785230b713c85798bd7f6a93501d1c2f33cc296f777772a82da83dfb08c64d7a",
         "docs/typed-events.md": "2385a2d439b273d3acfdfac8806b2e9668f017aab7e5f0a420ea32218dfee02e",
-        "docs/vue.md": "6d7928c5b5fc5fbad4187b5a853df9e9840585dc8f77ff89ebac4a79f0e84408",
+        "docs/vue.md": "753be78c52b6c54797eab490895d2510e0fa1bdf2f13a0885a3c5d0b8282d911",
         "docs/writing-an-adapter.md": "21c910b0a5a1cf80458c2389cc80adf2a24a299c48b64560099348571b14de3e",
-        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "5059d6f5349bc28b28465fcdd8ec03afd929778b27fb142725f5c25a0ec7d4fd",
+        "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "91a6f18273ddc407208976de2a21d7d240dcefea924a98820b2eb48daee51c6a",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240",
-        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "079a599bf8314af7758745b4d15fa052abecfda1c3f94e10eeb1ba2b9c6f6267",
+        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "2a4b39d771a33cff09175966f872cf0a0bc190168185299a9798383aa4880593",
         "packages/adapters/centrifugo/src/centrifugo.ts": "c61f24f14e1fed085e88328e633f54656e6826231f1dd6300dc0ca41b655f354",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "fa6e2b80a29673fad3fb8945e2bbb29d2608df46afb62c5f779b23ba9acaec58",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "27af4f08c6ab75d09914ca2aaf97ca81edced1be38645381312d2fdb38d31a24",
         "packages/adapters/phoenix/src/phoenix.ts": "63213bf3728d2cc8b4e08367401cac923a57232fe1db8d8977bb00db29bc2820",
-        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "675434ede6679456589cade236a0e274f4fb97da4891be5d6fbcbe13bc32ea30",
+        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "334df14c18e092ff30c1e1c16be8867aa306b3aef6280a59e7633d61855bb1e9",
         "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf",
         "packages/adapters/supabase/src/supabase.ts": "e7a5615eebfd81f3a49b5e5220feb7a4d435ef4a78214302bf0c05cfd8a663a3",
-        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "02e1f877521dd51a0d338955fd4ee0d549aa578e911d649596c5503cf34c90a3",
+        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "d80941a4e1f44c351ebc836846c32d30e3eba247647f60b696ddac1337885d11",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "7b6b1785a56dcf7fa2a3dae23148676b1d9a01211b5e83a10331141016c0af97",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "30c8768c02158b7150c4ead0a627641ce9048e7f0853abe0e1faf89d2c547807",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -359,12 +362,15 @@
         "packages/codegen/src/utils/readEventMap.ts": "497629305ee1df9397dda799de871e2ed65168f3e25a794cd06af7433bd10417",
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
         "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a",
-        "packages/core/skills/migrate-to-simulcast/SKILL.md": "62e687edf4ec8c29317796a36e8c33dd64868879df42aa2da59fc4f024c2872a",
-        "packages/core/skills/presence-and-native-apis/SKILL.md": "022aaf2611e9a532187885b8aaba73e4218807e5c1f159057bf10b96e8c39ae9",
-        "packages/core/skills/realtime-client/SKILL.md": "60a8153ffd0d75cdcbe5cf5b2ec1a455ba896b6ac7f7444a9035307bea2b764c",
-        "packages/core/skills/test-realtime/SKILL.md": "c791339dfdd6e68655e254b018f22bf3670b4e92de37dac9a3d1f6ff5df7912b",
-        "packages/core/skills/typed-events/SKILL.md": "b5195f335056aef2f310d92561071f45696e3b5ac06390cec5af05286a741287",
-        "packages/core/skills/write-adapter/SKILL.md": "6d588590d16c768293c95ef316c4498fb047e4e718018097ffff517e9f3d1189",
+        "packages/core/skills/migrate-to-simulcast/SKILL.md": "ee2715f1d5d687c867322d5e74360399fecf6e3181022c3a0e44b51cfc593e2a",
+        "packages/core/skills/presence-and-native-apis/SKILL.md": "ebc9389a48a4fc888e4ab6e4ea89d7b3aa36bcb660118c17b83d53d90ac99a22",
+        "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
+        "packages/core/skills/realtime-client/SKILL.md": "663506508fc0c1eb3fb2f3a6d8dea9f11eab3e649cf9f7c843fbd1d75ce6e22a",
+        "packages/core/skills/test-realtime/SKILL.md": "f0f43a6155c21c5dc9a907a8bdb4b3dc03e2bd1b35e285c176d8f3f1768c9b82",
+        "packages/core/skills/typed-events/SKILL.md": "1c7f87827893114cd2c4144613bc0f9eef15aa60d63612e40768d5e54d14518d",
+        "packages/core/skills/typed-events/references/outside-components.md": "56f13f0fe19d25494bc84be971e7f538abf0f2675b1394c16edc4ef3c8b72117",
+        "packages/core/skills/typed-events/references/wire-formats.md": "076e3a9e4f30160447ccd128bbe9ad63bf11eb8dc4ed994380014d2f9973191d",
+        "packages/core/skills/write-adapter/SKILL.md": "221f36242580b7ce3eb4ca47b3a65c11d3bdc46da2ed01a0083fc850a2a83aa5",
         "packages/core/src/mock/createMockAdapter.ts": "2f9e492bf11b93ae0f44d6e4a0eb59ad6a974f50189daeab24ac53e1eca1ba38",
         "packages/core/src/testing/testRealtimeAdapter.ts": "a2c9f85f8d5be0bae028ba6ad5774e0c209d597379adad2349c491de6d600e95",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
@@ -379,14 +385,14 @@
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6",
-        "packages/devtools/skills/realtime-devtools/SKILL.md": "3a9915a314365763afb3f456ad53c369677280f97a6409db538cca9ed23705cc",
+        "packages/devtools/skills/realtime-devtools/SKILL.md": "4839bc0e20b252cea986e1ffdfca04da181f2cd1fd0b5fb2b83e8db3444b8941",
         "packages/devtools/src/SimulcastDevtools.ts": "1c82edec5e661137f727648d52849fcfd875723e69e5b65f61b7a9ec1fc1c287",
         "packages/devtools/src/SimulcastDevtoolsPanel.ts": "6f27a0ac4a685f7020eafc338125abeea7210a0671380598d0c905e8693fe31a",
         "packages/devtools/src/react.ts": "99aa01bf84e3a9a3a2679c233abf0b97b0876208bb9b8ae9f88308d56de077e0",
         "packages/devtools/src/simulcastDevtoolsPlugin.ts": "0cdaf44000c98832930d5dd2a743efbacedf6b7cfdfb3393d5037413fbfcc139",
         "packages/devtools/src/svelte.ts": "1ac1034208c3e87740536219afba12174604f725a9d4a864b9349912d0777006",
         "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1",
-        "packages/react/skills/react-realtime/SKILL.md": "bd98798d9b52b58ba852f9c6b21fde2f7977fab9c183ddbe08aaa8a9d0e937f6",
+        "packages/react/skills/react-realtime/SKILL.md": "32625ce3811ea535f9c4d531625520ff9768cdb8fede984d20bbb04fd2b0c882",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
         "packages/react/src/hooks/internal/useObservableValue.ts": "bf80b03f2d00bd2994a2acd274e20078ff141df304f6a478b7df942ab9333174",
@@ -395,21 +401,21 @@
         "packages/react/src/hooks/useChannelStatus.ts": "d7f5b03a056eaf3d89bca7b736893dfdcc16ad6912e22c041cbdf03535ddf86a",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342",
-        "packages/solid/skills/solid-realtime/SKILL.md": "57971edddd0a7ac50500391580ac886f8c4687320631c1a4f0bdf443ba5f0e80",
+        "packages/solid/skills/solid-realtime/SKILL.md": "a585270bb016741aa6cbbc516692a421a10710d5e7b76e46f5bf2597396fcdd3",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "af6fa1efdda1c9d2add13279edba104e5d8057b3237e37beed6732b9964d3fc6",
         "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
         "packages/solid/src/primitives/useChannelStatus.ts": "c5eed321f3f4adeb5bbb3ee7da7bf947c3bad553612ad6c23e772128c1ad9ef8",
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec",
-        "packages/svelte/skills/svelte-realtime/SKILL.md": "8c1111336580c949ccf1133327b3f18173b3384c5129b4232e2b9361788f2fb6",
+        "packages/svelte/skills/svelte-realtime/SKILL.md": "c45ac84802191a686a1c5f44267f2ce1e7eaba3b8c02b84a370629c08b66854e",
         "packages/svelte/src/components/RealtimeProvider.svelte": "016d4397607434d4464492f59346a0c437c62705492095919cec53e157460a46",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
         "packages/svelte/src/utilities/useChannel.svelte.ts": "15dc5c5b9fb04d94f5cc9151e0f8b24a2ed35886417cf5928831ca690ee35ea6",
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6",
-        "packages/vue/skills/vue-realtime/SKILL.md": "3df07bd6f10deb67c35c3e29528b0bb63bd7248ffd736154deb1c997cc87b205",
+        "packages/vue/skills/vue-realtime/SKILL.md": "4e3abf276946b1e28b4e2bd5607bfb9b8447368828272871dfb6783df47e60ca",
         "packages/vue/src/components/RealtimeProvider.ts": "ed459095c37f65ab40873e949c3ecbf5717f15473bac10d62b307d00b7eedf33",
         "packages/vue/src/composables/internal/useObservableValue.ts": "4577e04613cd88a032726283c32a3079bfd4fc4396d9a1b7a0cf9686a54cf5b9",
         "packages/vue/src/composables/useChannel.ts": "0df3376d1d8b0901274f23791c2e9db4d8530ec6e2bcc9f6379fd2e2e80866b1",
@@ -417,11 +423,11 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
+      "head": "0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0",
       "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "reason": "Style audit and format pass: effects replaced by status callbacks and subscriptions, presence owned by a query, parsed tokens, named props types; every skill rewritten with a rules list, paired Wrong and Correct blocks and runnable completion checks, typed-events and presence detail moved to references",
       "evidence": [
-        "Changed: _artifacts/domain_map.yaml, _artifacts/skill_spec.md, _artifacts/skill_tree.yaml, docs/adapters.md, docs/writing-an-adapter.md, packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md, packages/adapters/pusher/skills/pusher-adapter/SKILL.md, packages/adapters/websocket/skills/websocket-adapter/SKILL.md, packages/codegen/skills/generate-event-hooks/SKILL.md, packages/core/skills/migrate-to-simulcast/SKILL.md, packages/core/skills/presence-and-native-apis/SKILL.md, packages/core/skills/realtime-client/SKILL.md, packages/core/skills/test-realtime/SKILL.md, packages/core/skills/typed-events/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/realtime-devtools/SKILL.md, packages/react/skills/react-realtime/SKILL.md, packages/solid/skills/solid-realtime/SKILL.md, packages/svelte/skills/svelte-realtime/SKILL.md, packages/vue/skills/vue-realtime/SKILL.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: _artifacts/skill_tree.yaml, docs/react-native.md, docs/solid.md, docs/svelte.md, docs/vue.md, packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md, packages/adapters/pusher/skills/pusher-adapter/SKILL.md, packages/adapters/websocket/skills/websocket-adapter/SKILL.md, packages/codegen/skills/generate-event-hooks/SKILL.md, packages/core/skills/migrate-to-simulcast/SKILL.md, packages/core/skills/presence-and-native-apis/SKILL.md, packages/core/skills/presence-and-native-apis/references/supabase-presence.md, packages/core/skills/realtime-client/SKILL.md, packages/core/skills/test-realtime/SKILL.md, packages/core/skills/typed-events/SKILL.md, packages/core/skills/typed-events/references/outside-components.md, packages/core/skills/typed-events/references/wire-formats.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/realtime-devtools/SKILL.md, packages/react/skills/react-realtime/SKILL.md, packages/solid/skills/solid-realtime/SKILL.md, packages/svelte/skills/svelte-realtime/SKILL.md, packages/vue/skills/vue-realtime/SKILL.md at 0650312ae9b55ee6ec9bbf57e3c98ede80e9e7c0"
       ]
     },
     "source:packages/adapters/pusher/README.md": {
