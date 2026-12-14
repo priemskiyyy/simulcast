@@ -131,7 +131,11 @@ export const Devtools = () => (
 Use these steps, in order, when a publication never reaches the UI.
 
 1. Find the channel in the sidebar. If it is missing or shows no publication listeners, nothing demands it. Only `useChannel`, `useChannelDemand` or `channel(name).subscribe` create demand; status observers do not.
-2. Read its state. `detached` with listeners means there is no active session, so check the provider's `session.enabled`. `subscribing` means the provider is still trying. `unsubscribed` with an error means the provider rejected it, usually for authorization.
+2. Read its state:
+   - `detached` with listeners means there is no active session, so check the provider's `session.enabled`.
+   - `subscribing` means the provider is still trying.
+   - `subscribed` means the provider is delivering, so go on to the timeline.
+   - `unsubscribed` means the provider stopped and will not resume the channel. With an error, it rejected the channel, usually for authorization. Without one, the server ended the subscription or the transport stopped reconnecting, so read the timeline.
 3. Filter the timeline to the channel. Connection events stay visible, since a disconnect often explains a stalled channel.
 4. If publications arrive but the UI does not change, the handler or parser is failing. Parser errors surface in the global error handler, not here. For event maps, check that the provider sets `event` or that the hook has a `decode`.
 
