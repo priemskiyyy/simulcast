@@ -10,7 +10,11 @@ const source = (path: string) => fileURLToPath(new URL(path, import.meta.url));
 // Solid needs its Vite plugin and browser resolution so effects run in jsdom.
 const solidProject = (
   name: string,
-  options: { plugins?: PluginOption[]; alias?: Record<string, string> } = {},
+  options: {
+    plugins?: PluginOption[];
+    alias?: Record<string, string>;
+    inline?: RegExp[];
+  } = {},
 ): TestProjectConfiguration => ({
   extends: true,
   plugins: [solid(), ...(options.plugins ?? [])],
@@ -22,12 +26,22 @@ const solidProject = (
     name,
     include: [`packages/${name}/src/**/*.test.{ts,tsx}`],
     environment: "jsdom",
-    server: { deps: { inline: [/solid-js/, /@solidjs\/testing-library/] } },
+    server: {
+      deps: {
+        inline: [
+          /solid-js/,
+          /@solidjs\/testing-library/,
+          ...(options.inline ?? []),
+        ],
+      },
+    },
   },
 });
 // The devtools core is Solid; its wrappers are tested against every binding, so the Svelte plugin joins in.
 const devtoolsProject = solidProject("devtools", {
   plugins: [svelte({ configFile: false })],
+  // Inlined so the shell renders with the deduplicated React, not the copy beside it in node_modules.
+  inline: [/@tanstack\/react-devtools/],
   alias: {
     "@priemskiyyy/simulcast-devtools": source(
       "./packages/devtools/src/index.ts",

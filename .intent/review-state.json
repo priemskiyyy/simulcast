@@ -650,6 +650,18 @@
         "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
         "Changed: scripts/verify-snippets.mjs"
       ]
+    },
+    "source:vitest.config.ts": {
+      "fingerprint": "9abad5f8edaf29df583a266366edcef764291d03477d56bb9e647ad9ec80ee0d",
+      "snapshot": {
+        "vitest.config.ts": "500a12eeaecfce48354734fd51ce8daa14d50c803ebf8bfe634f6e10113451b0"
+      },
+      "head": "400fb0e7f8d33cb6672130245f43af7ae54123c1",
+      "outcome": "no-change",
+      "reason": "Test configuration only: the devtools project inlines the TanStack shell so it renders with the deduplicated React",
+      "evidence": [
+        "Changed: vitest.config.ts at 400fb0e7f8d33cb6672130245f43af7ae54123c1"
+      ]
     }
   }
 }
