@@ -17,11 +17,11 @@ pnpm add @priemskiyyy/simulcast @priemskiyyy/simulcast-solid
 
 ```tsx
 import { RealtimeProvider } from "@priemskiyyy/simulcast-solid";
-import { realtime } from "./realtime/client";
+import { realtime } from "./realtime";
 
-const Application = () => (
-  <RealtimeProvider client={realtime} session={{ id: user().id }}>
-    <Room roomId={roomId()} />
+const Application = (props: { accountId: string; roomId: string }) => (
+  <RealtimeProvider client={realtime} session={{ id: props.accountId }}>
+    <Room roomId={props.roomId} />
   </RealtimeProvider>
 );
 ```
@@ -75,6 +75,9 @@ runs once on mount. To act on a change, subscribe to the status observable
 itself:
 
 ```ts
+import { createEffect, onCleanup } from "solid-js";
+import { useRealtimeClient } from "@priemskiyyy/simulcast-solid";
+
 const client = useRealtimeClient();
 
 createEffect(() => {
@@ -104,6 +107,9 @@ type is `unknown` until the client is registered:
 
 ```ts
 // src/realtime.ts
+import { RealtimeClient } from "@priemskiyyy/simulcast";
+import { centrifugo } from "@priemskiyyy/simulcast-centrifugo";
+
 export const realtime = new RealtimeClient({
   adapter: centrifugo({ transport }),
 });
@@ -116,6 +122,8 @@ declare module "@priemskiyyy/simulcast-solid" {
 ```
 
 ```ts
+import { useNativeConnection } from "@priemskiyyy/simulcast-solid";
+
 const centrifuge = useNativeConnection(); // Accessor<Centrifuge | null>
 ```
 
@@ -151,6 +159,7 @@ Render it inside the provider; see [Devtools](devtools.md).
 
 ```tsx
 import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/solid";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-solid";
 
 <RealtimeProvider client={realtime}>
   <App />

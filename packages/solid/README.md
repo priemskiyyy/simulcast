@@ -22,9 +22,11 @@ const Room = (props: { roomId: string }) => {
   return <p>{status().state}</p>;
 };
 
-<RealtimeProvider client={realtime} session={{ id: user().id }}>
-  <Room roomId={roomId()} />
-</RealtimeProvider>;
+export const Application = (props: { accountId: string; roomId: string }) => (
+  <RealtimeProvider client={realtime} session={{ id: props.accountId }}>
+    <Room roomId={props.roomId} />
+  </RealtimeProvider>
+);
 ```
 
 Channels accept a value or an accessor and resubscribe when it changes. `useChannelStatus` and `useConnectionState` return accessors, `useRealtimeClient` returns the provider's client as an accessor. Effects do not run on the server, so server rendering opens nothing and reads `disconnected` and `detached`.
