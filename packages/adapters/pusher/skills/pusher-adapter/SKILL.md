@@ -73,12 +73,17 @@ import { realtime } from "src/realtime";
 export const refetchOnResubscribe = (
   channel: string,
   refetch: () => Promise<unknown>,
-) =>
-  realtime.channel(channel).status.subscribe(() => {
-    if (realtime.channel(channel).status.get().state === "subscribed") {
-      refetch().catch(reportError);
+) => {
+  const status = realtime.channel(channel).status;
+
+  return status.subscribe(() => {
+    if (status.get().state !== "subscribed") {
+      return;
     }
+
+    refetch().catch(reportError);
   });
+};
 ```
 
 With Pusher, `recovered` is never `true`, so every return to `subscribed`, the first included, may follow a gap. In components, use the binding's status hook or ref the same way.
