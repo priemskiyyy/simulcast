@@ -6,7 +6,8 @@ import {
   resolveSource,
 } from "example-shared";
 import { useMemo, useReducer, useState } from "react";
-import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
+import { simulcastDevtoolsPlugin } from "@priemskiyyy/simulcast-devtools/react";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { Dashboard } from "src/components/Dashboard/Dashboard";
 import { Header } from "src/components/Header/Header";
@@ -54,7 +55,7 @@ export const Application: React.FunctionComponent = () => {
         ) : null}
       </main>
       {/* Always rendered: this example is the hosted demo, where devtools are the point. */}
-      <SimulcastDevtools />
+      <TanStackDevtools plugins={[simulcastDevtoolsPlugin({ client })]} />
     </RealtimeProvider>
   );
 };

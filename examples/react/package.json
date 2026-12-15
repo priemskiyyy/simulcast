@@ -21,6 +21,7 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",
+    "@tanstack/react-devtools": "0.10.15",
     "@priemskiyyy/simulcast-codegen": "workspace:*",
     "@priemskiyyy/simulcast-devtools": "workspace:*",
     "tailwindcss": "4.3.3"

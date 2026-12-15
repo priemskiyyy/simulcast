@@ -117,9 +117,9 @@ shows which adapters share a connection, who owns retries, and what
 ## Live demo and devtools
 
 Open the [hosted Mission Control demo](https://priemskiyyy.github.io/simulcast/demo/),
-then the Simulcast Devtools launcher. Add and remove consumers, watch listener
-counts, and confirm one native subscription per channel. No backend, account, or
-credentials.
+then its TanStack Devtools, which include the Simulcast plugin. Add and remove
+consumers, watch listener counts, and confirm one native subscription per
+channel. No backend, account, or credentials.
 
 ![Simulcast browser devtools showing connection state, shared channels, listener counts, and the event timeline.](docs/public/images/devtools.png)
 
