@@ -17,10 +17,10 @@ updates through six generated event hooks and four shared subscriptions.
 ## Open the live demo
 
 The React example is hosted at <a :href="withBase('/demo/')" target="_blank" rel="noreferrer">priemskiyyy.github.io/simulcast/demo</a>
-with no backend, account, or credentials. The demo includes TanStack Devtools
-with the Simulcast plugin. Open the devtools, add and remove consumers, watch
-listener counts, and confirm that several widgets share one native subscription
-per channel.
+with no backend, account, or credentials. The demo includes the Simulcast
+Devtools launcher and the same inspector as a tab in TanStack Devtools. Open
+either, add and remove consumers, watch listener counts, and confirm that several
+widgets share one native subscription per channel.
 
 ## Run an example without credentials
 

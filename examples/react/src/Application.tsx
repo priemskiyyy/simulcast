@@ -7,7 +7,10 @@ import {
 } from "example-shared";
 import { useMemo, useReducer, useState } from "react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
-import { simulcastDevtoolsPlugin } from "@priemskiyyy/simulcast-devtools/react";
+import {
+  SimulcastDevtools,
+  simulcastDevtoolsPlugin,
+} from "@priemskiyyy/simulcast-devtools/react";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { Dashboard } from "src/components/Dashboard/Dashboard";
 import { Header } from "src/components/Header/Header";
@@ -55,7 +58,12 @@ export const Application: React.FunctionComponent = () => {
         ) : null}
       </main>
       {/* Always rendered: this example is the hosted demo, where devtools are the point. */}
-      <TanStackDevtools plugins={[simulcastDevtoolsPlugin({ client })]} />
+      <SimulcastDevtools />
+      {/* The Simulcast launcher holds the bottom-right corner, so the TanStack trigger sits higher in the same right gutter. */}
+      <TanStackDevtools
+        plugins={[simulcastDevtoolsPlugin({ client })]}
+        config={{ triggerMode: "fixed", position: "middle-right" }}
+      />
     </RealtimeProvider>
   );
 };
