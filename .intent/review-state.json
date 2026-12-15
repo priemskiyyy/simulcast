@@ -672,6 +672,42 @@
       "evidence": [
         "Changed: scripts/verify-release.mjs at cabe0ac386399f54b53edee1cd9303551ef5a065"
       ]
+    },
+    "source:README.md": {
+      "fingerprint": "83b506a80eee705cee05ef47f9904fed582835a2cbefe38af4edee54cf1a27f9",
+      "snapshot": {
+        "README.md": "9b73e4a353e90381858e8498d79c3d41fa0ec711a1de4c2ddd1deee11478d268"
+      },
+      "head": "b279ecde76049a3799eab21adea59fa46d112f0c",
+      "outcome": "no-change",
+      "reason": "The hosted demo mounts the inspector as a TanStack Devtools plugin, and its docs say so. No package API or behavior changed.",
+      "evidence": [
+        "Changed: README.md at b279ecde76049a3799eab21adea59fa46d112f0c"
+      ]
+    },
+    "source:docs/examples.md": {
+      "fingerprint": "fcabe3d4f41698356573c3589557b52ea69d46f9d8d4bf9baef5379c219abc3c",
+      "snapshot": {
+        "docs/examples.md": "043c93cb7bc0ad3e8cf084b88ce34364a86e43ce27d95ab3594724e870baa5f2"
+      },
+      "head": "b279ecde76049a3799eab21adea59fa46d112f0c",
+      "outcome": "no-change",
+      "reason": "The hosted demo mounts the inspector as a TanStack Devtools plugin, and its docs say so. No package API or behavior changed.",
+      "evidence": [
+        "Changed: docs/examples.md at b279ecde76049a3799eab21adea59fa46d112f0c"
+      ]
+    },
+    "source:examples/react/src/Application.tsx": {
+      "fingerprint": "f44ac495c3b399a65940b33643a034b013dbf11cf84450b719ef9809862ff668",
+      "snapshot": {
+        "examples/react/src/Application.tsx": "c099869c3deffbe34e3a0dec68c40d347d003045b7544c067c9bda372b798919"
+      },
+      "head": "b279ecde76049a3799eab21adea59fa46d112f0c",
+      "outcome": "no-change",
+      "reason": "The hosted demo mounts the inspector as a TanStack Devtools plugin, and its docs say so. No package API or behavior changed.",
+      "evidence": [
+        "Changed: examples/react/src/Application.tsx at b279ecde76049a3799eab21adea59fa46d112f0c"
+      ]
     }
   }
 }
