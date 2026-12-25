@@ -13,6 +13,6 @@
     "@priemskiyyy/simulcast": "workspace:*",
     "@priemskiyyy/simulcast-phoenix": "workspace:*",
     "@priemskiyyy/simulcast-supabase": "workspace:*",
-    "ws": "8.21.3"
+    "ws": "8.23.4"
   }
 }
