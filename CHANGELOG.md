@@ -1,5 +1,9 @@
 # Changelog
 
+## @priemskiyyy/simulcast-codegen 0.4.2 - 2026-12-25
+
+- Uses `@effect/cli` 0.77.2, which brings `toml` 4 instead of 3, and with it fewer known holes. The generator never reads a TOML file, and its output does not change.
+
 ## @priemskiyyy/simulcast 0.4.1 - 2026-12-14
 
 - Ships the `realtime-client`, `typed-events`, `presence-and-native-apis`, `write-adapter`, `test-realtime` and `migrate-to-simulcast` agent skills. `npx @tanstack/intent@latest install` adds guidance to load them to an agent config file.
