@@ -708,6 +708,18 @@
       "evidence": [
         "Changed: examples/react/src/Application.tsx at eb0bd96d3cfe038ac3dbfda925c6edc0c281ac94"
       ]
+    },
+    "source:pnpm-workspace.yaml": {
+      "fingerprint": "cee1c8ba72323db914a75f93ba668519292c99a520e7ae360cf1c6fe68911917",
+      "snapshot": {
+        "pnpm-workspace.yaml": "6a6406f382bf22cb5aa6bb6e6fba020852fcfa75d52b31f3dfed2c74bfd6c2c8"
+      },
+      "head": "859d260e6815c3cf768d81d0054fe6bb2c62235d",
+      "outcome": "no-change",
+      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "evidence": [
+        "Changed: pnpm-workspace.yaml at 859d260e6815c3cf768d81d0054fe6bb2c62235d"
+      ]
     }
   }
 }
