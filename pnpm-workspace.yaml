@@ -20,3 +20,11 @@ minimumReleaseAgeExclude:
   - babel-preset-expo@57.0.12
   - expo@57.0.23
   - aedes@1.1.3
+
+# Known holes in what the examples and the tools bring along.
+overrides:
+  cross-spawn@7: ^7.1.1
+  seroval@1: ^1.6.8
+  shell-quote@1: ^1.11.0
+  vite@8: ^8.3.7
+  vitepress>vite: 6.4.6
