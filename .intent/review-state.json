@@ -70,11 +70,11 @@
       ]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
-      "fingerprint": "aba46108c1e99a80ccd0d65a4dd69319d66861cb6efcb5f201fd6d0cc16fe4ba",
+      "fingerprint": "35e837584c0e2204c24a414669e62debe14f0465b8241b412867d4da9a00c9cb",
       "snapshot": {
         "docs/codegen.md": "1f99647651b02bcf11a0abd4810b23b75cad6320b8e23f3e9038f823d8f3844f",
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "089bc08f457ad5f15d4df193c89f58af278bc0f31fd9b75b7b8f3810901b3576",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -83,11 +83,11 @@
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
         "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "df02c777076d40d0cc2adc21be296885a81a66b8",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "The skill of the generator only names its new version. The command and its output are the same.",
       "evidence": [
-        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at df02c777076d40d0cc2adc21be296885a81a66b8"
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
@@ -310,7 +310,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "eeeb308c4aff0b2654bfd9573845f1bebe9c3844d10d0bfa942d1f1e79b21b4a",
+      "fingerprint": "483f65cf139cbf10a152d8caa0552532ecd31ddda39c1b39a7caf5caf6706090",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
@@ -355,7 +355,7 @@
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "089bc08f457ad5f15d4df193c89f58af278bc0f31fd9b75b7b8f3810901b3576",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -425,11 +425,11 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "df02c777076d40d0cc2adc21be296885a81a66b8",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "The skill of the generator only names its new version. The command and its output are the same.",
       "evidence": [
-        "Changed: packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md, packages/adapters/pusher/skills/pusher-adapter/SKILL.md, packages/adapters/websocket/skills/websocket-adapter/SKILL.md, packages/codegen/skills/generate-event-hooks/SKILL.md, packages/core/skills/migrate-to-simulcast/SKILL.md, packages/core/skills/presence-and-native-apis/SKILL.md, packages/core/skills/realtime-client/SKILL.md, packages/core/skills/test-realtime/SKILL.md, packages/core/skills/typed-events/SKILL.md, packages/core/skills/write-adapter/SKILL.md, packages/devtools/skills/realtime-devtools/SKILL.md, packages/react/skills/react-realtime/SKILL.md, packages/solid/skills/solid-realtime/SKILL.md, packages/svelte/skills/svelte-realtime/SKILL.md, packages/vue/skills/vue-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at df02c777076d40d0cc2adc21be296885a81a66b8"
       ]
     },
     "source:packages/adapters/pusher/README.md": {
@@ -650,15 +650,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "f153b7e8e2ee6088163b6eab0f7e5119717673505c23e9716ebdf34b04ac4f49",
+      "fingerprint": "2e9d5fe7b318c1d4b64c1995a9252f989013937aa7a16e2acfd1103840b25fe7",
       "snapshot": {
-        "CHANGELOG.md": "400c7f66fdb0846ea0809e282555392b0cd4405e1e53bfb87ff1767fac4ca307"
+        "CHANGELOG.md": "fed861f39bff3ffc61d51b8f955f6e4b9e3aba992ed9f30cb30606649de4d76f"
       },
-      "head": "4c8f0681ecf8c67f02e788f6c454a7328e53bc84",
+      "head": "df02c777076d40d0cc2adc21be296885a81a66b8",
       "outcome": "no-change",
-      "reason": "Release preparation: versions and changelog only",
+      "reason": "The skill of the generator only names its new version. The command and its output are the same.",
       "evidence": [
-        "Changed: CHANGELOG.md at 97119d2fdf098825f216072e694bc3c9705e3de4"
+        "Changed: CHANGELOG.md at df02c777076d40d0cc2adc21be296885a81a66b8"
       ]
     },
     "source:scripts/verify-release.mjs": {
