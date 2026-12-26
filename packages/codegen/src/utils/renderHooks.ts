@@ -1,5 +1,5 @@
 import type { CodegenConfiguration } from "src/types/CodegenConfiguration";
-import { getHookNames } from "src/utils/getHookNames";
+import { DISPATCHER_NAME, getHookNames } from "src/utils/getHookNames";
 import { getImportSpecifier } from "src/utils/getImportSpecifier";
 
 /** Aliases only when the names differ, so the common case reads as a plain import. */
@@ -47,7 +47,7 @@ export const renderHooks = (
       `${name}.ts`,
       `${GENERATED_HEADER}import type { ChannelInput, PublicationHandler, UseChannelOptions } from ${runtime};
 import type { ${importBinding(configuration.events.type, "RealtimeEvents")} } from ${eventModule};
-import { ${importBinding(configuration.dispatcher.export, "useChannelEvent")} } from ${dispatcherModule};
+import { ${importBinding(configuration.dispatcher.export, DISPATCHER_NAME)} } from ${dispatcherModule};
 
 type EventDefinition = RealtimeEvents[${JSON.stringify(event)}];
 
@@ -56,7 +56,7 @@ export const ${name} = (
   onEvent: PublicationHandler<EventDefinition["payload"]>,
   options: UseChannelOptions<EventDefinition["payload"]> = {},
 ) => {
-  return useChannelEvent(channel, ${JSON.stringify(event)}, onEvent, options);
+  return ${DISPATCHER_NAME}(channel, ${JSON.stringify(event)}, onEvent, options);
 };
 `,
     );
