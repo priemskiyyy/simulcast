@@ -648,6 +648,9 @@ importers:
       '@priemskiyyy/simulcast-mqtt':
         specifier: workspace:*
         version: link:../../packages/adapters/mqtt
+      '@priemskiyyy/simulcast-pusher':
+        specifier: workspace:*
+        version: link:../../packages/adapters/pusher
       '@priemskiyyy/simulcast-socketio':
         specifier: workspace:*
         version: link:../../packages/adapters/socketio
