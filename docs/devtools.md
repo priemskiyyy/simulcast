@@ -172,8 +172,9 @@ if an error arrives.
 ## Record events
 
 The timeline records while devtools is mounted, even when collapsed. Pausing or
-clearing affects only the inspector. Payload capture is off initially; enabling
-it records `data` for subsequent events with property names such as `token`,
+clearing affects only the inspector. Payload capture is off initially, and the
+payload is hidden wherever the provider hands it over; enabling it records `data`
+for subsequent events with property names such as `token`,
 `authorization`, and `password` redacted. Contexts are copied into bounded text
 at capture time, so history retains no SDK objects. `maxEvents` is clamped to
 1–1000.

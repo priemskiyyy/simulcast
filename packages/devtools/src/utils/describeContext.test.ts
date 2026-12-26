@@ -123,3 +123,32 @@ test("rows summarize their context and are classified by source and type", () =>
     'message-created · {"text":"hi","token":"[Redacted]"}',
   );
 });
+
+test.each([
+  { name: "Phoenix", native: { payload: { text: "private" }, ref: "1" } },
+  {
+    name: "Supabase",
+    native: { type: "broadcast", payload: { a: "private" } },
+  },
+  { name: "Socket.IO", native: [{ text: "private" }, "private too"] },
+])("a payload stays hidden inside of what $name hands over", ({ native }) => {
+  const context = { event: "created", data: { text: "private" }, native };
+
+  expect(format(context, false)).toContain("created");
+  expect(format(context, false)).not.toContain("private");
+  expect(format(context, true)).toContain("private");
+});
+
+test("an error named by a text shows its message", () => {
+  const error = { message: "connection refused", code: "ECONNREFUSED" };
+
+  expect(
+    describeContext(event({ error }, { type: "error" }), false).summary,
+  ).toBe("connection refused (ECONNREFUSED)");
+  expect(
+    describeContext(
+      event({ error: { message: "lost", code: null } }, { type: "error" }),
+      false,
+    ).summary,
+  ).toBe("lost");
+});

@@ -53,7 +53,12 @@ export const inspectContext = (context: unknown, capturePayloads: boolean) => {
         continue;
       }
 
-      if (!capturePayloads && /^(data|info)$/i.test(key)) {
+      // Socket.IO hands over the arguments of the event as a list, and all of them are payload.
+      const isPayload =
+        /^(?:data|info|payload)$/i.test(key) ||
+        (key === "native" && Array.isArray(descriptor.value));
+
+      if (!capturePayloads && isPayload) {
         result[key] = "[Payload capture is off]";
         continue;
       }
