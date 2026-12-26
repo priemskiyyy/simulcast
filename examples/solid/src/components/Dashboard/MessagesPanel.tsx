@@ -1,7 +1,7 @@
-import type { Component } from "solid-js";
 import { formatRelativeTime } from "example-shared";
 import type { Message } from "example-shared";
 import { MessagesSquare, Users } from "lucide-solid";
+import type { Component } from "solid-js";
 import { For, Show } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

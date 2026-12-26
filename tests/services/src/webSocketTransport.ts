@@ -16,7 +16,9 @@ export const webSocketTransport = (headers: Record<string, string> = {}) => {
     accepted: () => accepted,
     connections: () => sockets.size,
     drop: () => {
-      for (const socket of sockets) socket.terminate();
+      for (const socket of sockets) {
+        socket.terminate();
+      }
     },
   };
 };

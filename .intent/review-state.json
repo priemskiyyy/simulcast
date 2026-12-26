@@ -18,38 +18,38 @@
       ]
     },
     "skill:packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": {
-      "fingerprint": "c0e6d504b6e6df97ec8221d42eb6ca8706d14b347957e65c7bd4851472f6a69b",
+      "fingerprint": "bb9e60840ad4891317263c8614540f69eb674994fd50ae97f48c30c6fd53432f",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
         "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
-        "packages/adapters/centrifugo/src/centrifugo.ts": "c61f24f14e1fed085e88328e633f54656e6826231f1dd6300dc0ca41b655f354",
+        "packages/adapters/centrifugo/src/centrifugo.ts": "b5f6f2147e3f347c1515da8e5e2fc65cd3d8c840e99e71c6df7f0a3b447aa160",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
-        "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "fa6e2b80a29673fad3fb8945e2bbb29d2608df46afb62c5f779b23ba9acaec58",
-        "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "27af4f08c6ab75d09914ca2aaf97ca81edced1be38645381312d2fdb38d31a24"
+        "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "4f4d85425faf9fd0e2fed1378ccf6398fdef457d45fa6a393434e58316ecc55c",
+        "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "ae16e723325c496208a9524feb33eb61e8619b540ddda3cf9b55a206b3cb37f6"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/adapters/centrifugo/src/centrifugo.ts, packages/adapters/centrifugo/src/utils/constants/connectionStates.ts, packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/adapters/pusher/skills/pusher-adapter/SKILL.md": {
-      "fingerprint": "8747a8e2dd9fd5c77673c397a0fd91007fb3bdca9818ab232f33b86a200a1af6",
+      "fingerprint": "d9c9bc97a6eead1c7b0c83bd9d065903ad55a53680562fe46d7308bf40f21b34",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
-        "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
+        "packages/adapters/pusher/src/pusher.ts": "e63fc8386e04eece1fa202526b872230901582a84ade5ecccedad4b8fd0b70f7",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/pusher/skills/pusher-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/adapters/pusher/src/pusher.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/adapters/websocket/skills/websocket-adapter/SKILL.md": {
@@ -70,68 +70,68 @@
       ]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
-      "fingerprint": "35e837584c0e2204c24a414669e62debe14f0465b8241b412867d4da9a00c9cb",
+      "fingerprint": "b1521c5cc26eb8e691c26331ca90370066abbdceffe8f8c16e45684d16043448",
       "snapshot": {
         "docs/codegen.md": "1f99647651b02bcf11a0abd4810b23b75cad6320b8e23f3e9038f823d8f3844f",
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
         "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
-        "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
+        "packages/codegen/src/generateHooks.ts": "7f94e293f5311cccc4a2bb22ae17bd3f22b76dc7c2724e5477505c3adc77662c",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
         "packages/codegen/src/utils/getHookNames.ts": "cb3904dcd1c01b6b4f0e518686d35457c79816ce8a5489f0070415fcdec62911",
-        "packages/codegen/src/utils/readEventMap.ts": "497629305ee1df9397dda799de871e2ed65168f3e25a794cd06af7433bd10417",
+        "packages/codegen/src/utils/readEventMap.ts": "8ad0c87d53201fbecfbc40a8a1b299a6863c04bf3ab831967e01f460c1985b2b",
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
-        "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a"
+        "packages/codegen/src/utils/writeGeneratedFiles.ts": "7d9ce8deed5622a4113dee4d7000d81a7a83e6593a25ef31dd2bbd9bb5c2d4f2"
       },
-      "head": "df02c777076d40d0cc2adc21be296885a81a66b8",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "The skill of the generator only names its new version. The command and its output are the same.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at df02c777076d40d0cc2adc21be296885a81a66b8"
+        "Changed: packages/codegen/src/generateHooks.ts, packages/codegen/src/utils/readEventMap.ts, packages/codegen/src/utils/writeGeneratedFiles.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "4e0c4d878df1e3081ecb5bd69c378d82d1a0a1750457cd0188f3ff71f6b7c7f3",
+      "fingerprint": "8ed1798877082f7755517b55bf0c6386bae096b8706b4b6fed5a9ba44b40c72b",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
-        "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
+        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/skills/migrate-to-simulcast/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/core/src/utils/RealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "cbe498a4b8f1256331c62649a2f96eeea417e1597dbed03cf01316447aea97cc",
+      "fingerprint": "603130cefad443dbaacb9d209deeff719e4b9131d7b3688a1381f325236ef3c1",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
-        "packages/adapters/phoenix/src/phoenix.ts": "63213bf3728d2cc8b4e08367401cac923a57232fe1db8d8977bb00db29bc2820",
-        "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
-        "packages/adapters/supabase/src/supabase.ts": "e7a5615eebfd81f3a49b5e5220feb7a4d435ef4a78214302bf0c05cfd8a663a3",
+        "packages/adapters/phoenix/src/phoenix.ts": "eb49d2ccda25a72e84aeeca604cef9b928a26d754ee012fd66bfa7dc7ba9c173",
+        "packages/adapters/pusher/src/pusher.ts": "e63fc8386e04eece1fa202526b872230901582a84ade5ecccedad4b8fd0b70f7",
+        "packages/adapters/supabase/src/supabase.ts": "0675c806cf00d691680bf374f183f05ac861fa3f7fb1b7a90dcbe1a8dfee813d",
         "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
-        "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
-        "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
+        "packages/core/src/utils/RealtimeChannels.ts": "3dfc123ddeb40dbc6c8c25c4c462935ff6f0c769772113b1ef1937f212f2d5cf",
+        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/skills/presence-and-native-apis/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/src/pusher.ts, packages/adapters/supabase/src/supabase.ts, packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
-      "fingerprint": "4ca9de2126957409649534587a2b98c94a6ece930d15d608b89b59547b5b5cbd",
+      "fingerprint": "3d788a6431f7023ed44f46401d51e2668922bd34a7cfe9d511ff785a0e138887",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
@@ -139,14 +139,14 @@
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "packages/core/skills/realtime-client/SKILL.md": "6dfe99ab8c6c0387ae77ea3504eb18ecc42d0236790f00aa7e9c24fcb96e403d",
-        "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
-        "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec"
+        "packages/core/src/utils/RealtimeChannels.ts": "3dfc123ddeb40dbc6c8c25c4c462935ff6f0c769772113b1ef1937f212f2d5cf",
+        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/skills/realtime-client/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/core/skills/test-realtime/SKILL.md": {
@@ -185,47 +185,47 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "bfa24b9a111a258acd136cc12b29dcebd0684952123dd861109ed8372cf068ba",
+      "fingerprint": "3bee8b7c6c2cc1d5edf6bb06c3ce82c18fc30fc198c396117ee6528c809f5e56",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/writing-an-adapter.md": "5ba61fddb4d3edf03ffa1c613780f02e9e9078ea70c9040c7deb3c3538cddcbd",
         "packages/core/skills/write-adapter/SKILL.md": "19c74df30ba11f492310236320c4c3d3a4d3fc702dd2886fce3d8df6215fafa6",
-        "packages/core/src/testing/testRealtimeAdapter.ts": "a2c9f85f8d5be0bae028ba6ad5774e0c209d597379adad2349c491de6d600e95",
+        "packages/core/src/testing/testRealtimeAdapter.ts": "1cf76bb2fef0f8bfbad294012d3851d76b07a6d0a734c3d5fa04630e6df68db4",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
         "packages/core/src/types/AdapterSubscription.ts": "202a5860de59f56c00c4690edccb82d6d36d4ea09ee3097b4b58b2009a961769",
-        "packages/core/src/types/AdapterSubscriptionObserver.ts": "f49c30dda67f137dfd79f16774fc8c52e749d19d1e5ba5ea26cc4c42815dcf60",
+        "packages/core/src/types/AdapterSubscriptionObserver.ts": "3ca6f129f87f560b64c2fc0c2a798a4caeb18b0e00b913c9fc1bed816999baf8",
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/core/skills/write-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/core/src/testing/testRealtimeAdapter.ts, packages/core/src/types/AdapterSubscriptionObserver.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/devtools/skills/realtime-devtools/SKILL.md": {
-      "fingerprint": "c80ec021d440aa2549f2483c8034dc8a3d12db526b8369345b1e61ab99859f64",
+      "fingerprint": "8209d45062984cee21bc97b4d654c6380cca4f8a680480e80a4170c114016ad1",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/devtools.md": "400dbf2096b7324186a956c83f635aaf21d84fd02eba65358dda26263a092033",
         "packages/devtools/skills/realtime-devtools/SKILL.md": "1e15cd8b6073f501935e5c09d3cab7ce168e99dc76fc5be442d72a4e889c13cf",
-        "packages/devtools/src/SimulcastDevtools.ts": "1c82edec5e661137f727648d52849fcfd875723e69e5b65f61b7a9ec1fc1c287",
-        "packages/devtools/src/SimulcastDevtoolsPanel.ts": "6f27a0ac4a685f7020eafc338125abeea7210a0671380598d0c905e8693fe31a",
-        "packages/devtools/src/react.ts": "99aa01bf84e3a9a3a2679c233abf0b97b0876208bb9b8ae9f88308d56de077e0",
+        "packages/devtools/src/SimulcastDevtools.ts": "d54a9024d16937bf8de046ed6fd214c4eaf4147e3080707181bfa3deaf015761",
+        "packages/devtools/src/SimulcastDevtoolsPanel.ts": "8b023fc327bf2997557164770e69e4309600bc6bc608cb497d9e0029c122e756",
+        "packages/devtools/src/react.ts": "93f247406067de79169fd61bc6d2481d0b80ff9aae770736ca0d6ce410f022d9",
         "packages/devtools/src/simulcastDevtoolsPlugin.ts": "0cdaf44000c98832930d5dd2a743efbacedf6b7cfdfb3393d5037413fbfcc139",
-        "packages/devtools/src/svelte.ts": "1ac1034208c3e87740536219afba12174604f725a9d4a864b9349912d0777006",
+        "packages/devtools/src/svelte.ts": "f8c19ac81a25b404d22f389c978bc0e44bd5ded2cae2322a3e03eeedf27f5999",
         "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/devtools/skills/realtime-devtools/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/devtools/src/SimulcastDevtools.ts, packages/devtools/src/SimulcastDevtoolsPanel.ts, packages/devtools/src/react.ts, packages/devtools/src/svelte.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/react/skills/react-realtime/SKILL.md": {
-      "fingerprint": "c31b44613014dd7005e67f900bad7610fd6231546f6240fa2165b5fa0200077f",
+      "fingerprint": "e3a19673156d9b895d3ada3fc922758602ade4da8e9284a48ebccbcfe1a2d0f6",
       "snapshot": {
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
@@ -235,38 +235,38 @@
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "bf80b03f2d00bd2994a2acd274e20078ff141df304f6a478b7df942ab9333174",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "26694d208ccf1000a686f607301fdc11717269b8b21d7e50ca876fb2f116ff05",
         "packages/react/src/hooks/useChannel.ts": "17067bdee49c5601c891bbf5fa557717235702cf27a530d57298cc7e6bff25ae",
         "packages/react/src/hooks/useChannelDemand.ts": "07d0c2ba9dba8fd46966169c4e19549967321018fbca59a7d5a5ff5ee49346ce",
-        "packages/react/src/hooks/useChannelStatus.ts": "d7f5b03a056eaf3d89bca7b736893dfdcc16ad6912e22c041cbdf03535ddf86a",
+        "packages/react/src/hooks/useChannelStatus.ts": "6fdde5a024e6721f196d237b5dd9c8dd30c6da8c415d065bc23103002910d68f",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/react/skills/react-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useChannelStatus.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/solid/skills/solid-realtime/SKILL.md": {
-      "fingerprint": "a09f0676b1daed213244f8dcc6487614196401a12f266596fada7bb545559c81",
+      "fingerprint": "cc0d683115024ab411b7e1ba21f99c3f6926e3cb970f52fec23f44171549b7d9",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/solid.md": "7d1eeab22bec90a4631f419e6dab37fc723538d64a6eda0cd93882b759ae86ac",
         "packages/solid/skills/solid-realtime/SKILL.md": "cecd775b59d3ae30cf485b1233942d3705fe03b7901bfe8639107df65e6ab8ff",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
-        "packages/solid/src/primitives/internal/useObservableValue.ts": "af6fa1efdda1c9d2add13279edba104e5d8057b3237e37beed6732b9964d3fc6",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "673700d87372f7c3c966c3140a4f32da80fedea7d64ac3fb975747ebe9a82409",
         "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
         "packages/solid/src/primitives/useChannelStatus.ts": "c5eed321f3f4adeb5bbb3ee7da7bf947c3bad553612ad6c23e772128c1ad9ef8",
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/solid/skills/solid-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/solid/src/primitives/internal/useObservableValue.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "skill:packages/svelte/skills/svelte-realtime/SKILL.md": {
@@ -290,27 +290,27 @@
       ]
     },
     "skill:packages/vue/skills/vue-realtime/SKILL.md": {
-      "fingerprint": "8484ef9eeb4653dabb54eed8a10f286b48afa8c875500fb65dec6c6c130cef12",
+      "fingerprint": "66143e6c9de309c7aa5a79b91ab6e6c05485bc5df0eb49e5ac47f5881c808dd4",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/vue.md": "80f5fcfc660ff357895ec66ced0d35de78d7c14d2c9e8289eed8c1e055056a6d",
         "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
-        "packages/vue/src/components/RealtimeProvider.ts": "ed459095c37f65ab40873e949c3ecbf5717f15473bac10d62b307d00b7eedf33",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "4577e04613cd88a032726283c32a3079bfd4fc4396d9a1b7a0cf9686a54cf5b9",
-        "packages/vue/src/composables/useChannel.ts": "0df3376d1d8b0901274f23791c2e9db4d8530ec6e2bcc9f6379fd2e2e80866b1",
-        "packages/vue/src/composables/useChannelStatus.ts": "12f53d51670c0bfa087e62b9a77321b25c7f4d64a3749e81a6980d2fa3bb7915",
-        "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
+        "packages/vue/src/components/RealtimeProvider.ts": "584980e40fbed7ce11cab23ffc174f79dedcfc9d16ed0c6c1588b080ecfa5a45",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "5c6809a503fc4115d5af22536d4e2c639b89a1d7465ca4313f5b62773062d2bb",
+        "packages/vue/src/composables/useChannel.ts": "9fa3614632aca748231e815bb26e844f7ae8349cd0a1a38e6ca11453c813613b",
+        "packages/vue/src/composables/useChannelStatus.ts": "36b4cb19d2c2a8b2a4b9353870abcabb60b4b839f9e2011107e0154e2318604e",
+        "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/vue/skills/vue-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "Changed: packages/vue/src/components/RealtimeProvider.ts, packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannel.ts, packages/vue/src/composables/useChannelStatus.ts, packages/vue/src/composables/useRealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "483f65cf139cbf10a152d8caa0552532ecd31ddda39c1b39a7caf5caf6706090",
+      "fingerprint": "cd04efdeaab794d2a3ce22ea53aba2582f037d0fcf035ca27bbdf707a620e60d",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
@@ -339,17 +339,17 @@
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240",
         "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
-        "packages/adapters/centrifugo/src/centrifugo.ts": "c61f24f14e1fed085e88328e633f54656e6826231f1dd6300dc0ca41b655f354",
+        "packages/adapters/centrifugo/src/centrifugo.ts": "b5f6f2147e3f347c1515da8e5e2fc65cd3d8c840e99e71c6df7f0a3b447aa160",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
-        "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "fa6e2b80a29673fad3fb8945e2bbb29d2608df46afb62c5f779b23ba9acaec58",
-        "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "27af4f08c6ab75d09914ca2aaf97ca81edced1be38645381312d2fdb38d31a24",
-        "packages/adapters/phoenix/src/phoenix.ts": "63213bf3728d2cc8b4e08367401cac923a57232fe1db8d8977bb00db29bc2820",
+        "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "4f4d85425faf9fd0e2fed1378ccf6398fdef457d45fa6a393434e58316ecc55c",
+        "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "ae16e723325c496208a9524feb33eb61e8619b540ddda3cf9b55a206b3cb37f6",
+        "packages/adapters/phoenix/src/phoenix.ts": "eb49d2ccda25a72e84aeeca604cef9b928a26d754ee012fd66bfa7dc7ba9c173",
         "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
-        "packages/adapters/pusher/src/pusher.ts": "8f65cd34cccb7d0862a8b3e7fd3f64ffa1facc6d823f5c88f05ad7a2d4818a37",
+        "packages/adapters/pusher/src/pusher.ts": "e63fc8386e04eece1fa202526b872230901582a84ade5ecccedad4b8fd0b70f7",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf",
-        "packages/adapters/supabase/src/supabase.ts": "e7a5615eebfd81f3a49b5e5220feb7a4d435ef4a78214302bf0c05cfd8a663a3",
+        "packages/adapters/supabase/src/supabase.ts": "0675c806cf00d691680bf374f183f05ac861fa3f7fb1b7a90dcbe1a8dfee813d",
         "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "e100447117a47bb84c02d1a54f538d13ad7c7f44f7d03d86df0defac6900cdcb",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
@@ -357,12 +357,12 @@
         "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5",
         "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
-        "packages/codegen/src/generateHooks.ts": "d68ce83d8af5a4e92333ecda79cdbdc23b4b866ad72d348eafa8eaac27e54978",
+        "packages/codegen/src/generateHooks.ts": "7f94e293f5311cccc4a2bb22ae17bd3f22b76dc7c2724e5477505c3adc77662c",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
         "packages/codegen/src/utils/getHookNames.ts": "cb3904dcd1c01b6b4f0e518686d35457c79816ce8a5489f0070415fcdec62911",
-        "packages/codegen/src/utils/readEventMap.ts": "497629305ee1df9397dda799de871e2ed65168f3e25a794cd06af7433bd10417",
+        "packages/codegen/src/utils/readEventMap.ts": "8ad0c87d53201fbecfbc40a8a1b299a6863c04bf3ab831967e01f460c1985b2b",
         "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
-        "packages/codegen/src/utils/writeGeneratedFiles.ts": "645f72aada2cae342f82176d4d7ea1540ebbfab763907ed7ffd661df1a97789a",
+        "packages/codegen/src/utils/writeGeneratedFiles.ts": "7d9ce8deed5622a4113dee4d7000d81a7a83e6593a25ef31dd2bbd9bb5c2d4f2",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
         "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
@@ -373,39 +373,39 @@
         "packages/core/skills/typed-events/references/wire-formats.md": "076e3a9e4f30160447ccd128bbe9ad63bf11eb8dc4ed994380014d2f9973191d",
         "packages/core/skills/write-adapter/SKILL.md": "19c74df30ba11f492310236320c4c3d3a4d3fc702dd2886fce3d8df6215fafa6",
         "packages/core/src/mock/createMockAdapter.ts": "2f9e492bf11b93ae0f44d6e4a0eb59ad6a974f50189daeab24ac53e1eca1ba38",
-        "packages/core/src/testing/testRealtimeAdapter.ts": "a2c9f85f8d5be0bae028ba6ad5774e0c209d597379adad2349c491de6d600e95",
+        "packages/core/src/testing/testRealtimeAdapter.ts": "1cf76bb2fef0f8bfbad294012d3851d76b07a6d0a734c3d5fa04630e6df68db4",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
         "packages/core/src/types/AdapterSubscription.ts": "202a5860de59f56c00c4690edccb82d6d36d4ea09ee3097b4b58b2009a961769",
-        "packages/core/src/types/AdapterSubscriptionObserver.ts": "f49c30dda67f137dfd79f16774fc8c52e749d19d1e5ba5ea26cc4c42815dcf60",
+        "packages/core/src/types/AdapterSubscriptionObserver.ts": "3ca6f129f87f560b64c2fc0c2a798a4caeb18b0e00b913c9fc1bed816999baf8",
         "packages/core/src/types/ChannelEventConfiguration.ts": "f2be6c7ce14263828faf61384a0794f15c2bafcba14d1e89115ffc15377c3d0c",
         "packages/core/src/types/EventDefinition.ts": "93909e6e71b793b4146b5f56c52273d69bfc816dbe4177542e6dda8a202d2ba8",
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
-        "packages/core/src/utils/RealtimeChannels.ts": "dee089c9b7ee0549686b949ed7a1059f8e1d2b168c1788ecc227a2248efa4ccd",
-        "packages/core/src/utils/RealtimeClient.ts": "d5ccfc04df47de865f52a6c7718f51f8c6ca8a5ee67d1f1dc73153a581ed25ec",
+        "packages/core/src/utils/RealtimeChannels.ts": "3dfc123ddeb40dbc6c8c25c4c462935ff6f0c769772113b1ef1937f212f2d5cf",
+        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc",
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6",
         "packages/devtools/skills/realtime-devtools/SKILL.md": "1e15cd8b6073f501935e5c09d3cab7ce168e99dc76fc5be442d72a4e889c13cf",
-        "packages/devtools/src/SimulcastDevtools.ts": "1c82edec5e661137f727648d52849fcfd875723e69e5b65f61b7a9ec1fc1c287",
-        "packages/devtools/src/SimulcastDevtoolsPanel.ts": "6f27a0ac4a685f7020eafc338125abeea7210a0671380598d0c905e8693fe31a",
-        "packages/devtools/src/react.ts": "99aa01bf84e3a9a3a2679c233abf0b97b0876208bb9b8ae9f88308d56de077e0",
+        "packages/devtools/src/SimulcastDevtools.ts": "d54a9024d16937bf8de046ed6fd214c4eaf4147e3080707181bfa3deaf015761",
+        "packages/devtools/src/SimulcastDevtoolsPanel.ts": "8b023fc327bf2997557164770e69e4309600bc6bc608cb497d9e0029c122e756",
+        "packages/devtools/src/react.ts": "93f247406067de79169fd61bc6d2481d0b80ff9aae770736ca0d6ce410f022d9",
         "packages/devtools/src/simulcastDevtoolsPlugin.ts": "0cdaf44000c98832930d5dd2a743efbacedf6b7cfdfb3393d5037413fbfcc139",
-        "packages/devtools/src/svelte.ts": "1ac1034208c3e87740536219afba12174604f725a9d4a864b9349912d0777006",
+        "packages/devtools/src/svelte.ts": "f8c19ac81a25b404d22f389c978bc0e44bd5ded2cae2322a3e03eeedf27f5999",
         "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1",
         "packages/react/skills/react-realtime/SKILL.md": "d5eaf32315feeedff66f30370cd4794faf0f89865c85b61ff0a9ea0c304a9836",
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "bf80b03f2d00bd2994a2acd274e20078ff141df304f6a478b7df942ab9333174",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "26694d208ccf1000a686f607301fdc11717269b8b21d7e50ca876fb2f116ff05",
         "packages/react/src/hooks/useChannel.ts": "17067bdee49c5601c891bbf5fa557717235702cf27a530d57298cc7e6bff25ae",
         "packages/react/src/hooks/useChannelDemand.ts": "07d0c2ba9dba8fd46966169c4e19549967321018fbca59a7d5a5ff5ee49346ce",
-        "packages/react/src/hooks/useChannelStatus.ts": "d7f5b03a056eaf3d89bca7b736893dfdcc16ad6912e22c041cbdf03535ddf86a",
+        "packages/react/src/hooks/useChannelStatus.ts": "6fdde5a024e6721f196d237b5dd9c8dd30c6da8c415d065bc23103002910d68f",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342",
         "packages/solid/skills/solid-realtime/SKILL.md": "cecd775b59d3ae30cf485b1233942d3705fe03b7901bfe8639107df65e6ab8ff",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
-        "packages/solid/src/primitives/internal/useObservableValue.ts": "af6fa1efdda1c9d2add13279edba104e5d8057b3237e37beed6732b9964d3fc6",
+        "packages/solid/src/primitives/internal/useObservableValue.ts": "673700d87372f7c3c966c3140a4f32da80fedea7d64ac3fb975747ebe9a82409",
         "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
         "packages/solid/src/primitives/useChannelStatus.ts": "c5eed321f3f4adeb5bbb3ee7da7bf947c3bad553612ad6c23e772128c1ad9ef8",
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
@@ -418,18 +418,18 @@
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6",
         "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
-        "packages/vue/src/components/RealtimeProvider.ts": "ed459095c37f65ab40873e949c3ecbf5717f15473bac10d62b307d00b7eedf33",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "4577e04613cd88a032726283c32a3079bfd4fc4396d9a1b7a0cf9686a54cf5b9",
-        "packages/vue/src/composables/useChannel.ts": "0df3376d1d8b0901274f23791c2e9db4d8530ec6e2bcc9f6379fd2e2e80866b1",
-        "packages/vue/src/composables/useChannelStatus.ts": "12f53d51670c0bfa087e62b9a77321b25c7f4d64a3749e81a6980d2fa3bb7915",
-        "packages/vue/src/composables/useRealtimeClient.ts": "b90864b34075e054c5e2db440a6adc90b8359517c91ca1bb99aa0bb607894238",
+        "packages/vue/src/components/RealtimeProvider.ts": "584980e40fbed7ce11cab23ffc174f79dedcfc9d16ed0c6c1588b080ecfa5a45",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "5c6809a503fc4115d5af22536d4e2c639b89a1d7465ca4313f5b62773062d2bb",
+        "packages/vue/src/composables/useChannel.ts": "9fa3614632aca748231e815bb26e844f7ae8349cd0a1a38e6ca11453c813613b",
+        "packages/vue/src/composables/useChannelStatus.ts": "36b4cb19d2c2a8b2a4b9353870abcabb60b4b839f9e2011107e0154e2318604e",
+        "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "df02c777076d40d0cc2adc21be296885a81a66b8",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "The skill of the generator only names its new version. The command and its output are the same.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/codegen/skills/generate-event-hooks/SKILL.md at df02c777076d40d0cc2adc21be296885a81a66b8"
+        "Changed: packages/adapters/centrifugo/src/centrifugo.ts, packages/adapters/centrifugo/src/utils/constants/connectionStates.ts, packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts, packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/src/pusher.ts, packages/adapters/supabase/src/supabase.ts, packages/codegen/src/generateHooks.ts, packages/codegen/src/utils/readEventMap.ts, packages/codegen/src/utils/writeGeneratedFiles.ts, packages/core/src/testing/testRealtimeAdapter.ts, packages/core/src/types/AdapterSubscriptionObserver.ts, packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts, packages/devtools/src/SimulcastDevtools.ts, packages/devtools/src/SimulcastDevtoolsPanel.ts, packages/devtools/src/react.ts, packages/devtools/src/svelte.ts, packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useChannelStatus.ts, packages/solid/src/primitives/internal/useObservableValue.ts, packages/vue/src/components/RealtimeProvider.ts, packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannel.ts, packages/vue/src/composables/useChannelStatus.ts, packages/vue/src/composables/useRealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:packages/adapters/pusher/README.md": {
@@ -445,15 +445,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "532f33d81d34209fc7804d2bd47f0a27cc2e15d03b94b59a8c5a2f6973493ac7",
+      "fingerprint": "46b3f22f5b71e140f0079d43c5d56dee332452a04952d10d045ac84e35a68e4c",
       "snapshot": {
-        "CONTRIBUTING.md": "b856cc6f272ce5b41f3731d89b087e4a46c6d271519a11091212108a5d14e27f"
+        "CONTRIBUTING.md": "4edc72c39a5ceb139fefa26156e76c8ff8f609b8c5f1dd226977d964f231b958"
       },
-      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 6e161936a6393002e0d5bcab188ec72b678fad54"
+        "Changed: CONTRIBUTING.md at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -625,27 +625,27 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "3d397306ba92f08f8fd0b04d748acefdcae7ca90ff55558ae6deaad12c6c1fd6",
+      "fingerprint": "70a570fac2aa7448ebfb5f08b1b412a2b3ee2ff08a879064b23f6ccf604be2fd",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "a70e00820d9a8fcf061dc42cea26c00f489c1871d74930afda8b5b81c2a308c2"
+        "scripts/verify-snippets.mjs": "171db8b67f245d47fd13efdf02dcb60dc736998fbb70ee15c8ae3c1cae9aa4d0"
       },
-      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: scripts/verify-snippets.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
+        "Changed: scripts/verify-snippets.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "531a7c3740bab44c250717879db571f058bf3943854c85abe554003f36bae4e0",
+      "fingerprint": "66d52b2291549cd463d03440de26b437c65a09abcc2d9d434add290c2fc4b142",
       "snapshot": {
-        "vitest.config.ts": "0ef66ef28fcc7135830a6623166a0e2c43b829046652e7b3a5608e2263c13633"
+        "vitest.config.ts": "63eabd5bb163d1dab0d4562a4e1c2c810fd8cb19286489a7c0f6587f6725b3d5"
       },
-      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: vitest.config.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+        "Changed: vitest.config.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:CHANGELOG.md": {
@@ -697,15 +697,15 @@
       ]
     },
     "source:examples/react/src/Application.tsx": {
-      "fingerprint": "2c55d1b97e00a88f245bb2be04164d1cb105ad5045b47681251ef2fdda5cd488",
+      "fingerprint": "0b25bab043b50fbe99e097edb30e6e96367397e5a21b976a6d9b45358aaa96c3",
       "snapshot": {
-        "examples/react/src/Application.tsx": "b51aacc3ae65903849ea28fb9a509073786ae77d8431eae8a4031f5603dfc1d7"
+        "examples/react/src/Application.tsx": "c8d048ad0ce963f9c8532e9cf494e90e5ff2af4cb87e1fbc123c81f6e7c98a93"
       },
-      "head": "eb0bd96d3cfe038ac3dbfda925c6edc0c281ac94",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "The hosted demo shows the standalone launcher beside the TanStack Devtools plugin, and its docs say so. No package API or behavior changed.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: examples/react/src/Application.tsx at eb0bd96d3cfe038ac3dbfda925c6edc0c281ac94"
+        "Changed: examples/react/src/Application.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:pnpm-workspace.yaml": {
@@ -961,27 +961,27 @@
       ]
     },
     "source:packages/adapters/websocket/src/conformance.test.ts": {
-      "fingerprint": "825009b22553cd1f1a6707618ef2c0cc3ee9f790715d94e207b9c0bb963b1233",
+      "fingerprint": "2ed6a0bdf4eb5fb0905a645f6ecf1f47856accbd8f0004f8af6fd73e88ebd4eb",
       "snapshot": {
-        "packages/adapters/websocket/src/conformance.test.ts": "19583e769dc147e58531bf958de7aa5c46fa4c48b9dd51a57afc0f2ad8d12507"
+        "packages/adapters/websocket/src/conformance.test.ts": "a806546ff6825e79ee4629139a504d3ce8c5aacd5c063a80ed407aaf15fb9a00"
       },
-      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/websocket/src/conformance.test.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+        "Changed: packages/adapters/websocket/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:packages/adapters/websocket/src/websocket.test.ts": {
-      "fingerprint": "66d0b7711bbc0137fc7260862ef7b9e4ca0add4b4d94d180dacfc9d77cf7705b",
+      "fingerprint": "ecf4aa4176857a7f004862a3d8073e239996906c935a93522a275afde2508e60",
       "snapshot": {
-        "packages/adapters/websocket/src/websocket.test.ts": "462dc00440e99eaa5dd655d63d2b0572316cb41e50442a2b6934b630204d062d"
+        "packages/adapters/websocket/src/websocket.test.ts": "20bb0acc4e4e191e735498167936989ec5f7204f57e8a5ded151c2205c021789"
       },
-      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/adapters/websocket/src/websocket.test.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+        "Changed: packages/adapters/websocket/src/websocket.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:packages/adapters/websocket/tsconfig.json": {
@@ -997,15 +997,15 @@
       ]
     },
     "source:packages/codegen/src/utils/createEventMapSource.ts": {
-      "fingerprint": "83a47541a7de182c1ee198b8dbdf263a96ce780039c79ef3ffd4dc3435bf3976",
+      "fingerprint": "3542d78c643084d88f822efeaa751d25164b19165002a8eb1145f1e406b2a496",
       "snapshot": {
-        "packages/codegen/src/utils/createEventMapSource.ts": "f6ab13a55fb68bc586dd71a56e269083021c933819e835a58cf78c912c60eba3"
+        "packages/codegen/src/utils/createEventMapSource.ts": "abb238c091be140ff611bdea88979c9207f8cff106413bc14ce1db65de2fbf1e"
       },
-      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: packages/codegen/src/utils/createEventMapSource.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+        "Changed: packages/codegen/src/utils/createEventMapSource.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:packages/codegen/tsconfig.json": {
@@ -1165,15 +1165,15 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "55c5003a650a4cddcbd38a0ae26e484140b0422a2b85a61d52a3a72bfe9ecfd5",
+      "fingerprint": "b74ad11988c781e67608c626a075b02fab83bd7c2ed32904a3b572e9d4daa03c",
       "snapshot": {
-        "scripts/verify-packages.mjs": "6fc4e53dce5c6db1f660a3857be6341bb417654e7346646a7878d6f80aedec8e"
+        "scripts/verify-packages.mjs": "ee182ed8399b148a936056f0316328116735955e19cc06055189570c57693b06"
       },
-      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
       "outcome": "no-change",
-      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
+        "Changed: scripts/verify-packages.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     },
     "source:tests/browser/apps/solid/tsconfig.json": {
@@ -1234,6 +1234,2118 @@
       "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
       "evidence": [
         "Changed: tests/browser/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/expo/src/Application.tsx": {
+      "fingerprint": "c44aef04641f9aff9a67f4fce4faf8d3c867938bbb4fbb06ec84f9f878f3dbde",
+      "snapshot": {
+        "examples/expo/src/Application.tsx": "02f8de07ae8284a9d4c9e5f452de390cd482b8b5437808e133cdeac47794b123"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/Application.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Badge/Badge.tsx": {
+      "fingerprint": "9c50bb25ae3b07fe8dd62b8b8d1439f5661d8d5eb1cde61a0728a0339b7e0d66",
+      "snapshot": {
+        "examples/expo/src/components/Badge/Badge.tsx": "af2de7a1f05be169466d8fde1f24e2014aa4704742545728c35e6bf698dab3b7"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Badge/Badge.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/ConnectionBadge/ConnectionBadge.tsx": {
+      "fingerprint": "52a4522376d8a049abe4dd3f936d4febea5d15052b8d9352926553fa021f0d84",
+      "snapshot": {
+        "examples/expo/src/components/ConnectionBadge/ConnectionBadge.tsx": "1dd37fa7c24b385c172dcb2c2d17ff84069b1925ae05519a00799e5d070c8448"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/ConnectionBadge/ConnectionBadge.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Dashboard/AlertsPanel.tsx": {
+      "fingerprint": "bd178f03dcbc4ada163bce8793541341dc62f82329e65d9aadc22c1c7725e258",
+      "snapshot": {
+        "examples/expo/src/components/Dashboard/AlertsPanel.tsx": "714817e4e3d0be6d58ed7237d7c6104bc274f4185bfc7efa1081e843721d16f5"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Dashboard/AlertsPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Dashboard/Dashboard.tsx": {
+      "fingerprint": "c3df08c9a9bdcf19a136420f8903c26b99e9bfa143f1cf9b9805ce49e52d6839",
+      "snapshot": {
+        "examples/expo/src/components/Dashboard/Dashboard.tsx": "0e705e8bba4d0d8d6ff87af086ceb73e484b39683fdc4ef264a7e32f57972cea"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Dashboard/Dashboard.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Dashboard/DeploysPanel.tsx": {
+      "fingerprint": "4c27e848beaaab8a0225dbf7f890e79b8661ed10c596486b7b35da86de5e923d",
+      "snapshot": {
+        "examples/expo/src/components/Dashboard/DeploysPanel.tsx": "54fb7ffa9430ea4372fafa396854b3c3aebd7395f408f0839d1832c4208422ea"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Dashboard/DeploysPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Dashboard/MessagesPanel.tsx": {
+      "fingerprint": "87ce98e4c1de7270c8dab09e2890ee655e1864cd8e877fffaf6acbcdca5bf289",
+      "snapshot": {
+        "examples/expo/src/components/Dashboard/MessagesPanel.tsx": "30d4d7790850f28a6586160f46d71a86acb33e1e1c67e0d6e26281f3a303ac32"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Dashboard/MessagesPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Dashboard/MetricsPanel.tsx": {
+      "fingerprint": "36e256d3c4f993c8d89c7e5d337abaaeb9f8d0cfbc3014039700a4871018807c",
+      "snapshot": {
+        "examples/expo/src/components/Dashboard/MetricsPanel.tsx": "2703cd5425cf53fde891c93951170f7edb0eaeba03b6032a1f6c876db9303356"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Dashboard/MetricsPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/EmptyState/EmptyState.tsx": {
+      "fingerprint": "fc7d1214849d58c277b80b3e9d9a1ca42c30841655b7a8a46695b30fb65de815",
+      "snapshot": {
+        "examples/expo/src/components/EmptyState/EmptyState.tsx": "97d6057f51d9b2ed8cb7a82cb2bfe43936ba04cc68a4463458012f52739deb2a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/EmptyState/EmptyState.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Header/Header.tsx": {
+      "fingerprint": "4c5cbaacd9ae7af2ffa5c09fef766f9459f451fa1d9476ba2c34773cfad2d5b6",
+      "snapshot": {
+        "examples/expo/src/components/Header/Header.tsx": "13408f2c9b891cc41ca3ae3ea1406e20a19b02dbe3bad9db2f4f7529ecb221da"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Header/Header.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/Panel/Panel.tsx": {
+      "fingerprint": "6976185f034f420b725b8c0fe16703a9aca04c8280d3e5e6b448750da12d39a8",
+      "snapshot": {
+        "examples/expo/src/components/Panel/Panel.tsx": "d5cb99e976d157f0ec96218c3da652855db74b75e5f18a1f71c49fb7fa220cd6"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/Panel/Panel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/components/SimulationControls/SimulationControls.tsx": {
+      "fingerprint": "7de0f7186330da2f95a0743939ade2554d385ccf71f54d20429384deebc23a2e",
+      "snapshot": {
+        "examples/expo/src/components/SimulationControls/SimulationControls.tsx": "6e434d45e7dea96c071d502753c2983ee9fe59557d9317e0dc8bdf2831bba6c5"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/components/SimulationControls/SimulationControls.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/expo/src/realtime/useChannelEvent.ts": {
+      "fingerprint": "cd48c7c419dc6624d1485829b24eca85f142bb05fd991835fa61e213f9e04daf",
+      "snapshot": {
+        "examples/expo/src/realtime/useChannelEvent.ts": "807a8546292ba93894bf3d986a64cf2d02012251a290aaef0854dd9003ec59c2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/expo/src/realtime/useChannelEvent.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Badge/Badge.tsx": {
+      "fingerprint": "521711ebfe7ef4387c4df0d6a2ce23dd433d24c72c7c8820e2da017959ab8f3a",
+      "snapshot": {
+        "examples/react/src/components/Badge/Badge.tsx": "51a48269b885a961b9ac14ca000ed727423462111c117d00dc4220d4caa3509a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Badge/Badge.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/ConnectionBadge/ConnectionBadge.tsx": {
+      "fingerprint": "a23d479031db510429b70ce78470fcc2e834578374f47c05391060a8b13c9fd5",
+      "snapshot": {
+        "examples/react/src/components/ConnectionBadge/ConnectionBadge.tsx": "1e3b5dd732945c365573ff951ff4d205785c942e8a7549df0705ecc076f46cc1"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/ConnectionBadge/ConnectionBadge.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Dashboard/AlertsPanel.tsx": {
+      "fingerprint": "1f96ccec63e586fe2fc58d58a454353d514da43473046e7777e893e3553dd20c",
+      "snapshot": {
+        "examples/react/src/components/Dashboard/AlertsPanel.tsx": "6e31ef201b8286216d220aa635df992fc00490912f6d0f3149eec5a96008f45c"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Dashboard/AlertsPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Dashboard/Dashboard.tsx": {
+      "fingerprint": "3f69bfae12810f4216725f1db50f581c173408372214f4a436af8daefc76abdd",
+      "snapshot": {
+        "examples/react/src/components/Dashboard/Dashboard.tsx": "f7a9fcc3a9ab301100ed4b41f21c5d107c65549c146471a76d4e36cf049da47d"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Dashboard/Dashboard.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Dashboard/DeploysPanel.tsx": {
+      "fingerprint": "12346cc35cdf5021778ec2bcb7deae32f0e43df25d1357ecf1be769d88139462",
+      "snapshot": {
+        "examples/react/src/components/Dashboard/DeploysPanel.tsx": "d333d274b6bb814ebe3fbc430698fcc7ad48f87998be1a2791b838df2079dee0"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Dashboard/DeploysPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Dashboard/MessagesPanel.tsx": {
+      "fingerprint": "a592f0a131efed94ca7e50233e71f432903734ffe49fb43948af5363ee25ca36",
+      "snapshot": {
+        "examples/react/src/components/Dashboard/MessagesPanel.tsx": "be828f53edf12b21f4d5e159d42c5cc9b901ec4065277726f847e9bcdde1e4f5"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Dashboard/MessagesPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Dashboard/MetricsPanel.tsx": {
+      "fingerprint": "ef3bb2c67466e3addc7250ed3e663628edfceaac48b26494caa0ff5e7bf25327",
+      "snapshot": {
+        "examples/react/src/components/Dashboard/MetricsPanel.tsx": "b136667f871404eb3150b3ca7b707107c5a713381c78efb258be1a0f8a18b3ac"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Dashboard/MetricsPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/EmptyState/EmptyState.tsx": {
+      "fingerprint": "2d5c9d7b3a8bf64ee56786d2dafd452aeea48235ce09bdb2b4a4295d5cd8ee09",
+      "snapshot": {
+        "examples/react/src/components/EmptyState/EmptyState.tsx": "262239ac554c4d04337b447a3f94584c885c7af37fd0999745ba8f03980efcdf"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/EmptyState/EmptyState.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Header/Header.tsx": {
+      "fingerprint": "0e45e01d41c591bb56db24592643fe08e0dfd93fcb6ecd66f615761836ea1a0c",
+      "snapshot": {
+        "examples/react/src/components/Header/Header.tsx": "b249ff281d2bc66b452f1ec7d10f5f66a2db921704a1608e565e177d6cc2d9f2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Header/Header.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Header/SourceSwitch.tsx": {
+      "fingerprint": "246b150b6ea71ebfbed3267a804c1e5010e4a81c536a0f3110412c760b2f9522",
+      "snapshot": {
+        "examples/react/src/components/Header/SourceSwitch.tsx": "290ceb2ee1a8429aa4646bc6be2afcb054675b468d5a8bfa9b222c51fefe3661"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Header/SourceSwitch.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/Panel/Panel.tsx": {
+      "fingerprint": "12606ecdb3d0aa5705a94ed6f1db2af89ed1c7a05ac0f5361145e4abb8d19693",
+      "snapshot": {
+        "examples/react/src/components/Panel/Panel.tsx": "22a7c3a585d08d2521594f1b84f9d548b5deedca06e6511f9dbc8d845dd7dda7"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/Panel/Panel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/SharedSubscriptionPanel/SharedSubscriptionPanel.tsx": {
+      "fingerprint": "ef65b7c5d913b15e1f4c242b75e471473ad2121898aad62e946852f0dc25df33",
+      "snapshot": {
+        "examples/react/src/components/SharedSubscriptionPanel/SharedSubscriptionPanel.tsx": "fa6254085ca60b7f4dee461d25389140dde41a67852cb43666d4de8a2c5f95e6"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/SharedSubscriptionPanel/SharedSubscriptionPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/components/SimulationControls/SimulationControls.tsx": {
+      "fingerprint": "6d22456e47102cbd194e2aaa1698e14a88ccf043c9b36ee1e444e13947d852bb",
+      "snapshot": {
+        "examples/react/src/components/SimulationControls/SimulationControls.tsx": "37b7b69a57a4ba8b45836409139abdda2e9c02d54ee381dee1b9f0656abde810"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/components/SimulationControls/SimulationControls.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/realtime/register.ts": {
+      "fingerprint": "7ff5d3fec68d73731d97968a2e739592794830dff7a3040642ce304862835e0a",
+      "snapshot": {
+        "examples/react/src/realtime/register.ts": "eceb4b124ca2ade8fcd41146a7da159dbc99e17de9e1f32de2085b3ca79ef872"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/realtime/register.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/react/src/realtime/useChannelEvent.ts": {
+      "fingerprint": "e42095997232090e1d11a7a2e58d8f8866703135ad558c2810bfca5178990187",
+      "snapshot": {
+        "examples/react/src/realtime/useChannelEvent.ts": "807a8546292ba93894bf3d986a64cf2d02012251a290aaef0854dd9003ec59c2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/react/src/realtime/useChannelEvent.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/shared/src/formatting/formatRelativeTime.ts": {
+      "fingerprint": "83b3160595dca36a42a450a269757c5e7d2ae2733ed07632f35e15ecc4ac389e",
+      "snapshot": {
+        "examples/shared/src/formatting/formatRelativeTime.ts": "4a1a1111cd5d06805460ed60a7b8b3c12067b7090bff5acfbf4c2cf89ec16042"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/shared/src/formatting/formatRelativeTime.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/shared/src/realtime/Events.ts": {
+      "fingerprint": "fe9a210ef79b5bb901595a21cf9eaeadfe45f67ab0814406285970fb2173e9ae",
+      "snapshot": {
+        "examples/shared/src/realtime/Events.ts": "9feffd02538b663e2cc113d7fe197698cedb867157fdc360a3191f034e7ead73"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/shared/src/realtime/Events.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/shared/src/state/applicationReducer.ts": {
+      "fingerprint": "a6a5519bd0aba55f155f41a66c966439c9f8e4a58948aeedec6270a40c55495a",
+      "snapshot": {
+        "examples/shared/src/state/applicationReducer.ts": "3ceae99dd719ffba7f2f8c4e8bacc1cde1c6a04c9bb47baffe549e9a675c9b91"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/shared/src/state/applicationReducer.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/shared/src/state/dashboardReducer.ts": {
+      "fingerprint": "1a59bc651f75e40f6c6b4f422d07132bbb8f0842bdb3137037c3eb552c37a13b",
+      "snapshot": {
+        "examples/shared/src/state/dashboardReducer.ts": "35040b42a92380feaf1ae53747244713830b5abf06d6f6e8284d29e4014a79a0"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/shared/src/state/dashboardReducer.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/Application.tsx": {
+      "fingerprint": "774f91df03842fa8d10cbdc721a28bacce1700fa209f62fa6dccad3521a9a2db",
+      "snapshot": {
+        "examples/solid/src/Application.tsx": "d5be49de0cdc82afe2affc40d5499bd2bca3fc17e6b53554a9cdcfe3411dc0e7"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/Application.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Badge/Badge.tsx": {
+      "fingerprint": "009d359d0a8c92cf50cc2f8a0538cc24bb90c82064af013ce5587c9bb29927fb",
+      "snapshot": {
+        "examples/solid/src/components/Badge/Badge.tsx": "f9d7bc9960a7e72444d411d92b53612d4129d424ebb2204313300ef12fc404d2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Badge/Badge.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/ConnectionBadge/ConnectionBadge.tsx": {
+      "fingerprint": "37faf07fd1f851a06100a99396258d6f28182aace1062f51933b588a7d0a742d",
+      "snapshot": {
+        "examples/solid/src/components/ConnectionBadge/ConnectionBadge.tsx": "85e837e8ce75e7e876d02e8b6b56bf04eca8d4d2339a1188bffefc34b472d6d1"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/ConnectionBadge/ConnectionBadge.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Dashboard/AlertsPanel.tsx": {
+      "fingerprint": "8416ba55571191a60aab1553eb530f24cd009f15be4071f5d7560f0f9132438f",
+      "snapshot": {
+        "examples/solid/src/components/Dashboard/AlertsPanel.tsx": "0823621176d8f4a723eb4ae754e04a8cb7265883ce0460ea4d91ed292510899b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Dashboard/AlertsPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Dashboard/Dashboard.tsx": {
+      "fingerprint": "8d5b5bd22f90e53ba66a2c18a34ecba70b48dc342d79ffb0f67492a6fc1c02e2",
+      "snapshot": {
+        "examples/solid/src/components/Dashboard/Dashboard.tsx": "c9907d096ab7353cfcf6de9260adb78565fa81e830845cf7a2cc7fc5ebbe0aa2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Dashboard/Dashboard.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Dashboard/DeploysPanel.tsx": {
+      "fingerprint": "bc463c31a966f9ccc9c3900d05550060d986490db72a1df3c828235be37ae792",
+      "snapshot": {
+        "examples/solid/src/components/Dashboard/DeploysPanel.tsx": "8f2c1275f12c92150b4c440b8f2141376d37a374bac0665a23c0a090eb954308"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Dashboard/DeploysPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Dashboard/MessagesPanel.tsx": {
+      "fingerprint": "f5123c0e2e6706d6dc23e211f3eb4a49deb9fae5a4dd9720d9f2ca287c7de1b9",
+      "snapshot": {
+        "examples/solid/src/components/Dashboard/MessagesPanel.tsx": "9817d60466d6147540a7e817d3165786531cad0b8ba3d72ecaf80a96433f536c"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Dashboard/MessagesPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Dashboard/MetricsPanel.tsx": {
+      "fingerprint": "add452b28cb78a056d895e6933ac594a5f443b58ba211f6d8d94476906cb334c",
+      "snapshot": {
+        "examples/solid/src/components/Dashboard/MetricsPanel.tsx": "2d8151a61451e4f2e3225c9a2d89419d29d4e1257208b5daab44b3d08432f046"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Dashboard/MetricsPanel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Header/Header.tsx": {
+      "fingerprint": "66e8e64dc8928422d51898d3fe4502717e1db6867c312071dd3a44fae49b1a84",
+      "snapshot": {
+        "examples/solid/src/components/Header/Header.tsx": "0769c49956fabd141d200fbcab0934291b1253eaf2a0158e75dc728a6ff9965b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Header/Header.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Header/SourceSwitch.tsx": {
+      "fingerprint": "ca86f01a4cb9f97ba65434638f9cfb28a40515ee12aba507c35857fe9e5e97b1",
+      "snapshot": {
+        "examples/solid/src/components/Header/SourceSwitch.tsx": "5aa871af972eeb2e222a4b1464895af68b61fc67f03564875acd6807922ee627"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Header/SourceSwitch.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/Panel/Panel.tsx": {
+      "fingerprint": "6aec53595b472fe6a101e6c805770daf46e83e000ef0f5f3d5b4cbe04b3c0c42",
+      "snapshot": {
+        "examples/solid/src/components/Panel/Panel.tsx": "1d4d65a5e53e87ed108b8c70a0aebc41bf5f8776434490087a0c995fa6e669d9"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/Panel/Panel.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/components/SimulationControls/SimulationControls.tsx": {
+      "fingerprint": "5db17ce893708dfc7bc848df8b8baad1c5a0903ee9e2172398715694b6c1e554",
+      "snapshot": {
+        "examples/solid/src/components/SimulationControls/SimulationControls.tsx": "5db7fadb2091c1edd69a55afe9caef915528fdf487d3d8de1986f188786bde3b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/components/SimulationControls/SimulationControls.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/realtime/register.ts": {
+      "fingerprint": "bcec07f7e2ba8b71badef6cec9aac9633ea521d02d4d497cd8fcec2f313c702f",
+      "snapshot": {
+        "examples/solid/src/realtime/register.ts": "e6a8eab8b8f2fbfaeb419a443439aa090717c7684e34da07aed646a626b17b92"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/realtime/register.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/solid/src/realtime/useChannelEvent.ts": {
+      "fingerprint": "029d53493f7c0ad914df0805d62c386f340d19d16d5107a79e64594aea54ea31",
+      "snapshot": {
+        "examples/solid/src/realtime/useChannelEvent.ts": "ab8cd7dc1e0dd02b43c52d0e1179f71c353f6fa01892c4b364f25cde72fcfba9"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/solid/src/realtime/useChannelEvent.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/svelte/src/main.ts": {
+      "fingerprint": "3d07e5765297364958c8da46575b94b3aca9a2a2782ecb625ddf8fd4d327e437",
+      "snapshot": {
+        "examples/svelte/src/main.ts": "704d0d96d82c0665199b433ea82c95fa0cab1c38844a9132d9d793b68a8e2e4a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/svelte/src/main.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/svelte/src/realtime/register.ts": {
+      "fingerprint": "5470b3bf4a752f2aa2f6bfc53e1cddb8b45f92c5eca30f46db1a8455444b931e",
+      "snapshot": {
+        "examples/svelte/src/realtime/register.ts": "97ca73d735d914e6a6b91644097b4064c133d976da7912bb1ff00176d8e8dd01"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/svelte/src/realtime/register.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/svelte/src/realtime/useChannelEvent.ts": {
+      "fingerprint": "ab5c4f5fcba7e21bf194cd8de0ef770cfc95052a679bbb3234f561c666cad9fe",
+      "snapshot": {
+        "examples/svelte/src/realtime/useChannelEvent.ts": "7666808da4d831761850fd5b0e3f92c5bfee668dd5073e5c713ec07a04f20ebb"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/svelte/src/realtime/useChannelEvent.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/vue/src/main.ts": {
+      "fingerprint": "689694ed3d94d0b7a903dacfd2ff3e3f254d83c722e065d6860b76380cbb04fa",
+      "snapshot": {
+        "examples/vue/src/main.ts": "f3338326bbd19028b85ca3db525cc39e3b3d6ebcb6e59902a4b6ff1755c6c45b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/vue/src/main.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/vue/src/realtime/register.ts": {
+      "fingerprint": "15d065f271ebcded6f02d18272d012c95b920c2560b2ec1c143570b74238d1e7",
+      "snapshot": {
+        "examples/vue/src/realtime/register.ts": "03b6fe241b21094a0977c0c5440cd04c7182d556f73237c553cb578cd450f773"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/vue/src/realtime/register.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:examples/vue/src/realtime/useChannelEvent.ts": {
+      "fingerprint": "52e244e5afefa48c12bc14962a00def615f30b7d8a4add54266fa35456772c56",
+      "snapshot": {
+        "examples/vue/src/realtime/useChannelEvent.ts": "cb62ea6e28e261f6e72793c2556d266727f71644b1376afb21080ab14842ad7a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: examples/vue/src/realtime/useChannelEvent.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/ably/src/ably.test.ts": {
+      "fingerprint": "3f00f2b5effc641e497f1be00e1c9c18a8176c44492d8948f6ae2280706f2a33",
+      "snapshot": {
+        "packages/adapters/ably/src/ably.test.ts": "66a08ab5f9da5ce9523679af75472bf403f63b9250939a7c96304cccc34556ad"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/ably/src/ably.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/ably/src/ably.ts": {
+      "fingerprint": "8cf1ac3f14ff87529aeeb185936e9114161a3f90cff586009161e1f130a235bc",
+      "snapshot": {
+        "packages/adapters/ably/src/ably.ts": "ea3d85142b7365ebc679609edec345521e047c951fb83c66a31d62cc024a4ab3"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/ably/src/ably.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/ably/src/conformance.test.ts": {
+      "fingerprint": "99ff97f2f11df9ba10ca2b1da2d06f42eeb4b92b636591f8bb7bb31c60fc35d4",
+      "snapshot": {
+        "packages/adapters/ably/src/conformance.test.ts": "743911d4f339db49a0f262ffaaa7f508673fe2c152856a0e543dd31ae8ea152f"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/ably/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/ably/src/index.test.ts": {
+      "fingerprint": "9dc92057c3a5318a5355f2ce2f6ba42816db11a7f256bdd853fb20ad7f980a46",
+      "snapshot": {
+        "packages/adapters/ably/src/index.test.ts": "a7b9dca8550fe15eafe146b0d834633e185e6ab48fa91fe0965af514702d0ab5"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/ably/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/ably/src/utils/constants/connectionStates.ts": {
+      "fingerprint": "c6caaf2fc91d5acddf9c60ae1dd4fbc938b24165b12b072b5ac22ce8bfba35dc",
+      "snapshot": {
+        "packages/adapters/ably/src/utils/constants/connectionStates.ts": "cd7ab62480f87c7e505aebd20a4e9fe29061adb9baf9699e4626e1ba3b4a8c58"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/ably/src/utils/constants/connectionStates.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/ably/src/utils/constants/subscriptionStates.ts": {
+      "fingerprint": "348ee5a5686f7a3f948bb68d007833fbd01e1d8007053a05e3f844e58f15e5eb",
+      "snapshot": {
+        "packages/adapters/ably/src/utils/constants/subscriptionStates.ts": "a785e0bb8f0d847346f3a313d8d922efcb92b7b3b38d73622677a87e376c1013"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/ably/src/utils/constants/subscriptionStates.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/broadcast-channel/src/broadcastChannel.test.ts": {
+      "fingerprint": "b372f7b90b67f0e09e842dec013cec110bb9343b9076ea0d3a09bff48bc23214",
+      "snapshot": {
+        "packages/adapters/broadcast-channel/src/broadcastChannel.test.ts": "b290bcf2054341e3fbb6265a42e9629566466108bb7403025c4131bf26f6c263"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/broadcast-channel/src/broadcastChannel.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/broadcast-channel/src/index.test.ts": {
+      "fingerprint": "938ad33becfe50ac9f4ed15a59fedcf6bdabc201fef14717841c895b8de4706a",
+      "snapshot": {
+        "packages/adapters/broadcast-channel/src/index.test.ts": "846a36ad6be0be251dfb6a668961e092b0ceb01a8ec6f81482236135d5adf5d0"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/broadcast-channel/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/centrifugo/src/centrifugo.test.ts": {
+      "fingerprint": "533b4e7cbdc1201fd308304c91cf49705e8bc2ef5bc1e4e6a6fc3323e0fbd271",
+      "snapshot": {
+        "packages/adapters/centrifugo/src/centrifugo.test.ts": "de5f6fd9b6277b336018426115094f265420f318266094064db275094dd35f75"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/centrifugo/src/centrifugo.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/centrifugo/src/conformance.test.ts": {
+      "fingerprint": "cb6457f0f0b5bbb0431ced2bbf0608af1012a653f9e09c675bdc11c0118295dd",
+      "snapshot": {
+        "packages/adapters/centrifugo/src/conformance.test.ts": "e4e1a2abddcf33b3cde0576b2ac2699e8e2de08cefebcf437c78636d08253217"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/centrifugo/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/centrifugo/src/index.test.ts": {
+      "fingerprint": "a7f2c9d70fa469f1ad21e3e3ac1c4345951b73af984ddd2eab7e0eaf28e5d7fb",
+      "snapshot": {
+        "packages/adapters/centrifugo/src/index.test.ts": "e51a99b58b5e7b6071f630263fdd869e82cbc67d8567cacf9345396596e138c6"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/centrifugo/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/mqtt/src/conformance.test.ts": {
+      "fingerprint": "7c65f298292bf78ba943abdbb6c9d766d31c8a650d4e3742bef5d7629eef0ae4",
+      "snapshot": {
+        "packages/adapters/mqtt/src/conformance.test.ts": "9dfad106cbf4412ebb452320382f3eed7ccd4163bc541915797d4cf7aedb6fc8"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/mqtt/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/mqtt/src/index.test.ts": {
+      "fingerprint": "8ba309db6af9ad51594cabd6f59e893def02dde435158fba8cd38ac2a9acc69c",
+      "snapshot": {
+        "packages/adapters/mqtt/src/index.test.ts": "6724832bade8094a76013b46dcd543fa4454414444eed0a0aeec0db5ecbfb1c5"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/mqtt/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/mqtt/src/mqtt.test.ts": {
+      "fingerprint": "f303cce8da7bbdd5bad08093c3fcc36643e1ba0f39c5df7aee6c301da3fe8780",
+      "snapshot": {
+        "packages/adapters/mqtt/src/mqtt.test.ts": "5d1136700a4965e9783b8504b354ba3cb8e4ab937a7853ed97dbd898e10f84dd"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/mqtt/src/mqtt.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/mqtt/src/mqtt.ts": {
+      "fingerprint": "a247022608ede8742d8ed4c1b29af467aeff3ee627609cabfc7ac1f15a1b298f",
+      "snapshot": {
+        "packages/adapters/mqtt/src/mqtt.ts": "1295b2b65407345d5b94d5a4b6eb55dbe83b9a95e2bc4472ff8e740098f9d5e9"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/mqtt/src/mqtt.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/mqtt/src/utils/matchesTopic.test.ts": {
+      "fingerprint": "3ebf977ed6e8614f507ccb465b6439506ae413a3ef8726fa3a31706b1a8b6342",
+      "snapshot": {
+        "packages/adapters/mqtt/src/utils/matchesTopic.test.ts": "e5cb629f70dd9146d5869b87614c5faad0d9234954637c4bb390bef7d3b60d86"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/mqtt/src/utils/matchesTopic.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/partykit/src/conformance.test.ts": {
+      "fingerprint": "510a5ae846566e4e5cf8e53cbdc0e72806394f6531d0492023e81b2861957366",
+      "snapshot": {
+        "packages/adapters/partykit/src/conformance.test.ts": "89720ef334bd409fa67d600838bbd746d556cd8d792769777f3ab7d934b673a2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/partykit/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/partykit/src/index.test.ts": {
+      "fingerprint": "bc58481fd6cdbf444da61d88ecb78bc1cf1e10c895bc3a4e046dd3c084a5921d",
+      "snapshot": {
+        "packages/adapters/partykit/src/index.test.ts": "7e1d798a6c8d653e1dc87c93127f6498e986d73aa1b7383d8e5c63fdbe32ebc4"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/partykit/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/partykit/src/partykit.test.ts": {
+      "fingerprint": "e648100a998e93c1cb4ebb901df752f5cc4116697c2232e2fa933f324c2d31ec",
+      "snapshot": {
+        "packages/adapters/partykit/src/partykit.test.ts": "954b78a3e60a8108ccc07a47ad3a260b62d5073e2b01f214ae31563dff907b6d"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/partykit/src/partykit.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/partykit/src/partykit.ts": {
+      "fingerprint": "20436e01815d0b494d466dc31cc879fecf8c6044fa6e0a762dff0588d0557fad",
+      "snapshot": {
+        "packages/adapters/partykit/src/partykit.ts": "47d20283fe8c9107c0a8bb129cd8c36844d20a5097b7f000c06d674561e4e678"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/partykit/src/partykit.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/phoenix/src/conformance.test.ts": {
+      "fingerprint": "b29cfdf6112053b327e80a57976a3a368eaf2395972c15e22693afa6cc1a4c4d",
+      "snapshot": {
+        "packages/adapters/phoenix/src/conformance.test.ts": "4092b737a29ef86a9eac880fb66516b0c292435e5027c8ac018eb8ca9287b37a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/phoenix/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/phoenix/src/index.test.ts": {
+      "fingerprint": "5b1954deff9fa85cfc646b8cb3b7aa2c4b0323260772d5ed36448b44ecc7a71a",
+      "snapshot": {
+        "packages/adapters/phoenix/src/index.test.ts": "e22a57fb6c7152c32c800e060988f5a2bd720b600aa0c6321f8f5c0b51dbd5cc"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/phoenix/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/phoenix/src/phoenix.test.ts": {
+      "fingerprint": "81944c06b5761229c9b437b133cccbdaa65d8b81a073133d487b9ee813ec9ddf",
+      "snapshot": {
+        "packages/adapters/phoenix/src/phoenix.test.ts": "641ea5ab21627725a778bb6f3da7a89827de72b7418bb645f285b96983dbe300"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/phoenix/src/phoenix.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/pusher/src/conformance.test.ts": {
+      "fingerprint": "f39aa514de52238cda1d82f1b810c70d378fb4a9fe4573a09fca58a3d95522cc",
+      "snapshot": {
+        "packages/adapters/pusher/src/conformance.test.ts": "048dbcd7b8a2db2c5d5cab6a210cbea3cbc5823c5b56fdb8ad74d23e28a4579d"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/pusher/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/pusher/src/index.test.ts": {
+      "fingerprint": "8bf2ec6a06df77ccc8e8e29128aa04ae893045f9c0ae59e7daa65d3c72e6cca2",
+      "snapshot": {
+        "packages/adapters/pusher/src/index.test.ts": "f08698bc9026d2b80b4166756f27f11fe7e2bdbe63591f7261e131d29f63734e"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/pusher/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/pusher/src/pusher.test.ts": {
+      "fingerprint": "8e39f8ab21dcbad9b9cd5cd52199c0d17b445c8d395cafcaa09de07c9b501fbb",
+      "snapshot": {
+        "packages/adapters/pusher/src/pusher.test.ts": "7b95b4ff177a95971ff68ba3c042b2702eec2cfece590c7a6a2d96685f2c2e17"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/pusher/src/pusher.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/socketio/src/conformance.test.ts": {
+      "fingerprint": "b210898ebd54cd05fe2fa25e20acf38e6e82b13d82290703a9a4a77c01ca8816",
+      "snapshot": {
+        "packages/adapters/socketio/src/conformance.test.ts": "facb0e8abe5f27f0e1032283106e84ffa5411b7970b5df417d11d3451a26ccf3"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/socketio/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/socketio/src/index.test.ts": {
+      "fingerprint": "ddc3e868fd4d08918b899913076a4b0320c7336a3002c57edd44e6d4aa9426bc",
+      "snapshot": {
+        "packages/adapters/socketio/src/index.test.ts": "5376c1ce97d49820238bdfb9dec11da5a3bdf272593bb845bb2a126e4e8858cc"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/socketio/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/socketio/src/socketio.test.ts": {
+      "fingerprint": "ed2bee119d8b02df0325d72085150bd3301b45bebc25b8bbcd9524a1bbd74913",
+      "snapshot": {
+        "packages/adapters/socketio/src/socketio.test.ts": "5950f58d2eab8c767112d9db85e2ff9c98301ab26187d2b6802b5bc8075e371d"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/socketio/src/socketio.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/socketio/src/socketio.ts": {
+      "fingerprint": "2d3e6d876731fa464f785811f89a9a144469bae8b3018ec24dab37d443f2d0a6",
+      "snapshot": {
+        "packages/adapters/socketio/src/socketio.ts": "0e8f2d8a68254d97c1813a2daa44adb25b099a3fc0546900b738531ba03be052"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/socketio/src/socketio.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/sse/src/conformance.test.ts": {
+      "fingerprint": "aa359625e2ff9ab28620c859d5e23da2cabd4b221a25c382fef9b1b9082bab42",
+      "snapshot": {
+        "packages/adapters/sse/src/conformance.test.ts": "5d830cddf0edb8aadbe3393be1c1ce62c22c9f5aecd2c42db4bd2be311753248"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/sse/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/sse/src/index.test.ts": {
+      "fingerprint": "679210d09aa89330bf17985d2d4cd588f95f0b35ff8f354d7c4270f2d990ef75",
+      "snapshot": {
+        "packages/adapters/sse/src/index.test.ts": "53c9601438b81e3bf1e0ac760dc68b47da8fe7f8a610067686eb308da9306628"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/sse/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/sse/src/sse.test.ts": {
+      "fingerprint": "fee4fe05284b889db3e0488a56ffed914e95d4b89f38863873754259b2d126f7",
+      "snapshot": {
+        "packages/adapters/sse/src/sse.test.ts": "36aa13919c577349b32a1587f58f1da246de56d4bcc27d06d8cef22d227ca3b0"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/sse/src/sse.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/supabase/src/conformance.test.ts": {
+      "fingerprint": "d7b23a5178ff6527040224ea643356e3a9e64677425e2db951a4394800e13174",
+      "snapshot": {
+        "packages/adapters/supabase/src/conformance.test.ts": "6d78804b8257dc81b4eafbdea31a0db888e4313837225de8fbb8d3fb012bd56e"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/supabase/src/index.test.ts": {
+      "fingerprint": "118ccd3b6a2c3a9d8f41c99fce5929b9a1560039520cea1d0d5cb958c882772b",
+      "snapshot": {
+        "packages/adapters/supabase/src/index.test.ts": "46e9a1acc19aeefabe7f7d6bbaebcbab613926f258192a9bb873fc96d4b72436"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/supabase/src/supabase.test.ts": {
+      "fingerprint": "63a0c74235e42c18eed565fbc0b6e52d7a3db4f4927ef8a1eb979c3b1aebec5b",
+      "snapshot": {
+        "packages/adapters/supabase/src/supabase.test.ts": "cc2aa78e2465d79f0cf5c68522267ae963b4464868b3bb9b07727506071ab14a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/supabase.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/supabase/src/utils/constants/subscriptionStates.ts": {
+      "fingerprint": "bd710c03f66cae9006d4686dc0dcbc787dc34138aac8c6e3d494afd25f2401d8",
+      "snapshot": {
+        "packages/adapters/supabase/src/utils/constants/subscriptionStates.ts": "d9e0e79fc087272f7a541f66e6e2b0e42f169268bdc85aaa60669a290b7c1bfb"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/src/utils/constants/subscriptionStates.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/adapters/websocket/src/index.test.ts": {
+      "fingerprint": "dd7f56449aebb863d4bb03606f865058ff041c586107218eed7d65a01d595f75",
+      "snapshot": {
+        "packages/adapters/websocket/src/index.test.ts": "088609170888d0d9bccae6dd7227d3a29505ca440e573aff891e346e083c4662"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/adapters/websocket/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/codegen/src/generateHooks.test.ts": {
+      "fingerprint": "7015b2f9ee31c250fe9bed53576e776128217ebd9bea03e074b86c5867e9e306",
+      "snapshot": {
+        "packages/codegen/src/generateHooks.test.ts": "270cea5abad384450272c33b3e4020b506e0c37e956cd95f034b436841e9a7d4"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/codegen/src/generateHooks.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/codegen/src/utils/generateHooksFromProgram.ts": {
+      "fingerprint": "f5cc73b58afd43ad2173f7d10bfe3850388dee0bf74a9873c97df59e33af8793",
+      "snapshot": {
+        "packages/codegen/src/utils/generateHooksFromProgram.ts": "1f1c761a06e199e24a988b52c00501ff960f21f7728b68a41160ca8627470432"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/codegen/src/utils/generateHooksFromProgram.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/codegen/src/utils/getHookNames.test.ts": {
+      "fingerprint": "e68b40335b9743e6d7cdf6a3559e82a01b7347b31afb6f402d7b27f78920d9c2",
+      "snapshot": {
+        "packages/codegen/src/utils/getHookNames.test.ts": "2fc02a52df2d6b64204638b3a2ddf851b914fc46927b7e11f94b0fb8d643d54b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/codegen/src/utils/getHookNames.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/codegen/src/utils/getProjectConfiguration.ts": {
+      "fingerprint": "42e4441318c176fdd56d98c6ecf6f37aedb1883c4593d8116d28e0a5d5461047",
+      "snapshot": {
+        "packages/codegen/src/utils/getProjectConfiguration.ts": "1ed221b9ec4606a8b807c4439f0f87f29469d590dac9585cef7cba008dd77730"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/codegen/src/utils/getProjectConfiguration.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/codegen/src/utils/readConfiguration.ts": {
+      "fingerprint": "b3d02a0d91300c3a11990ee9ea17aa354f847f8cd99c787f91cd8ad10e353aa4",
+      "snapshot": {
+        "packages/codegen/src/utils/readConfiguration.ts": "042eecfe562dc34fc228b418a27496ff1bd38cea5e2ddf637a0d9943c470c093"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/codegen/src/utils/readConfiguration.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/codegen/src/utils/renderHooks.test.ts": {
+      "fingerprint": "600a1b0fa172c0ba8e9d872764024bf7d484ab4f8e55e671e3e3e54c5f452be7",
+      "snapshot": {
+        "packages/codegen/src/utils/renderHooks.test.ts": "4f1eb36702cf0c13518bcdb8de6b1340d900a606ee034f54c9546d31b7e9c8b3"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/codegen/src/utils/renderHooks.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/codegen/src/utils/watchHooks.ts": {
+      "fingerprint": "ea0db74bef89578d1fa72cc57928588e1a208072d9f85d6c2601179be02d96ae",
+      "snapshot": {
+        "packages/codegen/src/utils/watchHooks.ts": "eff37bad731cc0261129c1cf583dfa8ff233efd716d88a14fe2da61686baa15c"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/codegen/src/utils/watchHooks.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/index.test.ts": {
+      "fingerprint": "c3817fc9116356434ec92b6fc0596256d1536b733f5f77a074a9912284cfcfe3",
+      "snapshot": {
+        "packages/core/src/index.test.ts": "6fc447b823bf26e3485735540eccfd1dfdbb685ae76567f7f4cf29e43e5c0bb3"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/mock/createMockAdapter.test.ts": {
+      "fingerprint": "b66b4b92274a0e8cf162011450a6979b4203def08803cecf6f8082ef788e0a1a",
+      "snapshot": {
+        "packages/core/src/mock/createMockAdapter.test.ts": "68d90f3a09bf8abd0f857441f92676d590a917bf9a27b81a6b24f63d25f24b3f"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/mock/createMockAdapter.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/types/RealtimeDiagnostics.ts": {
+      "fingerprint": "cdb0a66f813d484ee2713626e3e213c8f238594eb790d56f44046689aa2cfe67",
+      "snapshot": {
+        "packages/core/src/types/RealtimeDiagnostics.ts": "16819a02d899ffb3e73b9a8a9e74c6a2b84d1a7734fb759e646c8220056c9727"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/types/RealtimeDiagnostics.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/RealtimeClient.test.ts": {
+      "fingerprint": "8bdefcd65e94fad613594fc219991bfa37d02800c4fd754509e00c3fbd0d2055",
+      "snapshot": {
+        "packages/core/src/utils/RealtimeClient.test.ts": "feae6f9e9e66023632f12409359b83cae3758d1e1cae6a259f3dd52f237b47da"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/RealtimeClient.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/createChannelEventMatcher.test.ts": {
+      "fingerprint": "b7dd96b5d092ec33040403b87be8addd4df158b8a47c40208d65fd0d674be092",
+      "snapshot": {
+        "packages/core/src/utils/createChannelEventMatcher.test.ts": "7056efac7ebaa1bd244c6d4323f97d074959a7b6cb7f39a45c0e73a17fa868a3"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/createChannelEventMatcher.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/createRealtimeAdapter.test.ts": {
+      "fingerprint": "db2b8a1e5082f8b3c2aa3d1e721fad470d64b96240ff1f3a370291796aaaffb2",
+      "snapshot": {
+        "packages/core/src/utils/createRealtimeAdapter.test.ts": "4e50fe113c6bdfa224a0ed64a3af25976aa4f8ea6c90638e1f4be9522348114c"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/createRealtimeAdapter.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/diagnostics.test.ts": {
+      "fingerprint": "c494b22c788d5d32d74f7aca56f0f8ffff407c9c16411645c1b189173965f647",
+      "snapshot": {
+        "packages/core/src/utils/diagnostics.test.ts": "555f10ff9531d1843e5136ea15ed85baf1798495c5e2f63b3223e1c5916394d1"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/diagnostics.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/internal/Diagnostics.test.ts": {
+      "fingerprint": "edfac2d19f35750d183923a7a6d7e9ee7403f35f202b98d4efb87f0411ba0829",
+      "snapshot": {
+        "packages/core/src/utils/internal/Diagnostics.test.ts": "47958439c61300c496567a7209502c36778115149e7e6b39cabc6777218d69b8"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/Diagnostics.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/internal/ResourceScope.test.ts": {
+      "fingerprint": "f4a1218370eb5ec6ad9113d687fdc4eacbfa80557ca7f47c327db2bc4e616251",
+      "snapshot": {
+        "packages/core/src/utils/internal/ResourceScope.test.ts": "9ad6355f6b0e3333cd070f31f68bab1bd424419bc87da3d7f064e5e2240faa3c"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/ResourceScope.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/internal/ValueStore.test.ts": {
+      "fingerprint": "4101d47791436d94d228a948a9be63c1e6efa1a3266df6fae69064f7f573f23d",
+      "snapshot": {
+        "packages/core/src/utils/internal/ValueStore.test.ts": "71f5a2ab1d4f287303580af88e8e46c844241fbaed02e600510fba444cb4b826"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/ValueStore.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/internal/captureError.test.ts": {
+      "fingerprint": "c1cc5d49f6d656d7f1af8efe56e3798886394dd3759afa6b36fd65836437ce78",
+      "snapshot": {
+        "packages/core/src/utils/internal/captureError.test.ts": "27329d2a79db54cb0d844eac1220c0d21e058b242df04f0ae0fb4e2659f4e06f"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/captureError.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/internal/invokeIsolated.test.ts": {
+      "fingerprint": "480571ca99973d0d0ce90423b937ea71483ed4b4bb95cfb06e1a21660a1ac8a9",
+      "snapshot": {
+        "packages/core/src/utils/internal/invokeIsolated.test.ts": "09577db42bcb5379194d6e2210f1e95ccc783d561a40b7d8f373cb0e577e88b3"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/invokeIsolated.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/internal/notifyOnChange.test.ts": {
+      "fingerprint": "85a3610cb4a03899b0410e7c20826563249d0c70276e02a928d1bafffe137e9d",
+      "snapshot": {
+        "packages/core/src/utils/internal/notifyOnChange.test.ts": "6f75e0a3e6b16952c3956f7773390cc2c58ffa2c25922838bfd3d2dbebe30c39"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/notifyOnChange.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/utils/internal/reportUnhandledError.test.ts": {
+      "fingerprint": "2cbcee5adeccc67b4543c25d6b79ce53cbdbeadbec8cb582043eb43e7dee6173",
+      "snapshot": {
+        "packages/core/src/utils/internal/reportUnhandledError.test.ts": "f372ab0cccc970952a5b13c2d0185b889dc3cedc4fc783f7a2bc7940ad90c001"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/core/src/utils/internal/reportUnhandledError.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/SimulcastDevtools.test.ts": {
+      "fingerprint": "d2200c6630341be5a72f6f2a8e51e29b6608c0b4760500ed7396d4a4cc4e3f51",
+      "snapshot": {
+        "packages/devtools/src/SimulcastDevtools.test.ts": "d4153a5da5ef9b51be4882ccbeb4c7e99251d77271b9f3378b4abd703c3a87dd"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/SimulcastDevtools.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/SimulcastDevtoolsPanel.test.ts": {
+      "fingerprint": "c74c4f9080cbddbd14d3ae5a74e2875afb7b85321e4c57fb59d2eed25737b28f",
+      "snapshot": {
+        "packages/devtools/src/SimulcastDevtoolsPanel.test.ts": "bc43d145de75c4a0692f090dc39539aa2e0714d8028f6ec317fcb38ac3c62488"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/SimulcastDevtoolsPanel.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/components/Channels/ChannelList.tsx": {
+      "fingerprint": "8e1c55c18be04cbc3c5f5909f4b68190e1561f9d8f249f2229d2f1a2d879fc62",
+      "snapshot": {
+        "packages/devtools/src/components/Channels/ChannelList.tsx": "31fb8f0c7ba215f322069f60c2f8a5d68d738fabe044bbca5636bf63764b9217"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/components/Channels/ChannelList.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/components/Devtools.tsx": {
+      "fingerprint": "30663d65f60b34811107e07a840b3b9c320e8972283200fdccf7356f87c7d224",
+      "snapshot": {
+        "packages/devtools/src/components/Devtools.tsx": "a8be2d1dc7e7df15eafcd46aca5059be4bed8e2e6fa8cc77c4503374f30badf7"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/components/Devtools.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/components/Inspector.tsx": {
+      "fingerprint": "e6d77f2cb92f420a89a97493e0e12911ea60886786787a6711c81c4aeb981909",
+      "snapshot": {
+        "packages/devtools/src/components/Inspector.tsx": "759f6b3b4f3b39f9249e176eedc1017046af2f3a78fd0de6e2cd0613176e0a18"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/components/Inspector.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/components/Panel/PanelHeader.tsx": {
+      "fingerprint": "71b639a71b7c6ff5fb57adb21cbf82c6077935c8116d19503f07419b0ff08cbb",
+      "snapshot": {
+        "packages/devtools/src/components/Panel/PanelHeader.tsx": "bdc9f421478fecb4a235c3e5483bb467bfe6f4af40637366a29d136cdb5732b4"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/components/Panel/PanelHeader.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/formatting/formatContextSummary.ts": {
+      "fingerprint": "fcad5660f72a8abf0df6aac47b32b5016ea300acfd91efa9007aabcec2c7bf47",
+      "snapshot": {
+        "packages/devtools/src/formatting/formatContextSummary.ts": "8a4eda7fe93d643e6ab99a51be6644101a8b29ed79d2730da104401b2dc4ba1f"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/formatting/formatContextSummary.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/formatting/formatEventTime.test.ts": {
+      "fingerprint": "7bc7277d7fbc99ebf384e7ce9abd2238354dc6ba0f9a38770603c4c1c9a1bc26",
+      "snapshot": {
+        "packages/devtools/src/formatting/formatEventTime.test.ts": "5ce64952447f94035f1d67fe03e6305f79159c391edf100b8db99ad98e17fa85"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/formatting/formatEventTime.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/hooks/useObservableValue.ts": {
+      "fingerprint": "287a9069f42bd2632a28f5e529b4e21526569d1af2b62af77f4eba2bf7ab8616",
+      "snapshot": {
+        "packages/devtools/src/hooks/useObservableValue.ts": "d3a127f3e60df342cc9c0cc310dd7d3d641d61f3aef9a71334c3612c37289d8e"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/hooks/useObservableValue.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/hooks/useStoredValue.test.ts": {
+      "fingerprint": "8adce50f5bdcf50a4d799ca1211a0f402ec58601b0323f8ce1f9b3f5f3d797fe",
+      "snapshot": {
+        "packages/devtools/src/hooks/useStoredValue.test.ts": "08e3e2b4ff3cbf992f2614a4d11c8101c091660bbe54557ce8677964b88d12cd"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/hooks/useStoredValue.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/react.test.ts": {
+      "fingerprint": "62e016fc4bc927b9104783d589fd324ef2706900e61a11359af0f4fc13605f6e",
+      "snapshot": {
+        "packages/devtools/src/react.test.ts": "57cc67c651608bc45cf6dfb4b8d16bf42876bebf5724f11c70276bfbc107bdda"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/react.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/simulcastDevtoolsPlugin.test.ts": {
+      "fingerprint": "bcbde4c29715d572c45763761b7e0a0a2abcb0f0aaf6483ce194822ef86b5273",
+      "snapshot": {
+        "packages/devtools/src/simulcastDevtoolsPlugin.test.ts": "8573044079aed8fd9ec7b3163a807a02f05d905d2ae1b111588fdce08302ad52"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/simulcastDevtoolsPlugin.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/solid.test.ts": {
+      "fingerprint": "21a76c9393ce63192b4501d54023ed0317ef948fc9e16569128760cc540c815a",
+      "snapshot": {
+        "packages/devtools/src/solid.test.ts": "e8b53d25fb62576eaf3c0353a019ae943c3224bef1e9b6df3c7663ce9a84384a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/solid.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/solid.ts": {
+      "fingerprint": "bd74a16d008bbab7b8852f6865d3311414c7b7e157b6977cb38fa74aff0719f9",
+      "snapshot": {
+        "packages/devtools/src/solid.ts": "c538b1c0c2c48b04180015adabb09e2f4991c103c66c42b00ba91fc5293c9c84"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/solid.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/svelte.test.ts": {
+      "fingerprint": "c6c32b2d7adc9458b790efcf956bfb76473949779d1ab817ea69f8ce1cc6818e",
+      "snapshot": {
+        "packages/devtools/src/svelte.test.ts": "b92e6ecf92a3f501b6f4610adaadc6191626aae147a98ee260397366f03e4e00"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/svelte.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/types/RecordingSource.ts": {
+      "fingerprint": "fcec0e6cb10bcbb15f1a71b82bdaab8b3504d424a407ba207dedd94c4e39bc49",
+      "snapshot": {
+        "packages/devtools/src/types/RecordingSource.ts": "13a94928b3fde19de980457e5ac9314f2af18b67815ce94d6c29269e24b03554"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/types/RecordingSource.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/utils/EventLog.test.ts": {
+      "fingerprint": "ce70e4324d38be951544b65fbb873f78f024552571c375fd2649eca20b22d6c9",
+      "snapshot": {
+        "packages/devtools/src/utils/EventLog.test.ts": "6e7aa15d5455d15026eff25d7b7c22cea8f3d4ba9d44ce478227071982e735a2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/EventLog.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/utils/createRecordingSource.ts": {
+      "fingerprint": "0b45352d2eb4c368bb5cd8cf42ef6fa086426ee9b5c28e86332fabcf2d0d93a1",
+      "snapshot": {
+        "packages/devtools/src/utils/createRecordingSource.ts": "27c9485abd05bbc52723df3a8e85f97db9c189d1082b6f56c675988815dc9fbf"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/createRecordingSource.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/utils/describeContext.test.ts": {
+      "fingerprint": "832d2635d2a2dc04d6a8a4f485d2819a1133c2f5f026bb95fb82821c2ccdf26a",
+      "snapshot": {
+        "packages/devtools/src/utils/describeContext.test.ts": "6e9d1e5311a03edd24d286cc1befefe0989f9d50e4835686d0c1c27275fabbac"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/describeContext.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/utils/devtoolsState.test.ts": {
+      "fingerprint": "2783ecdf637a8f6600ca10e6e53402c67c6e78fba729b3e327c11647531cfe5c",
+      "snapshot": {
+        "packages/devtools/src/utils/devtoolsState.test.ts": "03f5baac7151d6af240938c9e43bee227fcda331a89fda50183354308e31e6b7"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/devtoolsState.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/utils/filterEvents.test.ts": {
+      "fingerprint": "bf36de3af4e7878c8b56e627f7afb28623bb7e8caf96000de70d9420c6d88b59",
+      "snapshot": {
+        "packages/devtools/src/utils/filterEvents.test.ts": "da7ec6e32a835e76405fc4a09c5a6f442cd55a5800c71efd88b07bb5e8c7a20f"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/utils/filterEvents.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/vue.test.ts": {
+      "fingerprint": "029804251016a0463e3465063f5747d62c12a6437c98fe4c99dd73eb22c6cbc0",
+      "snapshot": {
+        "packages/devtools/src/vue.test.ts": "c1cf73ad174d428e95209f89a4c39d1d4babe87f331c4655fc9bc4ca59845167"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/vue.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/devtools/src/vue.ts": {
+      "fingerprint": "0e1fb7a1eed23b85ed7ab6ceb3777ac299a5535f63039655ec3a3c6fa389831e",
+      "snapshot": {
+        "packages/devtools/src/vue.ts": "f80f320e8a0e5ae66524cf38d30c5d639c87453f5409744fd7b21ac98af26944"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/devtools/src/vue.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/react/src/context/ssr.test.tsx": {
+      "fingerprint": "8481c053616ea504c50bb8919c0585b87d4d483728cfcc144c9e4b40f1b92db0",
+      "snapshot": {
+        "packages/react/src/context/ssr.test.tsx": "ca6ead6b9b8f05b837b463715342e0c4b8bb2af37a5cd33619ca166e814ded0c"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/react/src/context/ssr.test.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/react/src/hooks/hooks.test.tsx": {
+      "fingerprint": "f909486346a9dad58e03065272d37615a09d8d7c4db084dd8d6e281a47b5ad21",
+      "snapshot": {
+        "packages/react/src/hooks/hooks.test.tsx": "500e0176d5753c6db9000a5cf981469a2f3fadd22355b5a559c2db6b9ed5abf7"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/react/src/hooks/hooks.test.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/react/src/hooks/internal/useObservableValue.test.tsx": {
+      "fingerprint": "a434582fc4d4deafa8726bfb940d278974043ff4155686aa4e4006ff44724a69",
+      "snapshot": {
+        "packages/react/src/hooks/internal/useObservableValue.test.tsx": "8fb9fe6df593b2cca34be30bef9c2f2ce69c13653650105ccd4c529e6309214a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/react/src/hooks/internal/useObservableValue.test.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/react/src/index.test.ts": {
+      "fingerprint": "b14dbf31b99e5484741aa4a241c64bfc35e1d4c54be23eefcc96380240eb133f",
+      "snapshot": {
+        "packages/react/src/index.test.ts": "1d1da98439b4d706166a52f7d19901bb0f42aa819c1a09a577cb313dc4439974"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/react/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/solid/src/index.test.ts": {
+      "fingerprint": "470eb6fe92cc10b76768823d68834fca04924cb7b94a73fdc587bb233b92b9fd",
+      "snapshot": {
+        "packages/solid/src/index.test.ts": "5f3f97b7f77662685b91c8f490610b848db511144261c3cb9f1ced2b5f86daa9"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/solid/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/solid/src/primitives/primitives.test.ts": {
+      "fingerprint": "5bd0ed07e14ce71b4fac3e8ce8d8dbca24b18532cc61af75609e246db42650bc",
+      "snapshot": {
+        "packages/solid/src/primitives/primitives.test.ts": "cb8ac9cd78bf95fae1055fb7ab454b216cdd3a7e69efffce5c18820d48db6e6a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/solid/src/primitives/primitives.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/svelte/src/utilities/utilities.test.ts": {
+      "fingerprint": "045b6014e3db10d8c3244f0554130cd491abd2a67cbc9a3daa1147a58e2447ec",
+      "snapshot": {
+        "packages/svelte/src/utilities/utilities.test.ts": "8e3a4008c458c825403ac693551a5ef08bcde383dc415b713453f312b0ff4440"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/svelte/src/utilities/utilities.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/vue/src/components/ssr.test.ts": {
+      "fingerprint": "3a8a7fb3c6a95fab7b3f6c20435bc2f9b7d584237a44399d30529ec8aa2ee3d3",
+      "snapshot": {
+        "packages/vue/src/components/ssr.test.ts": "e00417c4cd478248ad4ca502d2f3ee3c41da46f8a066cf20ad06126394ab59bb"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/components/ssr.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/vue/src/composables/composables.test.ts": {
+      "fingerprint": "04e677f1ee78b0d6b73cf5cfdb438ce1a36c5d18df139ed5fb32f80a8fd16f35",
+      "snapshot": {
+        "packages/vue/src/composables/composables.test.ts": "f450722525dfffb9b2812dd112399e58c30aa85109f22c88306854473d7f9541"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/composables.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/vue/src/composables/createChannelEventHooks.ts": {
+      "fingerprint": "f252c394f450ede17ba21dece801c6ad45a11061cc58b0a549fbda5d3d0b33f2",
+      "snapshot": {
+        "packages/vue/src/composables/createChannelEventHooks.ts": "29a00bbb048b2a9a18eb87694645df769a8b248587635e5114572cb0e037ebbc"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/createChannelEventHooks.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/vue/src/composables/useNativeChannel.ts": {
+      "fingerprint": "54aef06106f7deacc3b7367edca66796922bfa09b1af45e7829bc49bbbe917f5",
+      "snapshot": {
+        "packages/vue/src/composables/useNativeChannel.ts": "b5cf6b3e9e4c69550b628162f8ff1484b2eaa95a602f0a9f0b67c8688ba78160"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/useNativeChannel.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/vue/src/composables/useNativeConnection.ts": {
+      "fingerprint": "f66eccd83367dd17e173dd35fd1696f27f23340704a21c96f273ce2ae9d37491",
+      "snapshot": {
+        "packages/vue/src/composables/useNativeConnection.ts": "dbd9d8a6457d7f14c3226a1845d703af85b6c2cecb4910c678d8845ef6668423"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/composables/useNativeConnection.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/vue/src/context/realtimeClientKey.ts": {
+      "fingerprint": "fd7b80797eecfb1b5ed19c018eda3cd8f120403e2a580e72fb29d87973710385",
+      "snapshot": {
+        "packages/vue/src/context/realtimeClientKey.ts": "64b8cdde027376176239e827a479baf80a57a126fe2dd6cab562ae5593026341"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/context/realtimeClientKey.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/vue/src/index.test.ts": {
+      "fingerprint": "d79e02d21a3290fa58892dd1527e6698e94d8a9d6612d9ea46084112c488d3a8",
+      "snapshot": {
+        "packages/vue/src/index.test.ts": "24027accfb8185be4372a87a6d54a4b1a5d38c6ea37cd0d270abe8208cfd9ed2"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: packages/vue/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:scripts/lint-canon.mjs": {
+      "fingerprint": "ba964580742e3ae72615f50ae150e6571079913c63e13d7f1e3c0c4d0e0625ec",
+      "snapshot": {
+        "scripts/lint-canon.mjs": "2fa52e7a03220ea8306331765eae9433012bc652c970f7fe730340eaac5be0f4"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/lint-canon.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:scripts/serve-examples.mjs": {
+      "fingerprint": "35864448fd8786cb8d81ffde901bf5d3411560f6b67b3b4c80c2cc126f238b85",
+      "snapshot": {
+        "scripts/serve-examples.mjs": "0b578ad91b20d9a6aa4e12ad39561729b9ad7c428ece36c5954254e27c983a6a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/serve-examples.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:scripts/verify-docs.mjs": {
+      "fingerprint": "ead9426f907f62a70a80fe8d515411f2a3c5298deda5ffa65543b1fd5167fdc9",
+      "snapshot": {
+        "scripts/verify-docs.mjs": "80767934371a25775ae25d8774ad06f7ae398c81175cda50573e5753b9e5979b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: scripts/verify-docs.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/apps/react/main.tsx": {
+      "fingerprint": "79a70d9d5a13d8b151f6e23d770c05b57cb529666ca69875ecd50cbf8efc529d",
+      "snapshot": {
+        "tests/browser/apps/react/main.tsx": "cc45001104155fcbc2596ec0138b6dd5ee38a1a86619191833faa0cac1b6633b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/apps/react/main.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/apps/solid/Application.tsx": {
+      "fingerprint": "d85730d82ae79f0cd7b835d94e0591add23eae17edf4257cad0d5ce4d921e08d",
+      "snapshot": {
+        "tests/browser/apps/solid/Application.tsx": "88eef21fc04703ff97c60178aa9c53a42bc78d74b265a20dc58e34e7aa5cd48b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/apps/solid/Application.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/apps/solid/Consumer.tsx": {
+      "fingerprint": "28e315453038ab8e4176f3ca4ca4b0e6a9241357814943c9b25c71a942e89a20",
+      "snapshot": {
+        "tests/browser/apps/solid/Consumer.tsx": "50abfb02c8cf35505ac7878cc6c7ffa6d0c004d71ebe675bf7e78c3aed4b2f2e"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/apps/solid/Consumer.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/apps/solid/Session.tsx": {
+      "fingerprint": "987424809473f74281c6f7ac0135e415a7ad89d278dadb25191cd5a206fd7a2e",
+      "snapshot": {
+        "tests/browser/apps/solid/Session.tsx": "3002add16e0ee8de64fb7b8447747305f2eed0cdd28e709a9a71ba5085556b33"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/apps/solid/Session.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/apps/solid/main.tsx": {
+      "fingerprint": "f803ba75d282cd4aebaf01d4533497cb73538197f5f89a058b368e99c613a63e",
+      "snapshot": {
+        "tests/browser/apps/solid/main.tsx": "95b964e19ab0bd721e7922755def2f6cad2b3154aa9d59a5927a77055ca2196f"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/apps/solid/main.tsx at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/apps/svelte/main.ts": {
+      "fingerprint": "61ab962612b3177c2b7edc82ac3243ec5268c6fd7a8503968b48224fe170813b",
+      "snapshot": {
+        "tests/browser/apps/svelte/main.ts": "5c3e54128b5f8e8cff9961e2de8bf84c4810adf477f73b9015f66b9525bf70e3"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/apps/svelte/main.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/apps/vue/main.ts": {
+      "fingerprint": "3f3d00dee10482e4fd5e82c5626c552e8c499ce46c44557c154422efad3c992c",
+      "snapshot": {
+        "tests/browser/apps/vue/main.ts": "54c2b4f178bb7487a001e094b10ac83e80337679366ea1f941d3a0135c619f3c"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/apps/vue/main.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/server.mjs": {
+      "fingerprint": "bd776deb69abda0a0febf7bc191219a3f2a23ecbd3be265b58e6bafd5b966d09",
+      "snapshot": {
+        "tests/browser/server.mjs": "39a647fbe37530c13ea2f0184d0ac0937841f61bab0ad251b8e12eeb35fc32c1"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/server.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/shared/createClient.ts": {
+      "fingerprint": "253b711bea7e8286194e230a7efa0fed0a4239aa6fbe2b8cb2fee044da7af8df",
+      "snapshot": {
+        "tests/browser/shared/createClient.ts": "eb3f452950330e02fb466022824887e3f48e42b3f5a1607685f33a5121ba8f72"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/shared/createClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/browser/shared/inspection.ts": {
+      "fingerprint": "466b5e53a13370f2b46085ec6bc96cd0b796613422da33dbcd5148a495fa8a04",
+      "snapshot": {
+        "tests/browser/shared/inspection.ts": "38ff4821118bafaa3234c3e80c2b9b47a455fa111e90a41be4e794aaa66c627a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/browser/shared/inspection.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/partykit/src/partykit.test.ts": {
+      "fingerprint": "40a6d18c2d2bdb78ca201e95b70c5bda275e4a8931a8a73187199623f0633a98",
+      "snapshot": {
+        "tests/partykit/src/partykit.test.ts": "47d2d44c7a9b75a8edb6730b64698f9b7659039c6797e34b663af6fc95f44b26"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/partykit/src/partykit.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/partykit/src/setup.ts": {
+      "fingerprint": "a1ca9310c21623a288a8c384ac74ca367f45b7a0609b7a76f1f55ee5a3bb4546",
+      "snapshot": {
+        "tests/partykit/src/setup.ts": "ec7caa17c4467e63ae0e192de8d3e4438acbcd23e50ce82e73584444269d5351"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/partykit/src/setup.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/providers/src/ably.test.ts": {
+      "fingerprint": "c1afe68b8dd31fb6950b1a2cd2230cc3622bb516033205c0c966f62c194372c3",
+      "snapshot": {
+        "tests/providers/src/ably.test.ts": "77bb4d27327c081c2ac99fa4eda301228523f648bd7a8ccba054b26cb71572a6"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/providers/src/ably.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/providers/src/broadcastChannelFixture.ts": {
+      "fingerprint": "2f41c2ec6258f057ca22a0f04a4bd7570a3d95f52d15dcba3d578a36ce1c6004",
+      "snapshot": {
+        "tests/providers/src/broadcastChannelFixture.ts": "eff59d0ec3b7cd659a570438b63fe176eb5b6284c373fb9f01798210e066b18a"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/providers/src/broadcastChannelFixture.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/providers/src/mqttFixture.ts": {
+      "fingerprint": "fdf63f9aab0bfde6605a5f235b3e42e72e3f79d27910cede1b54febafa1684f1",
+      "snapshot": {
+        "tests/providers/src/mqttFixture.ts": "ac1b72d72cd1ec61c91fcafdfa1f50755bd8962daff78e28f6be9094c31ff680"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/providers/src/mqttFixture.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/providers/src/providers.test.ts": {
+      "fingerprint": "35dbfdaa374d565759ff9373ed6da26d1ed8b71fbb16761f1b8dcf032f4abece",
+      "snapshot": {
+        "tests/providers/src/providers.test.ts": "f2217042b881c8b64379b61a9a92f7e7e3180fef1b64a615dfeacbd4e55b4899"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/providers/src/providers.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/providers/src/socketioFixture.ts": {
+      "fingerprint": "c6bb6b9e50e0adf87f1523118155c4a0572b30663a6626a5fc0e1053d7cbf481",
+      "snapshot": {
+        "tests/providers/src/socketioFixture.ts": "42664ccbccabc6cc4660760aa5caad5c8f3eb93494e2f221b117587bdcb23a6b"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/providers/src/socketioFixture.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/providers/src/sseFixture.ts": {
+      "fingerprint": "b37e7f85240631758e0d0b91c1d1bf6647ce221021dd367c636f98ad2c7be28b",
+      "snapshot": {
+        "tests/providers/src/sseFixture.ts": "2cca347ac335fc526a5761fb211490df172c5a0b035bb2a7b09a880e4ff1f9ed"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/providers/src/sseFixture.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/providers/src/websocketFixture.ts": {
+      "fingerprint": "ce4236692bbe96bc02a9acc5b4982267a1db93264517c68f834625fcec6a4ff9",
+      "snapshot": {
+        "tests/providers/src/websocketFixture.ts": "6e129aa8ebdb0f8ae26f0e3ca28a350f8a1855c3c6c19a1efdf3795061b5c432"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/providers/src/websocketFixture.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/pusher/src/pusher.test.ts": {
+      "fingerprint": "7185746203d8e169aed6dd89f8f848691ca4985694ddb3c0adab33763a15b44d",
+      "snapshot": {
+        "tests/pusher/src/pusher.test.ts": "3576bbaed1b532500acde72c9e5fc7991474cb5f45ee3ee547d51604b3dd631f"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/pusher/src/pusher.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/pusher/src/pusherFixture.ts": {
+      "fingerprint": "c5d89b6216388bfb07427c1e1da245968b4a8261f2c2d5c79d056bd91a55e685",
+      "snapshot": {
+        "tests/pusher/src/pusherFixture.ts": "92b869cacaf304845d183017d12348434de68bba2eae2ca99dc4666871f8e8ad"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/pusher/src/pusherFixture.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/pusher/src/setup.ts": {
+      "fingerprint": "019b320d67fa4aaa7c53617e69f73226df52157e332691fd46cbb8ac22d74f6d",
+      "snapshot": {
+        "tests/pusher/src/setup.ts": "16df5f98a71bd41db92407dd559b096cf78d86a9b5efa17708893af6c25c78fa"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/pusher/src/setup.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/services/src/serviceFixtures.ts": {
+      "fingerprint": "80ed1e02e35b19eb88789ded42e5356e65881249fc14390efe321d189c37b7dc",
+      "snapshot": {
+        "tests/services/src/serviceFixtures.ts": "3e8e3b4cbd24e61c2afa77eee7af6d34c516d0b88da3bab279e78c182b5dcc41"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/services/src/serviceFixtures.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/services/src/services.test.ts": {
+      "fingerprint": "87cd2408f4a0fe6ed1accb694b44ec871244a9aae17c2ddc49dd947dd5ec601a",
+      "snapshot": {
+        "tests/services/src/services.test.ts": "a5afcd96c4110473b1338a45bcc2c6ac502aa15e94840f518933c94f5869b051"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/services/src/services.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:tests/services/src/webSocketTransport.ts": {
+      "fingerprint": "65879dbc4776d58af3acfb24ebbbc5ea039cc7861a6483fb8681b84acb1cbe41",
+      "snapshot": {
+        "tests/services/src/webSocketTransport.ts": "5fb794db4f46e20349cddee1003bba56f379cbd7590f15f35a2b6660042b8a65"
+      },
+      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "outcome": "no-change",
+      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "evidence": [
+        "Changed: tests/services/src/webSocketTransport.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
       ]
     }
   }

@@ -1,13 +1,12 @@
-import { cleanup, renderHook } from "@solidjs/testing-library";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import type {
   MockAdapterOptions,
   MockConnection,
 } from "@priemskiyyy/simulcast/mock";
+import { cleanup, renderHook } from "@solidjs/testing-library";
 import { createComponent, createSignal } from "solid-js";
 import type { ParentProps } from "solid-js";
-import { afterEach, expect, test, vi } from "vitest";
 import { RealtimeProvider } from "src/components/RealtimeProvider";
 import type { RealtimeProviderProps } from "src/components/RealtimeProvider";
 import { createChannelEventHooks } from "src/primitives/createChannelEventHooks";
@@ -15,9 +14,10 @@ import { useChannel } from "src/primitives/useChannel";
 import { useChannelDemand } from "src/primitives/useChannelDemand";
 import { useChannelStatus } from "src/primitives/useChannelStatus";
 import { useConnectionState } from "src/primitives/useConnectionState";
-import { useNativeConnection } from "src/primitives/useNativeConnection";
 import { useNativeChannel } from "src/primitives/useNativeChannel";
+import { useNativeConnection } from "src/primitives/useNativeConnection";
 import { useRealtimeClient } from "src/primitives/useRealtimeClient";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(cleanup);
 

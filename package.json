@@ -14,6 +14,7 @@
     "verify:snippets": "node scripts/verify-snippets.mjs",
     "lint:typescript": "tsc --noEmit && tools/typescript-7/node_modules/.bin/tsc --noEmit -p . && pnpm -r --no-sort --workspace-concurrency=2 lint:typescript",
     "lint:eslint": "eslint .",
+    "lint:canon": "node scripts/lint-canon.mjs",
     "test:unit": "vitest run",
     "test:unit:watch": "vitest",
     "generate:hooks": "pnpm -r --filter './examples/*' generate:hooks",

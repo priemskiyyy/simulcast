@@ -1,6 +1,6 @@
-import { beforeEach } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
 import { sse } from "src/sse";
+import { beforeEach } from "vitest";
 
 class FakeEventSource extends EventTarget {
   static instances: FakeEventSource[] = [];

@@ -118,7 +118,9 @@ test("disposing inside a reconnect notification cancels retries", async () => {
   await expect.poll(() => provider.room.status.get().state).toBe("subscribed");
   onTestFinished(
     provider.room.status.subscribe(() => {
-      if (provider.room.status.get().state === "subscribing") provider.stop();
+      if (provider.room.status.get().state === "subscribing") {
+        provider.stop();
+      }
     }),
   );
   await provider.drop();
@@ -166,8 +168,9 @@ test("reports a rejected WebSocket handshake and cancels pending retries on disp
       `http://${host}/parties/main/${roomId}?rejected`,
     );
     const value: unknown = await response.json();
-    if (typeof value !== "number")
+    if (typeof value !== "number") {
       throw new Error("Expected rejected handshake count");
+    }
     return value;
   };
   const before = await rejected();
@@ -185,7 +188,9 @@ test("reports a rejected WebSocket handshake and cancels pending retries on disp
   const received = vi.fn();
   onTestFinished(
     room.status.subscribe(() => {
-      if (room.status.get().error !== null) errors();
+      if (room.status.get().error !== null) {
+        errors();
+      }
     }),
   );
   onTestFinished(room.subscribe(received));

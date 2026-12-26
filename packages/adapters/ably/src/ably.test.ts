@@ -1,7 +1,7 @@
 import { ErrorInfo, Realtime } from "ably";
 import type { InboundMessage } from "ably";
-import { beforeEach, expect, test, vi } from "vitest";
 import { ably } from "src/ably";
+import { beforeEach, expect, test, vi } from "vitest";
 
 const configuration = { options: { key: "app.key:secret" } };
 

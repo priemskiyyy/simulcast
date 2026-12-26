@@ -1,11 +1,11 @@
 import { existsSync } from "node:fs";
-import type ts from "typescript";
-import type { GenerateHooksOptions } from "src/types/GenerateHooksOptions";
+import { CodegenFailure } from "src/errors/CodegenFailure";
 import type { CodegenConfiguration } from "src/types/CodegenConfiguration";
+import type { GenerateHooksOptions } from "src/types/GenerateHooksOptions";
 import { readEventMap } from "src/utils/readEventMap";
 import { renderHooks } from "src/utils/renderHooks";
 import { writeGeneratedFiles } from "src/utils/writeGeneratedFiles";
-import { CodegenFailure } from "src/errors/CodegenFailure";
+import type ts from "typescript";
 
 export const generateHooksFromProgram = (
   configuration: CodegenConfiguration,

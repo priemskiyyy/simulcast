@@ -1,7 +1,7 @@
-import { toValue } from "vue";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useRealtimeClient } from "src/composables/useRealtimeClient";
 import type { ChannelInput } from "src/types/ChannelInput";
+import { toValue } from "vue";
 
 /**
  * Observes channel status as a readonly ref without opening a native

@@ -1,6 +1,6 @@
 import { createServer } from "node:http";
-import { Server } from "socket.io";
 import { socketio } from "@priemskiyyy/simulcast-socketio";
+import { Server } from "socket.io";
 import { expect, onTestFinished } from "vitest";
 import { listen } from "./listen";
 import type { NetworkProviderFixture } from "./ProviderFixture";
@@ -44,7 +44,9 @@ export const socketioFixture = async () => {
     accepted: () => accepted,
     // Closing the transport exercises the SDK's automatic reconnect path.
     drop: () => {
-      for (const socket of server.of("/").sockets.values()) socket.conn.close();
+      for (const socket of server.of("/").sockets.values()) {
+        socket.conn.close();
+      }
     },
   } satisfies NetworkProviderFixture & { server: Server; url: string };
 };

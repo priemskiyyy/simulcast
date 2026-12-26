@@ -1,5 +1,3 @@
-import type React from "react";
-import { simulationButtonStyles } from "example-shared/styles/simulationButtonStyles";
 import {
   Bell,
   ChartLineUp,
@@ -11,6 +9,8 @@ import {
 } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import { createBroadcastPublisher, createSimulation } from "example-shared";
+import { simulationButtonStyles } from "example-shared/styles/simulationButtonStyles";
+import type React from "react";
 import { useEffect, useState } from "react";
 
 type SimulationControlsProps = {

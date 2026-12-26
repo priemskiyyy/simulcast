@@ -1,12 +1,12 @@
 import { TanStackDevtoolsCore } from "@tanstack/devtools";
 import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { simulcastDevtoolsPlugin } from "src/simulcastDevtoolsPlugin";
 import {
   createClient,
   stubResizeObserver,
   waitForPluginPane,
 } from "src/testing/fixtures";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
   stubResizeObserver();

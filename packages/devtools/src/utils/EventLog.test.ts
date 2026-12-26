@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { EventLog } from "src/utils/EventLog";
+import { expect, test, vi } from "vitest";
 
 const event = (context: unknown) =>
   ({

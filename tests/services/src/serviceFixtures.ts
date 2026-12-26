@@ -47,8 +47,9 @@ export const phoenixFixture = (token = "local-socket-token") => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ session }),
       });
-      if (!response.ok)
+      if (!response.ok) {
         throw new Error(`Phoenix disconnect failed: ${response.status}`);
+      }
     },
     publish: async (topic: string, text: string) => {
       const response = await fetch(`${phoenixUrl}/publish`, {
@@ -56,8 +57,9 @@ export const phoenixFixture = (token = "local-socket-token") => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ topic, event: "message", payload: { text } }),
       });
-      if (!response.ok)
+      if (!response.ok) {
         throw new Error(`Phoenix publish failed: ${response.status}`);
+      }
     },
   };
 };

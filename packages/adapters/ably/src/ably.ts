@@ -1,3 +1,9 @@
+import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
+import type {
+  AdapterSubscribeRequest,
+  AdapterSubscription,
+  RealtimePublication,
+} from "@priemskiyyy/simulcast";
 import { Realtime } from "ably";
 import type {
   ChannelOptions,
@@ -6,12 +12,6 @@ import type {
   InboundMessage,
   RealtimeChannel,
 } from "ably";
-import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
-import type {
-  AdapterSubscribeRequest,
-  AdapterSubscription,
-  RealtimePublication,
-} from "@priemskiyyy/simulcast";
 import type { AblyAdapterOptions } from "src/types/AblyAdapterOptions";
 import { CONNECTION_STATES } from "src/utils/constants/connectionStates";
 import { SUBSCRIPTION_STATES } from "src/utils/constants/subscriptionStates";

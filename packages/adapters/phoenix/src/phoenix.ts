@@ -1,10 +1,10 @@
-import { Socket } from "phoenix";
-import type { Channel } from "phoenix";
 import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
 import type {
   AdapterSubscribeRequest,
   AdapterSubscription,
 } from "@priemskiyyy/simulcast";
+import { Socket } from "phoenix";
+import type { Channel } from "phoenix";
 import type { PhoenixAdapterOptions } from "src/types/PhoenixAdapterOptions";
 import type { PhoenixPublication } from "src/types/PhoenixPublication";
 

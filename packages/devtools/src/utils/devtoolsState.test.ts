@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { devtoolsReducer, initialDevtoolsState } from "src/utils/devtoolsState";
+import { expect, test } from "vitest";
 
 test("only user-driven open and close move focus, and close records when it happened", () => {
   expect(initialDevtoolsState(true).panel).toEqual({

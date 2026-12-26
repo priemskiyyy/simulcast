@@ -1,7 +1,7 @@
 import { createRoot } from "solid-js";
+import { useStoredValue } from "src/hooks/useStoredValue";
 import { afterEach, expect, test } from "vitest";
 import { z } from "zod";
-import { useStoredValue } from "src/hooks/useStoredValue";
 
 const schema = z.object({ height: z.number() });
 

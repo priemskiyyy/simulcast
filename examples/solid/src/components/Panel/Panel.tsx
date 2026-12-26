@@ -1,5 +1,4 @@
-import type { Component } from "solid-js";
-import type { JSX, ParentProps } from "solid-js";
+import type { Component, JSX, ParentProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import type { Icon } from "src/types/Icon";
 

@@ -1,4 +1,6 @@
+import { useRealtimeClient } from "@priemskiyyy/simulcast-react";
 import { createElement, useEffect, useState } from "react";
+import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 import {
   SimulcastDevtools as Devtools,
   SimulcastDevtoolsPanel as DevtoolsPanel,
@@ -8,8 +10,6 @@ import type {
   SimulcastDevtoolsOptions,
   SimulcastDevtoolsPanelOptions,
 } from "@priemskiyyy/simulcast-devtools";
-import { useRealtimeClient } from "@priemskiyyy/simulcast-react";
-import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 
 export type SimulcastDevtoolsProps = Omit<SimulcastDevtoolsOptions, "client">;
 

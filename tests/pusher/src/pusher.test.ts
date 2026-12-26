@@ -217,7 +217,9 @@ test("disposal inside the reconnect notification releases the pending SDK attemp
   await expect.poll(() => room.status.get().state).toBe("subscribed");
   onTestFinished(
     room.status.subscribe(() => {
-      if (room.status.get().state === "subscribing") stop();
+      if (room.status.get().state === "subscribing") {
+        stop();
+      }
     }),
   );
   provider.drop();
@@ -243,7 +245,9 @@ test("presence membership events remain native and are not publications", async 
   await expect.poll(() => room.status.get().state).toBe("subscribed");
   const native = first.native.get()?.channel(name);
   expect(native).toBeDefined();
-  if (!native) throw new Error("Expected native presence channel");
+  if (!native) {
+    throw new Error("Expected native presence channel");
+  }
   const joined = vi.fn();
   const left = vi.fn();
   native.bind("pusher:member_added", joined);

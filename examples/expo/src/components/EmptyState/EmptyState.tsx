@@ -1,5 +1,5 @@
-import type React from "react";
 import type { Icon } from "phosphor-react-native";
+import type React from "react";
 import { Text, View } from "react-native";
 
 type EmptyStateProps = {

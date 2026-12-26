@@ -1,8 +1,7 @@
-import type { Component } from "solid-js";
-import { badgeStyles } from "example-shared/styles/badgeStyles";
 import type { Tone } from "example-shared";
+import { badgeStyles } from "example-shared/styles/badgeStyles";
 import { Show } from "solid-js";
-import type { ParentProps } from "solid-js";
+import type { Component, ParentProps } from "solid-js";
 import { Dynamic } from "solid-js/web";
 import type { Icon } from "src/types/Icon";
 

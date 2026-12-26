@@ -7,11 +7,11 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, expect, test, vi } from "vitest";
-import ts from "typescript";
 import { Effect, Either, Exit, Fiber, Stream } from "effect";
 import { generateHooks } from "src/generateHooks";
 import { watchHooks } from "src/utils/watchHooks";
+import ts from "typescript";
+import { afterEach, expect, test, vi } from "vitest";
 
 const directories: string[] = [];
 
@@ -376,7 +376,7 @@ test("failed configuration watcher acquisition closes the project watchers", asy
     throw new Error("The test requires native file watching.");
   }
 
-  const cleanups: Array<() => void> = [];
+  const cleanups: (() => void)[] = [];
   const track = (watcher: ts.FileWatcher) => {
     const close = vi.fn(() => watcher.close());
     cleanups.push(close);

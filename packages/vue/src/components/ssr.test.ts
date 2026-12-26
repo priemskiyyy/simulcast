@@ -1,12 +1,12 @@
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
-import { createSSRApp, defineComponent, h } from "vue";
-import { renderToString } from "vue/server-renderer";
-import { expect, test } from "vitest";
 import { RealtimeProvider } from "src/components/RealtimeProvider";
 import { useChannel } from "src/composables/useChannel";
 import { useChannelStatus } from "src/composables/useChannelStatus";
 import { useConnectionState } from "src/composables/useConnectionState";
+import { expect, test } from "vitest";
+import { createSSRApp, defineComponent, h } from "vue";
+import { renderToString } from "vue/server-renderer";
 
 test("server rendering reads inactive snapshots and opens no connection", async () => {
   const { adapter, connections } = createMockAdapter();

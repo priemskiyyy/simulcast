@@ -1,12 +1,12 @@
-import type React from "react";
-import type { Tone } from "example-shared";
-import type { Icon } from "phosphor-react-native";
-import { Text, View } from "react-native";
-import { useScheme } from "src/hooks/useScheme";
-import { toneContainerStyles } from "src/utils/toneContainerStyles";
 import { cva } from "class-variance-authority";
 import clsx from "clsx";
+import type { Tone } from "example-shared";
+import type { Icon } from "phosphor-react-native";
+import type React from "react";
+import { Text, View } from "react-native";
+import { useScheme } from "src/hooks/useScheme";
 import { getToneColor } from "src/utils/getToneColor";
+import { toneContainerStyles } from "src/utils/toneContainerStyles";
 
 const badgeTextStyles = cva("text-xs font-medium", {
   variants: {

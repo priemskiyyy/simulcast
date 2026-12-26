@@ -1,4 +1,13 @@
-import type { Component } from "solid-js";
+import type { MetricName, DashboardState, MetricReading } from "example-shared";
+import {
+  METRIC_NAMES,
+  formatMetricName,
+  formatMetricValue,
+  getMetricTone,
+  getMetricTrend,
+} from "example-shared";
+import { metricCardStyles } from "example-shared/styles/metricCardStyles";
+import { trendStyles } from "example-shared/styles/trendStyles";
 import {
   Bug,
   Timer,
@@ -8,20 +17,11 @@ import {
   Gauge,
   Minus,
 } from "lucide-solid";
-import type { MetricName, DashboardState, MetricReading } from "example-shared";
-import { trendStyles } from "example-shared/styles/trendStyles";
-import { metricCardStyles } from "example-shared/styles/metricCardStyles";
-import {
-  METRIC_NAMES,
-  formatMetricName,
-  formatMetricValue,
-  getMetricTone,
-  getMetricTrend,
-} from "example-shared";
+import type { Component } from "solid-js";
 import { For, Show, createMemo } from "solid-js";
 import { Dynamic } from "solid-js/web";
-import { match } from "ts-pattern";
 import { Panel } from "src/components/Panel/Panel";
+import { match } from "ts-pattern";
 
 type MetricsPanelProps = {
   metrics: DashboardState["metrics"];

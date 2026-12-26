@@ -7,7 +7,9 @@ export const broadcastChannelFixture = async () => {
   const prefix = `${randomUUID()}:`;
   const publishers = new Map<string, BroadcastChannel>();
   onTestFinished(() => {
-    for (const publisher of publishers.values()) publisher.close();
+    for (const publisher of publishers.values()) {
+      publisher.close();
+    }
   });
 
   return {

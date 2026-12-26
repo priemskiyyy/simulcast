@@ -1,11 +1,11 @@
-import { mount } from "@vue/test-utils";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-vue";
+import { mount } from "@vue/test-utils";
+import { SimulcastDevtools } from "src/vue";
 import { afterEach, expect, test } from "vitest";
 import { defineComponent, h } from "vue";
 import { renderToString } from "vue/server-renderer";
-import { SimulcastDevtools } from "src/vue";
 
 afterEach(() => {
   localStorage.clear();

@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { getHookNames } from "src/utils/getHookNames";
+import { expect, test } from "vitest";
 
 test("inherited object properties are not hook name overrides", () => {
   expect(getHookNames(["toString", "constructor"])).toEqual([

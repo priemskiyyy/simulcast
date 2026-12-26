@@ -1,5 +1,5 @@
-import { beforeEach, expect, test, vi } from "vitest";
 import { sse } from "src/sse";
+import { beforeEach, expect, test, vi } from "vitest";
 
 class FakeEventSource extends EventTarget {
   static instances: FakeEventSource[] = [];

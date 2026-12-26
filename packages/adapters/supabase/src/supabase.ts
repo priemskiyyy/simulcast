@@ -1,13 +1,13 @@
-import { RealtimeClient } from "@supabase/realtime-js";
-import type {
-  RealtimeChannel,
-  RealtimeChannelOptions,
-} from "@supabase/realtime-js";
 import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
 import type {
   AdapterSubscribeRequest,
   AdapterSubscription,
 } from "@priemskiyyy/simulcast";
+import { RealtimeClient } from "@supabase/realtime-js";
+import type {
+  RealtimeChannel,
+  RealtimeChannelOptions,
+} from "@supabase/realtime-js";
 import type { SupabaseAdapterOptions } from "src/types/SupabaseAdapterOptions";
 import type { SupabasePublication } from "src/types/SupabasePublication";
 import { CONNECTION_STATES } from "src/utils/constants/connectionStates";

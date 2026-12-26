@@ -1,14 +1,11 @@
 // @vitest-environment jsdom
-import { mount } from "@vue/test-utils";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import type {
   MockAdapterOptions,
   MockConnection,
 } from "@priemskiyyy/simulcast/mock";
-import { defineComponent, h, nextTick, ref } from "vue";
-import type { Ref } from "vue";
-import { expect, test, vi } from "vitest";
+import { mount } from "@vue/test-utils";
 import { RealtimeProvider } from "src/components/RealtimeProvider";
 import type { RealtimeProviderProps } from "src/components/RealtimeProvider";
 import { createChannelEventHooks } from "src/composables/createChannelEventHooks";
@@ -16,9 +13,12 @@ import { useChannel } from "src/composables/useChannel";
 import { useChannelDemand } from "src/composables/useChannelDemand";
 import { useChannelStatus } from "src/composables/useChannelStatus";
 import { useConnectionState } from "src/composables/useConnectionState";
-import { useNativeConnection } from "src/composables/useNativeConnection";
 import { useNativeChannel } from "src/composables/useNativeChannel";
+import { useNativeConnection } from "src/composables/useNativeConnection";
 import { useRealtimeClient } from "src/composables/useRealtimeClient";
+import { expect, test, vi } from "vitest";
+import { defineComponent, h, nextTick, ref } from "vue";
+import type { Ref } from "vue";
 
 const createHarness = (options?: MockAdapterOptions) => {
   const { adapter, connections } = createMockAdapter(options);

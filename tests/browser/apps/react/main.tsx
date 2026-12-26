@@ -1,12 +1,3 @@
-import {
-  StrictMode,
-  useActionState,
-  useEffect,
-  useMemo,
-  useState,
-} from "react";
-import { createRoot } from "react-dom/client";
-import type { ClientEvents, SubscriptionEvents } from "centrifuge";
 import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/react";
 import {
   RealtimeProvider,
@@ -15,6 +6,15 @@ import {
   useConnectionState,
   useNativeConnection,
 } from "@priemskiyyy/simulcast-react";
+import type { ClientEvents, SubscriptionEvents } from "centrifuge";
+import {
+  StrictMode,
+  useActionState,
+  useEffect,
+  useMemo,
+  useState,
+} from "react";
+import { createRoot } from "react-dom/client";
 import { createClient } from "../../shared/createClient";
 import { inspect } from "../../shared/inspection";
 import "../../shared/styles.css";
@@ -115,7 +115,7 @@ const Session = ({ user }: { user: string }) => {
   const [second, setSecond] = useState(true);
   const [alerts, setAlerts] = useState(false);
   const [recoveries, setRecoveries] = useState<
-    Array<{ wasRecovering: boolean; recovered: boolean }>
+    { wasRecovering: boolean; recovered: boolean }[]
   >([]);
   const [error, setError] = useState("");
   const connection = useConnectionState();
@@ -123,7 +123,9 @@ const Session = ({ user }: { user: string }) => {
   const client = useNativeConnection();
 
   useEffect(() => {
-    if (client === null) return;
+    if (client === null) {
+      return;
+    }
     const handleDisconnected: ClientEvents["disconnected"] = ({ reason }) =>
       setError(reason);
     client.on("disconnected", handleDisconnected);
@@ -134,10 +136,16 @@ const Session = ({ user }: { user: string }) => {
 
   // Recovery metadata lives on the native subscription the core opened for this channel.
   useEffect(() => {
-    if (client === null) return;
-    if (status.state === "detached") return;
+    if (client === null) {
+      return;
+    }
+    if (status.state === "detached") {
+      return;
+    }
     const subscription = client.getSubscription(channel);
-    if (subscription === null) return;
+    if (subscription === null) {
+      return;
+    }
     const handleSubscribed: SubscriptionEvents["subscribed"] = ({
       wasRecovering,
       recovered,
@@ -262,7 +270,9 @@ const Application = () => {
 };
 
 const root = document.getElementById("root");
-if (root === null) throw new Error("Missing test app root");
+if (root === null) {
+  throw new Error("Missing test app root");
+}
 createRoot(root).render(
   <StrictMode>
     <Application />

@@ -7,13 +7,13 @@ export type RealtimeSnapshot = {
   adapter: string;
   session: { id: number } | null;
   connection: ConnectionState;
-  channels: Array<{
+  channels: {
     name: string;
     state: ChannelState;
     error: AdapterError | null;
     recovered: boolean;
     consumers: { publications: number; status: number };
-  }>;
+  }[];
 };
 
 export type RealtimeDiagnosticEvent = {

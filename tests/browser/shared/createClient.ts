@@ -16,7 +16,9 @@ const token = async (
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ user, channel, refresh, invalid }),
   });
-  if (!response.ok) throw new Error("Test token request failed");
+  if (!response.ok) {
+    throw new Error("Test token request failed");
+  }
   const body: { token: string } = await response.json();
   return body.token;
 };

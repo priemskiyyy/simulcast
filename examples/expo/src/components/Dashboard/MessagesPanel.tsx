@@ -1,7 +1,7 @@
-import type React from "react";
 import { formatRelativeTime } from "example-shared";
 import type { Message } from "example-shared";
 import { ChatsCircle, Users } from "phosphor-react-native";
+import type React from "react";
 import { Text, View } from "react-native";
 import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";

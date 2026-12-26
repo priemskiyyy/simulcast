@@ -6,8 +6,8 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-import { GENERATED_HEADER } from "src/utils/renderHooks";
 import { CodegenFailure } from "src/errors/CodegenFailure";
+import { GENERATED_HEADER } from "src/utils/renderHooks";
 
 const MANIFEST_FILENAME = ".simulcast-codegen.json";
 

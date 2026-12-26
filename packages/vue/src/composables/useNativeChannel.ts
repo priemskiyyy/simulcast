@@ -1,9 +1,9 @@
-import { toValue } from "vue";
-import type { ShallowRef } from "vue";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useRealtimeClient } from "src/composables/useRealtimeClient";
 import type { ChannelInput } from "src/types/ChannelInput";
 import type { RegisteredNativeSubscription } from "src/types/Register";
+import type { ShallowRef } from "vue";
+import { toValue } from "vue";
 
 /**
  * The adapter's native subscription for a channel as a readonly ref, or `null`

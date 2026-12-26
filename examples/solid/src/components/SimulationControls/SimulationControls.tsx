@@ -1,7 +1,7 @@
-import type { Component } from "solid-js";
-import { simulationButtonStyles } from "example-shared/styles/simulationButtonStyles";
 import { createBroadcastPublisher, createSimulation } from "example-shared";
+import { simulationButtonStyles } from "example-shared/styles/simulationButtonStyles";
 import { Bell, Cpu, Pause, Play, Rocket, Send, TrendingUp } from "lucide-solid";
+import type { Component } from "solid-js";
 import { For, createEffect, createSignal, onCleanup } from "solid-js";
 import { Dynamic } from "solid-js/web";
 

@@ -1,12 +1,12 @@
 // @vitest-environment jsdom
 import { act, renderHook } from "@testing-library/react";
-import { expect, test, vi } from "vitest";
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
+import { expect, test, vi } from "vitest";
 
 test("the optional callback adds a listener only while present and reads the latest callback", () => {
   let value = 0;
   const listeners = new Set<() => void>();
-  const cleanups: Array<ReturnType<typeof vi.fn>> = [];
+  const cleanups: ReturnType<typeof vi.fn>[] = [];
   const subscribe = vi.fn((listener: () => void) => {
     listeners.add(listener);
     const cleanup = vi.fn(() => {

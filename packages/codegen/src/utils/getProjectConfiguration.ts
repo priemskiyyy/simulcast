@@ -1,7 +1,7 @@
 import path from "node:path";
-import ts from "typescript";
-import type { CodegenConfiguration } from "src/types/CodegenConfiguration";
 import { CodegenFailure } from "src/errors/CodegenFailure";
+import type { CodegenConfiguration } from "src/types/CodegenConfiguration";
+import ts from "typescript";
 
 export const getProjectConfiguration = (
   configuration: CodegenConfiguration,

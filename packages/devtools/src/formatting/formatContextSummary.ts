@@ -1,5 +1,5 @@
-import { z } from "zod";
 import { formatErrorSummary } from "src/formatting/formatErrorSummary";
+import { z } from "zod";
 
 // State events carry a bare string. Everything else is an object; only these fields are summarized.
 const contextSchema = z.union([

@@ -1,3 +1,4 @@
+import { useRealtimeClient } from "@priemskiyyy/simulcast-vue";
 import {
   defineComponent,
   h,
@@ -8,7 +9,6 @@ import {
 } from "vue";
 import { SimulcastDevtools as Devtools } from "@priemskiyyy/simulcast-devtools";
 import type { SimulcastDevtoolsOptions } from "@priemskiyyy/simulcast-devtools";
-import { useRealtimeClient } from "@priemskiyyy/simulcast-vue";
 
 export type SimulcastDevtoolsProps = Omit<SimulcastDevtoolsOptions, "client">;
 

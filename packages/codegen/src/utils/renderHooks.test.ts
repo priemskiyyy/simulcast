@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { GENERATED_HEADER, renderHooks } from "src/utils/renderHooks";
+import { expect, test } from "vitest";
 
 test.each([
   ["ts", "js"],

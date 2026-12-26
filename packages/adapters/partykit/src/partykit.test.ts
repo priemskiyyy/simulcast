@@ -1,6 +1,6 @@
 import { PartySocket } from "partysocket";
-import { beforeEach, expect, test, vi } from "vitest";
 import { partykit } from "src/partykit";
+import { beforeEach, expect, test, vi } from "vitest";
 
 class FakeWebSocket extends EventTarget {
   static instances: FakeWebSocket[] = [];

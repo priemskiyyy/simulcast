@@ -1,18 +1,18 @@
-import type React from "react";
-import { Info, Siren, Warning, Bell, ShieldCheck } from "phosphor-react-native";
-import { useMemo } from "react";
 import {
   formatRelativeTime,
   formatSeverity,
   getSeverityTone,
 } from "example-shared";
 import type { Alert } from "example-shared";
-import { match } from "ts-pattern";
-import { Badge } from "src/components/Badge/Badge";
+import { Info, Siren, Warning, Bell, ShieldCheck } from "phosphor-react-native";
+import { useMemo } from "react";
+import type React from "react";
 import { Text, View } from "react-native";
+import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 import { useNow } from "src/hooks/useNow";
+import { match } from "ts-pattern";
 
 type AlertRowProps = { alert: Alert; now: number };
 const AlertRow: React.FunctionComponent<AlertRowProps> = ({ alert, now }) => {

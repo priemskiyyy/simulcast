@@ -1,8 +1,8 @@
-import type { Component } from "solid-js";
-import { deployProgressStyles } from "example-shared/styles/deployProgressStyles";
 import { DEPLOY_STAGES, formatStage, getStageIndex } from "example-shared";
 import type { Deploy, DeployStage } from "example-shared";
+import { deployProgressStyles } from "example-shared/styles/deployProgressStyles";
 import { Rocket } from "lucide-solid";
+import type { Component } from "solid-js";
 import { For, Show } from "solid-js";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

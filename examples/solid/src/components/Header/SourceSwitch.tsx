@@ -1,7 +1,7 @@
-import type { Component } from "solid-js";
-import { sourceButtonStyles } from "example-shared/styles/sourceButtonStyles";
 import type { RealtimeSource } from "example-shared";
+import { sourceButtonStyles } from "example-shared/styles/sourceButtonStyles";
 import { Cpu, Radio } from "lucide-solid";
+import type { Component } from "solid-js";
 import { For } from "solid-js";
 import { Dynamic } from "solid-js/web";
 

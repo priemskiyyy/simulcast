@@ -1,6 +1,6 @@
 import { RealtimeClient } from "@supabase/realtime-js";
-import { expect, test, vi } from "vitest";
 import { supabase } from "src/supabase";
+import { expect, test, vi } from "vitest";
 
 type Frame = [unknown, unknown, string, string, unknown];
 

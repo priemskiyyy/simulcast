@@ -1,3 +1,8 @@
+import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
+import type {
+  AdapterSubscribeRequest,
+  AdapterSubscription,
+} from "@priemskiyyy/simulcast";
 import { connect } from "mqtt";
 import type {
   IClientSubscribeOptions,
@@ -5,11 +10,6 @@ import type {
   MqttClient,
   OnMessageCallback,
 } from "mqtt";
-import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
-import type {
-  AdapterSubscribeRequest,
-  AdapterSubscription,
-} from "@priemskiyyy/simulcast";
 import type { MqttAdapterOptions } from "src/types/MqttAdapterOptions";
 import { matchesTopic } from "src/utils/matchesTopic";
 

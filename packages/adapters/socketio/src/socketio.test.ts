@@ -1,6 +1,6 @@
 import { Socket } from "socket.io-client";
-import { beforeEach, expect, test, vi } from "vitest";
 import { socketio } from "src/socketio";
+import { beforeEach, expect, test, vi } from "vitest";
 
 const configuration = { url: "http://localhost:1" };
 

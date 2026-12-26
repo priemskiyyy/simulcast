@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { notifyOnChange } from "src/utils/internal/notifyOnChange";
+import { expect, test, vi } from "vitest";
 
 test("captures the initial value without notifying and suppresses unchanged values", () => {
   let value = 0;

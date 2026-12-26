@@ -1,5 +1,3 @@
-import type React from "react";
-import { useMemo } from "react";
 import {
   Bug,
   ChartLineUp,
@@ -16,8 +14,6 @@ import type {
   MetricReading,
   Tone,
 } from "example-shared";
-import { trendStyles } from "example-shared/styles/trendStyles";
-import { metricCardStyles } from "example-shared/styles/metricCardStyles";
 import {
   METRIC_NAMES,
   formatMetricName,
@@ -25,9 +21,13 @@ import {
   getMetricTone,
   getMetricTrend,
 } from "example-shared";
+import { metricCardStyles } from "example-shared/styles/metricCardStyles";
+import { trendStyles } from "example-shared/styles/trendStyles";
+import { useMemo } from "react";
+import type React from "react";
 import type { ReactNode } from "react";
-import { match } from "ts-pattern";
 import { Panel } from "src/components/Panel/Panel";
+import { match } from "ts-pattern";
 
 type MetricsPanelProps = {
   metrics: DashboardState["metrics"];
@@ -116,7 +116,7 @@ const TrendMark: React.FunctionComponent<TrendMarkProps> = ({
   tone,
   icon: MarkIcon,
 }) => (
-  <span className={trendStyles({ tone: tone })}>
+  <span className={trendStyles({ tone })}>
     <MarkIcon size={11} weight="bold" />
   </span>
 );

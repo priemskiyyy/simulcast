@@ -15,6 +15,18 @@ const files = readdirSync(output, { recursive: true }).filter(
 );
 assert.ok(files.length > 0, "Build the documentation before verifying it");
 const pageIds = new Map();
+const getTargetFile = (relative) => {
+  if (relative.endsWith("/") || relative === "") {
+    return `${relative}index.html`;
+  }
+
+  if (path.extname(relative) !== "") {
+    return relative;
+  }
+
+  return `${relative}.html`;
+};
+
 for (const file of files) {
   const dom = new JSDOM(readFileSync(path.join(output, file), "utf8"));
   pageIds.set(
@@ -52,18 +64,15 @@ for (const file of files) {
   const currentUrl = new URL(`${base}${file}`, origin);
   for (const link of document.querySelectorAll("a[href]")) {
     const target = new URL(link.getAttribute("href"), currentUrl);
-    if (target.origin !== origin) continue;
+    if (target.origin !== origin) {
+      continue;
+    }
     assert.ok(
       target.pathname.startsWith(base),
       `${file}: link escapes the configured base: ${target.pathname}`,
     );
     const relative = decodeURIComponent(target.pathname.slice(base.length));
-    const targetFile =
-      relative.endsWith("/") || relative === ""
-        ? `${relative}index.html`
-        : path.extname(relative)
-          ? relative
-          : `${relative}.html`;
+    const targetFile = getTargetFile(relative);
     assert.ok(
       existsSync(path.join(output, targetFile)),
       `${file}: missing link target ${targetFile}`,

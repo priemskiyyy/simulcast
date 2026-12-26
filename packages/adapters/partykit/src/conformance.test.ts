@@ -1,6 +1,6 @@
-import { beforeEach, expect, vi } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
 import { partykit } from "src/partykit";
+import { beforeEach, expect, vi } from "vitest";
 
 class FakeWebSocket extends EventTarget {
   static instances: FakeWebSocket[] = [];

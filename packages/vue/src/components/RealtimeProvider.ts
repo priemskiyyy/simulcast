@@ -1,3 +1,5 @@
+import { REALTIME_CLIENT_KEY } from "src/context/realtimeClientKey";
+import type { RegisteredClient } from "src/types/Register";
 import {
   defineComponent,
   onMounted,
@@ -7,8 +9,6 @@ import {
   toRef,
   watch,
 } from "vue";
-import { REALTIME_CLIENT_KEY } from "src/context/realtimeClientKey";
-import type { RegisteredClient } from "src/types/Register";
 
 export type RealtimeProviderProps = {
   client: RegisteredClient;

@@ -1,9 +1,9 @@
-import { PartySocket } from "partysocket";
 import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
 import type {
   AdapterSubscribeRequest,
   AdapterSubscription,
 } from "@priemskiyyy/simulcast";
+import { PartySocket } from "partysocket";
 import type { PartykitAdapterOptions } from "src/types/PartykitAdapterOptions";
 
 const createSubscription = (

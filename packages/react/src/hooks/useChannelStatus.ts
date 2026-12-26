@@ -1,6 +1,6 @@
-import { useMemo } from "react";
 import { DETACHED_CHANNEL_STATUS } from "@priemskiyyy/simulcast";
 import type { ChannelStatus } from "@priemskiyyy/simulcast";
+import { useMemo } from "react";
 import { useObservableValue } from "src/hooks/internal/useObservableValue";
 import { useRealtimeClient } from "src/hooks/useRealtimeClient";
 

@@ -1,19 +1,19 @@
-import type React from "react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import {
   applicationReducer,
   initialApplicationState,
   resolveSource,
 } from "example-shared";
 import { StatusBar } from "expo-status-bar";
+import type React from "react";
 import { useMemo, useReducer } from "react";
 import { ScrollView, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { useAppActive } from "src/hooks/useAppActive";
-import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
-import { createRealtimeClient } from "src/realtime/createRealtimeClient";
 import { Dashboard } from "src/components/Dashboard/Dashboard";
 import { Header } from "src/components/Header/Header";
 import { SimulationControls } from "src/components/SimulationControls/SimulationControls";
+import { useAppActive } from "src/hooks/useAppActive";
+import { createRealtimeClient } from "src/realtime/createRealtimeClient";
 import "src/global.css";
 
 export const Application: React.FunctionComponent = () => {

@@ -1,6 +1,6 @@
+import { match } from "ts-pattern";
 import { DEFAULT_ENDPOINT } from "../realtime/RealtimeSource";
 import type { RealtimeSource } from "../realtime/RealtimeSource";
-import { match } from "ts-pattern";
 
 export type ApplicationState = {
   sourceType: RealtimeSource["type"];

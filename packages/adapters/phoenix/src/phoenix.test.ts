@@ -1,6 +1,6 @@
 import { Socket } from "phoenix";
-import { expect, test, vi } from "vitest";
 import { phoenix } from "src/phoenix";
+import { expect, test, vi } from "vitest";
 
 type Frame = [unknown, unknown, string, string, unknown];
 

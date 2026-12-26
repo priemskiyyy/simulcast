@@ -1,7 +1,7 @@
-import { inject } from "vue";
-import type { Ref } from "vue";
 import { REALTIME_CLIENT_KEY } from "src/context/realtimeClientKey";
 import type { RegisteredClient } from "src/types/Register";
+import { inject } from "vue";
+import type { Ref } from "vue";
 
 /**
  * Returns the nearest provider's client as a readonly ref and throws when the provider is missing.

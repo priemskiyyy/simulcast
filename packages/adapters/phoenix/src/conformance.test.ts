@@ -1,6 +1,6 @@
-import { beforeEach, expect } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
 import { phoenix } from "src/phoenix";
+import { beforeEach, expect } from "vitest";
 
 type Frame = [unknown, unknown, string, string, unknown];
 

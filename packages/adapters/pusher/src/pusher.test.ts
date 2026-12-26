@@ -1,6 +1,6 @@
 import Pusher from "pusher-js";
-import { beforeEach, expect, test, vi } from "vitest";
 import { pusher } from "src/pusher";
+import { beforeEach, expect, test, vi } from "vitest";
 
 const configuration = { key: "app-key", options: { cluster: "eu" } };
 

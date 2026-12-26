@@ -1,6 +1,6 @@
+import type { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
-import type { RealtimeClient } from "@priemskiyyy/simulcast";
 import { EmbeddedDevtools } from "src/components/EmbeddedDevtools";
 import type { SimulcastDevtoolsOptions } from "src/SimulcastDevtools";
 import type { DevtoolsTheme } from "src/types/DevtoolsTheme";

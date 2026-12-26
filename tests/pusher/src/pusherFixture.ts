@@ -1,9 +1,9 @@
 import { randomUUID } from "node:crypto";
 import { connect, createServer } from "node:net";
 import type { Socket } from "node:net";
-import Pusher from "pusher";
 import { pusher } from "@priemskiyyy/simulcast-pusher";
 import type { PusherAdapterOptions } from "@priemskiyyy/simulcast-pusher";
+import Pusher from "pusher";
 import { inject, onTestFinished } from "vitest";
 import { listen } from "../../providers/src/listen";
 
@@ -35,7 +35,9 @@ export const pusherFixture = async () => {
     upstream.on("close", () => downstream.destroy());
   });
   onTestFinished(async () => {
-    for (const socket of sockets) socket.destroy();
+    for (const socket of sockets) {
+      socket.destroy();
+    }
     await new Promise<void>((resolve, reject) =>
       proxy.close((error) => {
         if (error) {
@@ -85,7 +87,9 @@ export const pusherFixture = async () => {
     accepted: () => accepted,
     authorizations: () => authorizations,
     drop: () => {
-      for (const socket of sockets) socket.destroy();
+      for (const socket of sockets) {
+        socket.destroy();
+      }
     },
     occupied: async (channel: string) => {
       const response = await publisher.get({ path: `/channels/${channel}` });

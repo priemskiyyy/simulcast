@@ -1,8 +1,8 @@
 import { Buffer } from "node:buffer";
 import { createServer } from "node:net";
+import { mqtt } from "@priemskiyyy/simulcast-mqtt";
 import { Aedes } from "aedes";
 import type { Client } from "aedes";
-import { mqtt } from "@priemskiyyy/simulcast-mqtt";
 import { expect, onTestFinished } from "vitest";
 import { listen } from "./listen";
 import type { NetworkProviderFixture } from "./ProviderFixture";
@@ -34,12 +34,16 @@ export const mqttFixture = async () => {
     const channels = subscriptions.get(client) ?? new Set<string>();
     // Aedes includes rejected filters in this event with the SUBACK failure code.
     for (const { topic, qos } of topics) {
-      if (qos < 128) channels.add(topic);
+      if (qos < 128) {
+        channels.add(topic);
+      }
     }
     subscriptions.set(client, channels);
   });
   broker.on("unsubscribe", (topics, client) => {
-    for (const topic of topics) subscriptions.get(client)?.delete(topic);
+    for (const topic of topics) {
+      subscriptions.get(client)?.delete(topic);
+    }
   });
   const server = createServer(broker.handle);
   onTestFinished(async () => {
@@ -85,7 +89,9 @@ export const mqttFixture = async () => {
     connections: () => clients.size,
     accepted: () => accepted,
     drop: () => {
-      for (const client of clients) client.conn.destroy();
+      for (const client of clients) {
+        client.conn.destroy();
+      }
     },
   } satisfies NetworkProviderFixture & {
     url: string;

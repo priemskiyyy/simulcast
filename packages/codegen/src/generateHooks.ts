@@ -1,9 +1,9 @@
-import ts from "typescript";
 import type { GenerateHooksOptions } from "src/types/GenerateHooksOptions";
-import { readConfiguration } from "src/utils/readConfiguration";
-import { getProjectConfiguration } from "src/utils/getProjectConfiguration";
 import { createEventMapSource } from "src/utils/createEventMapSource";
 import { generateHooksFromProgram } from "src/utils/generateHooksFromProgram";
+import { getProjectConfiguration } from "src/utils/getProjectConfiguration";
+import { readConfiguration } from "src/utils/readConfiguration";
+import ts from "typescript";
 
 export const generateHooks = (
   configFile: string,

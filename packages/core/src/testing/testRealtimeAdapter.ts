@@ -1,6 +1,6 @@
-import { describe, expect, test, vi } from "vitest";
 import type { AdapterConnection } from "src/types/AdapterConnection";
 import type { RealtimeAdapter } from "src/types/RealtimeAdapter";
+import { describe, expect, test, vi } from "vitest";
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
 type AnyAdapter = RealtimeAdapter<any, any, any>;

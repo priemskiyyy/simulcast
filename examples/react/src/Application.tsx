@@ -1,17 +1,17 @@
-import type React from "react";
+import {
+  SimulcastDevtools,
+  simulcastDevtoolsPlugin,
+} from "@priemskiyyy/simulcast-devtools/react";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
+import { TanStackDevtools } from "@tanstack/react-devtools";
 import {
   applicationReducer,
   createRealtimeClient,
   initialApplicationState,
   resolveSource,
 } from "example-shared";
+import type React from "react";
 import { useMemo, useReducer, useState } from "react";
-import { TanStackDevtools } from "@tanstack/react-devtools";
-import {
-  SimulcastDevtools,
-  simulcastDevtoolsPlugin,
-} from "@priemskiyyy/simulcast-devtools/react";
-import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { Dashboard } from "src/components/Dashboard/Dashboard";
 import { Header } from "src/components/Header/Header";
 import { SharedSubscriptionPanel } from "src/components/SharedSubscriptionPanel/SharedSubscriptionPanel";

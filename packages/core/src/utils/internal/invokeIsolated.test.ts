@@ -1,6 +1,6 @@
-import { beforeEach, expect, test, vi } from "vitest";
 import { invokeIsolated } from "src/utils/internal/invokeIsolated";
 import { reportUnhandledError } from "src/utils/internal/reportUnhandledError";
+import { beforeEach, expect, test, vi } from "vitest";
 
 vi.mock("src/utils/internal/reportUnhandledError", () => ({
   reportUnhandledError: vi.fn(),

@@ -1,6 +1,6 @@
 import { Buffer } from "node:buffer";
-import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { execFile, spawn } from "node:child_process";
+import { createHmac, randomBytes, randomUUID } from "node:crypto";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
@@ -93,7 +93,9 @@ const handle = async (url, body) => {
 const server = createServer(async (request, response) => {
   try {
     const chunks = [];
-    for await (const chunk of request) chunks.push(chunk);
+    for await (const chunk of request) {
+      chunks.push(chunk);
+    }
     const raw = Buffer.concat(chunks).toString();
     const body = raw.length === 0 ? {} : JSON.parse(raw);
     const result = await handle(request.url, body);
@@ -110,7 +112,9 @@ const server = createServer(async (request, response) => {
 
 let stopping = false;
 const stop = async () => {
-  if (stopping) return;
+  if (stopping) {
+    return;
+  }
   stopping = true;
   server.closeAllConnections();
   server.close();
@@ -174,7 +178,9 @@ try {
     stop().then(() => process.exit(1));
   });
   container.once("exit", () => {
-    if (stopping) return;
+    if (stopping) {
+      return;
+    }
     console.error(`Centrifugo exited unexpectedly:\n${logs}`);
     stop().then(() => process.exit(1));
   });
@@ -184,8 +190,9 @@ try {
       await api("info", {});
       break;
     } catch (error) {
-      if (Date.now() >= deadline)
+      if (Date.now() >= deadline) {
         throw new Error(`Centrifugo did not start:\n${logs}`, { cause: error });
+      }
       await setTimeout(100);
     }
   }

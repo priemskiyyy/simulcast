@@ -1,17 +1,17 @@
-import type { Component } from "solid-js";
+import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/solid";
+import { RealtimeProvider } from "@priemskiyyy/simulcast-solid";
 import {
   DEFAULT_ENDPOINT,
   createRealtimeClient,
   resolveSource,
 } from "example-shared";
-import { SimulcastDevtools } from "@priemskiyyy/simulcast-devtools/solid";
-import { RealtimeProvider } from "@priemskiyyy/simulcast-solid";
+import type { ApplicationState } from "example-shared";
+import type { Component } from "solid-js";
 import { Show, createMemo } from "solid-js";
 import { createStore } from "solid-js/store";
 import { Dashboard } from "src/components/Dashboard/Dashboard";
 import { Header } from "src/components/Header/Header";
 import { SimulationControls } from "src/components/SimulationControls/SimulationControls";
-import type { ApplicationState } from "example-shared";
 
 export const Application: Component = () => {
   const [state, setState] = createStore<ApplicationState>({

@@ -1,11 +1,11 @@
-import ts from "typescript";
 import { Effect, Either, Queue, ScopedRef, Stream } from "effect";
 import { CodegenError } from "src/errors/CodegenError";
-import { tryCodegen } from "src/utils/tryCodegen";
-import { readConfiguration } from "src/utils/readConfiguration";
-import { getProjectConfiguration } from "src/utils/getProjectConfiguration";
 import { createEventMapSource } from "src/utils/createEventMapSource";
 import { generateHooksFromProgram } from "src/utils/generateHooksFromProgram";
+import { getProjectConfiguration } from "src/utils/getProjectConfiguration";
+import { readConfiguration } from "src/utils/readConfiguration";
+import { tryCodegen } from "src/utils/tryCodegen";
+import ts from "typescript";
 
 type GenerationResult = ReturnType<typeof generateHooksFromProgram>;
 

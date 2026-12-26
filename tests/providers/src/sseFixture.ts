@@ -1,7 +1,7 @@
 import { createServer } from "node:http";
 import type { ServerResponse } from "node:http";
-import { EventSource } from "eventsource";
 import { sse } from "@priemskiyyy/simulcast-sse";
+import { EventSource } from "eventsource";
 import { expect, onTestFinished } from "vitest";
 import { listen } from "./listen";
 import type { NetworkProviderFixture } from "./ProviderFixture";
@@ -40,7 +40,9 @@ export const sseFixture = async () => {
   const url = `http://${await listen(server)}`;
   const send = (channel: string, frame: string) => {
     for (const [response, name] of streams) {
-      if (name === channel) response.write(frame);
+      if (name === channel) {
+        response.write(frame);
+      }
     }
   };
   const count = (channel: string) =>
@@ -64,7 +66,9 @@ export const sseFixture = async () => {
     connections: () => streams.size,
     accepted: () => accepted,
     drop: () => {
-      for (const response of streams.keys()) response.destroy();
+      for (const response of streams.keys()) {
+        response.destroy();
+      }
     },
   } satisfies NetworkProviderFixture & {
     requests: typeof requests;

@@ -1,5 +1,3 @@
-import { io } from "socket.io-client";
-import type { Socket } from "socket.io-client";
 import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
 import type {
   AdapterSubscribeRequest,
@@ -7,6 +5,8 @@ import type {
   ConnectionState,
   RealtimeAdapter,
 } from "@priemskiyyy/simulcast";
+import { io } from "socket.io-client";
+import type { Socket } from "socket.io-client";
 import type { SocketioAdapterOptions } from "src/types/SocketioAdapterOptions";
 
 // Socket.IO reconnects on its own after most disconnects; `active` says whether it still will.

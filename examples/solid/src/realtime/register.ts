@@ -1,5 +1,5 @@
-import type { createRealtimeClient } from "example-shared";
 import type { RegisteredNativeConnection } from "@priemskiyyy/simulcast-solid";
+import type { createRealtimeClient } from "example-shared";
 
 /**
  * Types every Simulcast hook with this application's client. The example

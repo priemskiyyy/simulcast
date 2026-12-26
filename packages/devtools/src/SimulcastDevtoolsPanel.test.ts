@@ -1,8 +1,8 @@
 import { within } from "@testing-library/dom";
-import { afterEach, expect, test } from "vitest";
 import { SimulcastDevtoolsPanel } from "src/SimulcastDevtoolsPanel";
 import { embeddedStyles } from "src/styles";
 import { createClient, getDevtoolsHost } from "src/testing/fixtures";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

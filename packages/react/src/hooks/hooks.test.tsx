@@ -1,14 +1,13 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, renderHook } from "@testing-library/react";
-import { StrictMode } from "react";
-import type { PropsWithChildren } from "react";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import type {
   MockAdapterOptions,
   MockConnection,
 } from "@priemskiyyy/simulcast/mock";
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { act, cleanup, render, renderHook } from "@testing-library/react";
+import type { PropsWithChildren } from "react";
+import { StrictMode } from "react";
 import { RealtimeProvider } from "src/context/RealtimeProvider";
 import { createChannelEventHooks } from "src/hooks/createChannelEventHooks";
 import { useChannel } from "src/hooks/useChannel";
@@ -18,6 +17,7 @@ import { useConnectionState } from "src/hooks/useConnectionState";
 import { useNativeChannel } from "src/hooks/useNativeChannel";
 import { useNativeConnection } from "src/hooks/useNativeConnection";
 import { useRealtimeClient } from "src/hooks/useRealtimeClient";
+import { afterEach, describe, expect, test, vi } from "vitest";
 
 const createHarness = (options?: MockAdapterOptions) => {
   const { adapter, connections } = createMockAdapter(options);
@@ -360,7 +360,7 @@ test("useNativeChannel follows the demanded subscription without demanding one",
 describe("parsing and typed events", () => {
   test("parser failures and rejected handlers are reported without interrupting sibling delivery", async () => {
     const { connections, wrapper } = createHarness();
-    const scheduledErrors: Array<() => void> = [];
+    const scheduledErrors: (() => void)[] = [];
     vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) => {
       scheduledErrors.push(callback);
     });

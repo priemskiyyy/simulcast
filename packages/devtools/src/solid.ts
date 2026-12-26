@@ -1,8 +1,8 @@
+import { useRealtimeClient } from "@priemskiyyy/simulcast-solid";
 import { createEffect, onCleanup, onMount } from "solid-js";
 import { isServer } from "solid-js/web";
 import { SimulcastDevtools as Devtools } from "@priemskiyyy/simulcast-devtools";
 import type { SimulcastDevtoolsOptions } from "@priemskiyyy/simulcast-devtools";
-import { useRealtimeClient } from "@priemskiyyy/simulcast-solid";
 
 export type SimulcastDevtoolsProps = Omit<SimulcastDevtoolsOptions, "client">;
 

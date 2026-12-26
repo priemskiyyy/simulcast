@@ -1,5 +1,5 @@
-import type React from "react";
 import type { Icon } from "@phosphor-icons/react";
+import type React from "react";
 
 type EmptyStateProps = {
   icon: Icon;
