@@ -2,6 +2,7 @@ import { spawn } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { availableParallelism, tmpdir } from "node:os";
 import path from "node:path";
+import { clearTimeout, setTimeout } from "node:timers";
 import { mutants } from "./mutants.mjs";
 import { workspace } from "./packages.mjs";
 

@@ -5,7 +5,8 @@ import { mutants } from "./mutants.mjs";
 import { workspace } from "./packages.mjs";
 
 const { SIMULCAST_MUTANT } = process.env;
-const mutant = SIMULCAST_MUTANT === undefined ? undefined : mutants[SIMULCAST_MUTANT];
+const mutant =
+  SIMULCAST_MUTANT === undefined ? undefined : mutants[SIMULCAST_MUTANT];
 
 // The mistake exists only in what Vitest loads, so no source changes, not even when a run is stopped, and many can go on at once.
 export default mergeConfig(base, {

@@ -109,11 +109,14 @@ const core = [
   {
     file: CHANNELS,
     describes: "a subscription that was closed while it opened is exposed",
-    find: `      if (!scope.isActive()) {
-        detach();
-        return;
-      }`,
-    replace: "",
+    find: `        try {
+          subscription.dispose();
+        } finally {
+          detach();
+        }
+
+        return;`,
+    replace: "subscription.dispose(); detach();",
   },
   {
     file: CHANNELS,
@@ -258,7 +261,7 @@ const bindings = [
   {
     file: "packages/react/src/hooks/internal/useObservableValue.ts",
     describes: "React never calls onChange",
-    find: "return value.subscribe(() => handleChange());",
+    find: "return value.subscribe(() => handleChange(value));",
     replace: "return undefined;",
   },
   {
@@ -282,8 +285,8 @@ const bindings = [
   {
     file: "packages/solid/src/primitives/useChannel.ts",
     describes: "Solid never leaves a channel",
-    find: "onCleanup(client().channel(name()).subscribe(handlePublication));",
-    replace: "client().channel(name()).subscribe(handlePublication);",
+    find: "onCleanup(untrack(() => current.subscribe(handlePublication)));",
+    replace: "current.subscribe(handlePublication);",
   },
   {
     file: "packages/solid/src/primitives/internal/useObservableValue.ts",
@@ -317,4 +320,198 @@ const bindings = [
   },
 ];
 
-export const mutants = [...core, ...bindings];
+const reentrant = [
+  {
+    file: "packages/react/src/hooks/useChannel.ts",
+    describes: "React hands a message of the last room to the next one",
+    find: "if (source !== channel) {",
+    replace: "if (false) {",
+  },
+  {
+    file: "packages/solid/src/primitives/useChannel.ts",
+    describes: "Solid follows what a listener reads",
+    find: "untrack(() => current.subscribe(handlePublication))",
+    replace: "current.subscribe(handlePublication)",
+  },
+  {
+    file: "packages/svelte/src/components/RealtimeProvider.svelte",
+    describes: "Svelte connects again when a listener's prop changes",
+    find: "return untrack(active.client.connect);",
+    replace: "return active.client.connect();",
+  },
+];
+
+const adapter = (name, file = name) =>
+  `packages/adapters/${name}/src/${file}.ts`;
+
+const adapters = [
+  {
+    file: adapter("ably"),
+    describes: "Ably keeps its listener after the channel was left",
+    find: "channel.unsubscribe(handleMessage);",
+    replace: "",
+  },
+  {
+    file: adapter("ably"),
+    describes: "Ably reports a state that did not change",
+    find: "if (change.current === change.previous) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("broadcast-channel", "broadcastChannel"),
+    describes: "a BroadcastChannel stays open",
+    find: "channel.close();",
+    replace: "",
+  },
+  {
+    file: adapter("broadcast-channel", "broadcastChannel"),
+    describes: "BroadcastChannel ignores the prefix",
+    find: "`${prefix}${name}`",
+    replace: "name",
+  },
+  {
+    file: adapter("centrifugo"),
+    describes: "Centrifugo claims that every gap was replayed",
+    find: "recovered: wasRecovering && recovered",
+    replace: "recovered: true",
+  },
+  {
+    file: adapter("centrifugo"),
+    describes: "a Centrifugo subscription stays registered",
+    find: "client.removeSubscription(subscription);",
+    replace: "",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "MQTT hears a filter that the broker rejected",
+    find: 'if (outcome === "rejected") {',
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "MQTT hands every topic to every channel",
+    find: "if (!matchesTopic(filter, topic)) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("partykit"),
+    describes: "a room without retries left is still subscribing",
+    find: "socket.shouldReconnect && hasRetriesLeft",
+    replace: "socket.shouldReconnect",
+  },
+  {
+    file: adapter("partykit"),
+    describes: "a room socket stays open",
+    find: "socket.close();",
+    replace: "",
+  },
+  {
+    file: adapter("phoenix"),
+    describes: "Phoenix protocol frames arrive as publications",
+    find: "if (isProtocolEvent(event)) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("phoenix"),
+    describes: "a Phoenix channel is never left",
+    find: "channel.leave();",
+    replace: "",
+  },
+  {
+    file: adapter("pusher"),
+    describes: "Pusher protocol events arrive as publications",
+    find: 'if (event.startsWith("pusher:")) {',
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("pusher"),
+    describes: "nobody hears that Pusher lost the connection",
+    find: `    subscribed = false;
+    observer.state("subscribing");`,
+    replace: "",
+  },
+  {
+    file: adapter("socketio"),
+    describes: "a Socket.IO event is heard after it was left",
+    find: "socket.off(event, handleEvent);",
+    replace: "",
+  },
+  {
+    file: adapter("socketio"),
+    describes: "a Socket.IO socket without reconnecting is still connecting",
+    find: "socket.active && socket.io.reconnection()",
+    replace: "true",
+  },
+  {
+    file: adapter("sse"),
+    describes: "a stream stays open",
+    find: "source.close();",
+    replace: "",
+  },
+  {
+    file: adapter("sse"),
+    describes: "a stream that the browser gave up is still subscribing",
+    find: 'source.readyState === source.CLOSED ? "unsubscribed" : "subscribing"',
+    replace: '"subscribing"',
+  },
+  {
+    file: adapter("supabase"),
+    describes: "a Supabase channel stays with the client",
+    find: "client.removeChannel(channel).catch(ignoreRejection);",
+    replace: "",
+  },
+  {
+    file: adapter("supabase"),
+    describes: "nobody hears why a Supabase channel failed",
+    find: "if (error !== undefined) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("websocket"),
+    describes: "a new WebSocket forgets the channels",
+    find: `            send(protocol.subscribe(channel));
+            channelObserver.state("subscribed");`,
+    replace: 'channelObserver.state("subscribed");',
+  },
+  {
+    file: adapter("websocket"),
+    describes: "a closed WebSocket session connects again",
+    find: "clearTimeout(timer);",
+    replace: "",
+  },
+];
+
+const tools = [
+  {
+    file: "packages/devtools/src/utils/inspectContext.ts",
+    describes: "the inspector shows a payload although capture is off",
+    find: "if (!capturePayloads && isPayload) {",
+    replace: "if (false) {",
+  },
+  {
+    file: "packages/devtools/src/utils/inspectContext.ts",
+    describes: "the inspector shows a token",
+    find: "/token|authorization|password|secret|cookie/i",
+    replace: "/nothing/",
+  },
+  {
+    file: "packages/codegen/src/utils/writeGeneratedFiles.ts",
+    describes: "codegen overwrites a file that somebody wrote",
+    find: "if (!current.startsWith(GENERATED_HEADER)) {",
+    replace: "if (false) {",
+  },
+  {
+    file: "packages/codegen/src/utils/writeGeneratedFiles.ts",
+    describes: "check writes files",
+    find: "if (check) {",
+    replace: "if (false) {",
+  },
+];
+
+export const mutants = [
+  ...core,
+  ...bindings,
+  ...reentrant,
+  ...adapters,
+  ...tools,
+];
