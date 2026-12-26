@@ -405,3 +405,12 @@ test("failed configuration watcher acquisition closes the project watchers", asy
     cleanups.forEach((close) => close());
   }
 });
+
+test("rejects keys that are members of an enum before anything is written", () => {
+  const project = createProject(
+    'export enum Name { Created = "message.created" } export type Events = { [Name.Created]: { channel: string; payload: string } };',
+  );
+
+  expect(() => generateHooks(project.configFile)).toThrow("plain string keys");
+  expect(existsSync(path.join(project.directory, "generated"))).toBe(false);
+});
