@@ -1,6 +1,6 @@
 # Contributing
 
-Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change.
+Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm install --frozen-lockfile`, then `pnpm check` before submitting a change. It builds the packages and generates the hooks, runs the unit tests alone, because they take every core, then everything else side by side, and ends with one line that says whether all of it passed.
 
 ## Layout
 
@@ -13,6 +13,8 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `examples/*`: one small application per binding, each with hooks generated for its runtime.
 - `tests/providers`: local transport tests for Socket.IO, MQTT, WebSocket, SSE, and BroadcastChannel, plus Ably authentication failure tests.
 - `tests/partykit`, `tests/pusher`, `tests/services`: official local PartyKit, Pusher-compatible Soketi, Phoenix, and Supabase fixtures.
+- `scripts`: the gates. Each was tried on something deliberately broken, so keep that habit when changing one. `pnpm test:lint` writes a wrong line for each ESLint rule and expects the rule to say so. `pnpm test:any` fails on an `any` that TypeScript inferred and nobody wrote. `pnpm test:package` compiles and runs the packed packages in an application of their own, on TypeScript 5.8, 6 and 7.
+- `tools/typescript-7`: TypeScript 7, beside the TypeScript 6 of the workspace. `pnpm lint:typescript` runs both, except for the Vue, Svelte and Expo examples, whose checkers run on one.
 - `tests/browser`: a browser fixture backed by a real Centrifugo container.
 
 Hooks live in `hooks/` (`composables/`, `primitives/`, and `utilities/` in the other bindings), runtime owners and helpers in `utils/`, constants in `utils/constants/`, and shared contracts in `types/`. Internal contracts belong in each folder's `internal/` directory. Package roots export the supported public API explicitly, one export per file.

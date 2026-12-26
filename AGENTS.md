@@ -15,4 +15,7 @@ the file you touch.
 - Style: grouped props, `typeof x === "function"` guards, no `as` casts,
   `assertUnreachable` at union dispatch, handlers named `handle*`, arrow
   functions exported one per file, JSDoc with an example on public hooks.
-- Verify with `pnpm check`. Do not commit or publish unless asked.
+- A new test is watched failing before it is trusted. A gate in `scripts/` is
+  tried on something broken before it is trusted.
+- Verify with `pnpm check`. It ends with one line, and names what failed. Do
+  not commit or publish unless asked.
