@@ -4,15 +4,17 @@
   import type { RealtimeProviderProps } from "../types/RealtimeProviderProps.js";
   import Demand from "./Demand.fixture.svelte";
   import Room from "./Room.fixture.svelte";
+  import StatusLog from "./StatusLog.fixture.svelte";
 
   type Props = {
     client: RealtimeProviderProps["client"];
     session?: NonNullable<RealtimeProviderProps["session"]>;
     room?: ComponentProps<typeof Room>;
     demand?: ComponentProps<typeof Demand>;
+    log?: ComponentProps<typeof StatusLog>;
   };
 
-  let { client, session = {}, room, demand }: Props = $props();
+  let { client, session = {}, room, demand, log }: Props = $props();
 </script>
 
 <RealtimeProvider {client} {session}>
@@ -21,5 +23,8 @@
   {/if}
   {#if demand}
     <Demand {...demand} />
+  {/if}
+  {#if log}
+    <StatusLog {...log} />
   {/if}
 </RealtimeProvider>

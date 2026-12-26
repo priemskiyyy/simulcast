@@ -237,3 +237,32 @@ test("useNativeChannel follows the demanded subscription", async () => {
   await rerender({ client, session: { id: "one", enabled: false }, room });
   expect(onNativeChannel).toHaveBeenLastCalledWith(null);
 });
+
+test("what a listener reads or writes while a channel opens belongs to nobody's effect", async () => {
+  const { client, connections } = createHarness({
+    onSubscribe: ({ observer }) => observer.state("subscribing"),
+  });
+  const { rerender } = render(Harness, { client, log: { user: "ada" } });
+  expect(text("log")).toBe("ada subscribing");
+
+  await rerender({ client, log: { user: "grace" } });
+
+  expect(connections).toHaveLength(1);
+  expect(connections[0]?.subscriptions).toHaveLength(1);
+  expect(text("log")).toBe("ada subscribing");
+});
+
+test("a new client shows its own state, and not the last one of the old client", async () => {
+  const first = createHarness({
+    onConnect: ({ observer }) => observer.state("connected"),
+  });
+  const second = createHarness();
+  const room = { channel: "rooms:one" };
+  const { rerender } = render(Harness, { client: first.client, room });
+  flushSync();
+  expect(text("connection")).toBe("connected");
+
+  await rerender({ client: second.client, room });
+
+  expect(text("connection")).toBe("disconnected");
+});

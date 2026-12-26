@@ -1,3 +1,4 @@
+import { untrack } from "svelte";
 import type { ChannelInput } from "../types/ChannelInput.js";
 import type { PublicationHandler } from "../types/PublicationHandler.js";
 import type { RegisteredPublication } from "../types/Register.js";
@@ -48,6 +49,9 @@ export const useChannel = <TData = unknown>(
       return;
     }
 
-    return client.current.channel(name).subscribe(handlePublication);
+    const current = client.current.channel(name);
+
+    // What an adapter or a listener reads while this runs is not ours to follow.
+    return untrack(() => current.subscribe(handlePublication));
   });
 };
