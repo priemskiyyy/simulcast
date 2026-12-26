@@ -3,24 +3,24 @@
   "baseline": "07c23cf97481a2c5b0f2583236c42462276fc57f",
   "items": {
     "skill:packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": {
-      "fingerprint": "3313cf0d48657d8fcd4bb5fd7a47dc42879c7e6fe79313b650d8fdded8e35bc1",
+      "fingerprint": "ca0b0c072a6fc74f8c44b92cd4cfec567a1f816e3d9fab6f847c8401a51ef430",
       "snapshot": {
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
         "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "902e3e334851324ff756681664f0199c9cec5633a2860ed88fd2d66f00172051",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": {
-      "fingerprint": "bb9e60840ad4891317263c8614540f69eb674994fd50ae97f48c30c6fd53432f",
+      "fingerprint": "9b4eea1e79b251003ec8e58bf8639ff9cfd2ee96933039104b47e5e0c590bf63",
       "snapshot": {
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
         "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
         "packages/adapters/centrifugo/src/centrifugo.ts": "b5f6f2147e3f347c1515da8e5e2fc65cd3d8c840e99e71c6df7f0a3b447aa160",
@@ -28,94 +28,95 @@
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "4f4d85425faf9fd0e2fed1378ccf6398fdef457d45fa6a393434e58316ecc55c",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "ae16e723325c496208a9524feb33eb61e8619b540ddda3cf9b55a206b3cb37f6"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/adapters/centrifugo/src/centrifugo.ts, packages/adapters/centrifugo/src/utils/constants/connectionStates.ts, packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/adapters/pusher/skills/pusher-adapter/SKILL.md": {
-      "fingerprint": "d9c9bc97a6eead1c7b0c83bd9d065903ad55a53680562fe46d7308bf40f21b34",
+      "fingerprint": "4015f0b84850338d26a3f47e5070f35b688b30c70b78e9a662e06e3d7d258aa9",
       "snapshot": {
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
         "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
-        "packages/adapters/pusher/src/pusher.ts": "e63fc8386e04eece1fa202526b872230901582a84ade5ecccedad4b8fd0b70f7",
+        "packages/adapters/pusher/src/pusher.ts": "b29858d05f895593482834c0ef03c95eea428f3db5e966574903593d04aa0075",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/adapters/pusher/src/pusher.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/adapters/websocket/skills/websocket-adapter/SKILL.md": {
-      "fingerprint": "9836dc3800ab95ca641eebd3750bb199a3d5fb2c352ea281541fb146d13e489e",
+      "fingerprint": "1977a6f3876efec6fdbfeb6c0df0dd9f3e9f5e299ec926b47efc7d9263fc6298",
       "snapshot": {
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "e100447117a47bb84c02d1a54f538d13ad7c7f44f7d03d86df0defac6900cdcb",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "8b975a634826f686df979c8a8fc1c723a28137e85a2c232f9ec42542cd0e7639",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
-        "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5"
+        "packages/adapters/websocket/src/websocket.ts": "2e806f69953eb366a068f03df65ba60acecc9133d7d7e53e8d63945c37435fe1"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
-      "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "updated",
+      "reason": "Says that a channel demanded after the provider gave up is unsubscribed.",
       "evidence": [
-        "Changed: packages/adapters/websocket/skills/websocket-adapter/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "tests/providers/src/websocket.test.ts",
+        "tests/providers/src/ablyChannels.test.ts"
       ]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
-      "fingerprint": "b1521c5cc26eb8e691c26331ca90370066abbdceffe8f8c16e45684d16043448",
+      "fingerprint": "51a2c730aa94776e8561fec80f69d241be1a57451a069b2412890205d8a372c0",
       "snapshot": {
-        "docs/codegen.md": "1f99647651b02bcf11a0abd4810b23b75cad6320b8e23f3e9038f823d8f3844f",
+        "docs/codegen.md": "738e943fea4fd3132b88b45d571ee21f2fdba51534982e7d80d197a2c136a210",
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
         "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "7f94e293f5311cccc4a2bb22ae17bd3f22b76dc7c2724e5477505c3adc77662c",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
-        "packages/codegen/src/utils/getHookNames.ts": "cb3904dcd1c01b6b4f0e518686d35457c79816ce8a5489f0070415fcdec62911",
-        "packages/codegen/src/utils/readEventMap.ts": "8ad0c87d53201fbecfbc40a8a1b299a6863c04bf3ab831967e01f460c1985b2b",
-        "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
-        "packages/codegen/src/utils/writeGeneratedFiles.ts": "7d9ce8deed5622a4113dee4d7000d81a7a83e6593a25ef31dd2bbd9bb5c2d4f2"
+        "packages/codegen/src/utils/getHookNames.ts": "5cc0e00f049e944f6d2fabab8596d9269ca0665ad5d1e193db71cd03719d3fd7",
+        "packages/codegen/src/utils/readEventMap.ts": "0c0492ae2229eb9d98525e9c11205b06a16c6adbc7142194c58596acc00fe1f3",
+        "packages/codegen/src/utils/renderHooks.ts": "88dc34b24b6733fa408eaec1dfe179495c7233ea87e313c6832ce1ff8d841b0f",
+        "packages/codegen/src/utils/writeGeneratedFiles.ts": "d8b6f9f5f425c26b1c530096931788e3653ff742b362947ac4270a456452fa16"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/codegen/src/generateHooks.ts, packages/codegen/src/utils/readEventMap.ts, packages/codegen/src/utils/writeGeneratedFiles.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "f57f674b2057576bcb1bfdf7d23fda79983c9f026ec88229dbd8beedffe39d7c",
+      "fingerprint": "63441ec660efd287522641f4c14335874afd00c261dc1bd7eb10360922f8f522",
       "snapshot": {
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "7ce92e45d893a73f2ff3f7da6b99e3f59c27ddffb3abcc2d10d0bee3c5736f16",
+      "fingerprint": "d030d6fabec38cd4a140b79c8651e7c4b4860cd2a6ce1a0557eb5764a65b5f5b",
       "snapshot": {
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/adapters/phoenix/src/phoenix.ts": "eb49d2ccda25a72e84aeeca604cef9b928a26d754ee012fd66bfa7dc7ba9c173",
-        "packages/adapters/pusher/src/pusher.ts": "e63fc8386e04eece1fa202526b872230901582a84ade5ecccedad4b8fd0b70f7",
+        "packages/adapters/pusher/src/pusher.ts": "b29858d05f895593482834c0ef03c95eea428f3db5e966574903593d04aa0075",
         "packages/adapters/supabase/src/supabase.ts": "0675c806cf00d691680bf374f183f05ac861fa3f7fb1b7a90dcbe1a8dfee813d",
         "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
@@ -123,30 +124,30 @@
         "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
-      "fingerprint": "ac59dc7109b3ab951b35de475929cdad124d0ff55aa2972f57dc7ff0d5c889e7",
+      "fingerprint": "7d516b761f544d42c5a85601dc867749ab145d23ccbf79c4a7745c7655fdbb76",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
-        "docs/internals/architecture.md": "b217f5d817aa69325ff9077c4546851d792e0d878f79301de3223101946c1aa4",
+        "docs/internals/architecture.md": "b43dba61fb5cc0847eb9e836b3d295d3ee2b8c813c742122672f5c73d9dc1edd",
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "packages/core/skills/realtime-client/SKILL.md": "6dfe99ab8c6c0387ae77ea3504eb18ecc42d0236790f00aa7e9c24fcb96e403d",
         "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/core/skills/test-realtime/SKILL.md": {
@@ -185,11 +186,11 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "3bee8b7c6c2cc1d5edf6bb06c3ce82c18fc30fc198c396117ee6528c809f5e56",
+      "fingerprint": "9d2953abc47aab3aa95a6e75c06ecd7cd984044de6190ab267e394f2165f6c45",
       "snapshot": {
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
-        "docs/writing-an-adapter.md": "5ba61fddb4d3edf03ffa1c613780f02e9e9078ea70c9040c7deb3c3538cddcbd",
-        "packages/core/skills/write-adapter/SKILL.md": "19c74df30ba11f492310236320c4c3d3a4d3fc702dd2886fce3d8df6215fafa6",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/writing-an-adapter.md": "94a3927f7ccfc9ee503b4b8506c39f142eed5dcbc303aaa8029a37470c795963",
+        "packages/core/skills/write-adapter/SKILL.md": "84c05304a35ff556c4692f131f5174b7cdf8e6ba9de1fbee12b33edd0e465aa4",
         "packages/core/src/testing/testRealtimeAdapter.ts": "1cf76bb2fef0f8bfbad294012d3851d76b07a6d0a734c3d5fa04630e6df68db4",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
         "packages/core/src/types/AdapterSubscription.ts": "202a5860de59f56c00c4690edccb82d6d36d4ea09ee3097b4b58b2009a961769",
@@ -197,35 +198,36 @@
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "updated",
+      "reason": "Says that a channel demanded after the provider gave up is unsubscribed, and that a refused channel can be asked for again.",
       "evidence": [
-        "Changed: packages/core/src/testing/testRealtimeAdapter.ts, packages/core/src/types/AdapterSubscriptionObserver.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "tests/providers/src/websocket.test.ts",
+        "tests/providers/src/ablyChannels.test.ts"
       ]
     },
     "skill:packages/devtools/skills/realtime-devtools/SKILL.md": {
-      "fingerprint": "8209d45062984cee21bc97b4d654c6380cca4f8a680480e80a4170c114016ad1",
+      "fingerprint": "49f4ace5546ec54540d93a2b831016d9294165d2e14622101614dc0644199059",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
-        "docs/devtools.md": "400dbf2096b7324186a956c83f635aaf21d84fd02eba65358dda26263a092033",
+        "docs/devtools.md": "41707ab056050ffb535d986894b40b203c5bd093ff01fc39f0b33b7e3b7d7f2a",
         "packages/devtools/skills/realtime-devtools/SKILL.md": "1e15cd8b6073f501935e5c09d3cab7ce168e99dc76fc5be442d72a4e889c13cf",
         "packages/devtools/src/SimulcastDevtools.ts": "d54a9024d16937bf8de046ed6fd214c4eaf4147e3080707181bfa3deaf015761",
         "packages/devtools/src/SimulcastDevtoolsPanel.ts": "8b023fc327bf2997557164770e69e4309600bc6bc608cb497d9e0029c122e756",
-        "packages/devtools/src/react.ts": "93f247406067de79169fd61bc6d2481d0b80ff9aae770736ca0d6ce410f022d9",
+        "packages/devtools/src/react.ts": "75a262fd505987f81dd776f6f7b60b51e144f6c599fc6ee78cfef8ffd12185da",
         "packages/devtools/src/simulcastDevtoolsPlugin.ts": "0cdaf44000c98832930d5dd2a743efbacedf6b7cfdfb3393d5037413fbfcc139",
         "packages/devtools/src/svelte.ts": "f8c19ac81a25b404d22f389c978bc0e44bd5ded2cae2322a3e03eeedf27f5999",
-        "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1"
+        "packages/devtools/src/utils/inspectContext.ts": "d87103e05aac236fd2821b3484b746ca037bef55a45d3ed1717b78ae9e0bbbca"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/devtools/src/SimulcastDevtools.ts, packages/devtools/src/SimulcastDevtoolsPanel.ts, packages/devtools/src/react.ts, packages/devtools/src/svelte.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/react/skills/react-realtime/SKILL.md": {
-      "fingerprint": "e3a19673156d9b895d3ada3fc922758602ade4da8e9284a48ebccbcfe1a2d0f6",
+      "fingerprint": "3e544fce2ae4d9f471cd0a1dabd210130a548f58d654a7e1b03aa9a2ae7a830e",
       "snapshot": {
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
@@ -235,58 +237,58 @@
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "26694d208ccf1000a686f607301fdc11717269b8b21d7e50ca876fb2f116ff05",
-        "packages/react/src/hooks/useChannel.ts": "17067bdee49c5601c891bbf5fa557717235702cf27a530d57298cc7e6bff25ae",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "6f144d75624730927e28b272092c9d14c4f8598d01018f2ab65f24865daf092c",
+        "packages/react/src/hooks/useChannel.ts": "0222c48e2e0abb2d856f838dc4066d238a3e998771b9307d12d903007678f545",
         "packages/react/src/hooks/useChannelDemand.ts": "07d0c2ba9dba8fd46966169c4e19549967321018fbca59a7d5a5ff5ee49346ce",
         "packages/react/src/hooks/useChannelStatus.ts": "6fdde5a024e6721f196d237b5dd9c8dd30c6da8c415d065bc23103002910d68f",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useChannelStatus.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/solid/skills/solid-realtime/SKILL.md": {
-      "fingerprint": "cc0d683115024ab411b7e1ba21f99c3f6926e3cb970f52fec23f44171549b7d9",
+      "fingerprint": "437285a37c977f56a81e0dfc1e5d1b47c8501d213755aa1175d0f95de65174e1",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/solid.md": "7d1eeab22bec90a4631f419e6dab37fc723538d64a6eda0cd93882b759ae86ac",
         "packages/solid/skills/solid-realtime/SKILL.md": "cecd775b59d3ae30cf485b1233942d3705fe03b7901bfe8639107df65e6ab8ff",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "673700d87372f7c3c966c3140a4f32da80fedea7d64ac3fb975747ebe9a82409",
-        "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
+        "packages/solid/src/primitives/useChannel.ts": "f91ca768ea2b157085aeb60909035df5517348097e3dd7befb3c106142edca01",
         "packages/solid/src/primitives/useChannelStatus.ts": "c5eed321f3f4adeb5bbb3ee7da7bf947c3bad553612ad6c23e772128c1ad9ef8",
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/solid/src/primitives/internal/useObservableValue.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/svelte/skills/svelte-realtime/SKILL.md": {
-      "fingerprint": "d8a5c1eb453cebffe74ee30d5a20582451584bfb5323637c8daace6f0585028c",
+      "fingerprint": "5c8eb3aaa6291b9f9ecc9939e31c573bfa172fc00802e0f63bef32eb5905f950",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/svelte.md": "6a86c3b1c6019f39085e258aae3afdf5cad0ba2e28425d19335eb6f068795bc0",
         "packages/svelte/skills/svelte-realtime/SKILL.md": "8b4626e479850f902ff1af8310caece23f768d2453e224957c2196dbec406bad",
-        "packages/svelte/src/components/RealtimeProvider.svelte": "016d4397607434d4464492f59346a0c437c62705492095919cec53e157460a46",
+        "packages/svelte/src/components/RealtimeProvider.svelte": "05aea3b87e3aec2dba80bef27847cefaba66fa208502e73a33dd6c87c924f15f",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
-        "packages/svelte/src/utilities/useChannel.svelte.ts": "15dc5c5b9fb04d94f5cc9151e0f8b24a2ed35886417cf5928831ca690ee35ea6",
+        "packages/svelte/src/utilities/useChannel.svelte.ts": "32d97c97d4720a1b691129b7df62b6e3a92584dad8805ec9f41282a065b9d223",
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6"
       },
-      "head": "b11d61533763b6974dfc980d2b1433be251f6e51",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Frontmatter only: library_version now names the version the skill ships in",
+      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
       "evidence": [
-        "Changed: packages/svelte/skills/svelte-realtime/SKILL.md at 836377894a324e5bc6b2a62616d47a95c4c78b62"
+        "CHANGELOG is written at a release; the pull request lists each fix"
       ]
     },
     "skill:packages/vue/skills/vue-realtime/SKILL.md": {
@@ -310,20 +312,20 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "db7a1e60e31be35fb8f3e76452dd3286a9e86f7a380d95caad756020c1995891",
+      "fingerprint": "cbd7d7b5888aa69aea68910e74ad264c766378752af9c6e89ca073c0cd696920",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
         "_artifacts/skill_tree.yaml": "33960c6f3cdcb915c402833a4dc9efc493b3e541dde2f92034cd3b7cdc4ca850",
-        "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
+        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
-        "docs/codegen.md": "1f99647651b02bcf11a0abd4810b23b75cad6320b8e23f3e9038f823d8f3844f",
-        "docs/devtools.md": "400dbf2096b7324186a956c83f635aaf21d84fd02eba65358dda26263a092033",
+        "docs/codegen.md": "738e943fea4fd3132b88b45d571ee21f2fdba51534982e7d80d197a2c136a210",
+        "docs/devtools.md": "41707ab056050ffb535d986894b40b203c5bd093ff01fc39f0b33b7e3b7d7f2a",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/integration-testing.md": "a56a07e970ef1114bf730594bcc365f0cffae4c4948c6a3dd4159906f3026c64",
-        "docs/internals/architecture.md": "b217f5d817aa69325ff9077c4546851d792e0d878f79301de3223101946c1aa4",
+        "docs/internals/architecture.md": "b43dba61fb5cc0847eb9e836b3d295d3ee2b8c813c742122672f5c73d9dc1edd",
         "docs/parsing.md": "8400152443388630bfc7b158684af8b322ec25801a9bf61e75bfc1bc2ea67e7f",
         "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
@@ -334,7 +336,7 @@
         "docs/testing.md": "a3e4453ffb395a3bd50644992896e0c9f8198c61683b2a97ad68cc30aa37689b",
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
         "docs/vue.md": "80f5fcfc660ff357895ec66ced0d35de78d7c14d2c9e8289eed8c1e055056a6d",
-        "docs/writing-an-adapter.md": "5ba61fddb4d3edf03ffa1c613780f02e9e9078ea70c9040c7deb3c3538cddcbd",
+        "docs/writing-an-adapter.md": "94a3927f7ccfc9ee503b4b8506c39f142eed5dcbc303aaa8029a37470c795963",
         "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "902e3e334851324ff756681664f0199c9cec5633a2860ed88fd2d66f00172051",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240",
@@ -345,24 +347,24 @@
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "ae16e723325c496208a9524feb33eb61e8619b540ddda3cf9b55a206b3cb37f6",
         "packages/adapters/phoenix/src/phoenix.ts": "eb49d2ccda25a72e84aeeca604cef9b928a26d754ee012fd66bfa7dc7ba9c173",
         "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
-        "packages/adapters/pusher/src/pusher.ts": "e63fc8386e04eece1fa202526b872230901582a84ade5ecccedad4b8fd0b70f7",
+        "packages/adapters/pusher/src/pusher.ts": "b29858d05f895593482834c0ef03c95eea428f3db5e966574903593d04aa0075",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf",
         "packages/adapters/supabase/src/supabase.ts": "0675c806cf00d691680bf374f183f05ac861fa3f7fb1b7a90dcbe1a8dfee813d",
-        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "e100447117a47bb84c02d1a54f538d13ad7c7f44f7d03d86df0defac6900cdcb",
+        "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "8b975a634826f686df979c8a8fc1c723a28137e85a2c232f9ec42542cd0e7639",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
-        "packages/adapters/websocket/src/websocket.ts": "923eb9f932d77bb0a7d6b762def96f372f231a49889487748a026f999ffe53e5",
+        "packages/adapters/websocket/src/websocket.ts": "2e806f69953eb366a068f03df65ba60acecc9133d7d7e53e8d63945c37435fe1",
         "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "7f94e293f5311cccc4a2bb22ae17bd3f22b76dc7c2724e5477505c3adc77662c",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
-        "packages/codegen/src/utils/getHookNames.ts": "cb3904dcd1c01b6b4f0e518686d35457c79816ce8a5489f0070415fcdec62911",
-        "packages/codegen/src/utils/readEventMap.ts": "8ad0c87d53201fbecfbc40a8a1b299a6863c04bf3ab831967e01f460c1985b2b",
-        "packages/codegen/src/utils/renderHooks.ts": "429e64237cd4c5f6dfd20f1b4b24c9da5ac1f9dc8a87c7e8ba73fa623175142c",
-        "packages/codegen/src/utils/writeGeneratedFiles.ts": "7d9ce8deed5622a4113dee4d7000d81a7a83e6593a25ef31dd2bbd9bb5c2d4f2",
+        "packages/codegen/src/utils/getHookNames.ts": "5cc0e00f049e944f6d2fabab8596d9269ca0665ad5d1e193db71cd03719d3fd7",
+        "packages/codegen/src/utils/readEventMap.ts": "0c0492ae2229eb9d98525e9c11205b06a16c6adbc7142194c58596acc00fe1f3",
+        "packages/codegen/src/utils/renderHooks.ts": "88dc34b24b6733fa408eaec1dfe179495c7233ea87e313c6832ce1ff8d841b0f",
+        "packages/codegen/src/utils/writeGeneratedFiles.ts": "d8b6f9f5f425c26b1c530096931788e3653ff742b362947ac4270a456452fa16",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
         "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
@@ -371,7 +373,7 @@
         "packages/core/skills/typed-events/SKILL.md": "d6b8d61c039a2c6792b244f1112dcf2b86551a320c5d2c8819f49bf5623b2d35",
         "packages/core/skills/typed-events/references/outside-components.md": "56f13f0fe19d25494bc84be971e7f538abf0f2675b1394c16edc4ef3c8b72117",
         "packages/core/skills/typed-events/references/wire-formats.md": "076e3a9e4f30160447ccd128bbe9ad63bf11eb8dc4ed994380014d2f9973191d",
-        "packages/core/skills/write-adapter/SKILL.md": "19c74df30ba11f492310236320c4c3d3a4d3fc702dd2886fce3d8df6215fafa6",
+        "packages/core/skills/write-adapter/SKILL.md": "84c05304a35ff556c4692f131f5174b7cdf8e6ba9de1fbee12b33edd0e465aa4",
         "packages/core/src/mock/createMockAdapter.ts": "2f9e492bf11b93ae0f44d6e4a0eb59ad6a974f50189daeab24ac53e1eca1ba38",
         "packages/core/src/testing/testRealtimeAdapter.ts": "1cf76bb2fef0f8bfbad294012d3851d76b07a6d0a734c3d5fa04630e6df68db4",
         "packages/core/src/types/AdapterConnection.ts": "a231399b008165ed87e9c92fbfdaf784e17ebcd32be8d629e07174e7868666e7",
@@ -389,16 +391,16 @@
         "packages/devtools/skills/realtime-devtools/SKILL.md": "1e15cd8b6073f501935e5c09d3cab7ce168e99dc76fc5be442d72a4e889c13cf",
         "packages/devtools/src/SimulcastDevtools.ts": "d54a9024d16937bf8de046ed6fd214c4eaf4147e3080707181bfa3deaf015761",
         "packages/devtools/src/SimulcastDevtoolsPanel.ts": "8b023fc327bf2997557164770e69e4309600bc6bc608cb497d9e0029c122e756",
-        "packages/devtools/src/react.ts": "93f247406067de79169fd61bc6d2481d0b80ff9aae770736ca0d6ce410f022d9",
+        "packages/devtools/src/react.ts": "75a262fd505987f81dd776f6f7b60b51e144f6c599fc6ee78cfef8ffd12185da",
         "packages/devtools/src/simulcastDevtoolsPlugin.ts": "0cdaf44000c98832930d5dd2a743efbacedf6b7cfdfb3393d5037413fbfcc139",
         "packages/devtools/src/svelte.ts": "f8c19ac81a25b404d22f389c978bc0e44bd5ded2cae2322a3e03eeedf27f5999",
-        "packages/devtools/src/utils/inspectContext.ts": "44a79d8e1df0a823dc829e16c7a263051bb817f3d83231c0943f894fdb7125b1",
+        "packages/devtools/src/utils/inspectContext.ts": "d87103e05aac236fd2821b3484b746ca037bef55a45d3ed1717b78ae9e0bbbca",
         "packages/react/skills/react-realtime/SKILL.md": "d5eaf32315feeedff66f30370cd4794faf0f89865c85b61ff0a9ea0c304a9836",
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
         "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
-        "packages/react/src/hooks/internal/useObservableValue.ts": "26694d208ccf1000a686f607301fdc11717269b8b21d7e50ca876fb2f116ff05",
-        "packages/react/src/hooks/useChannel.ts": "17067bdee49c5601c891bbf5fa557717235702cf27a530d57298cc7e6bff25ae",
+        "packages/react/src/hooks/internal/useObservableValue.ts": "6f144d75624730927e28b272092c9d14c4f8598d01018f2ab65f24865daf092c",
+        "packages/react/src/hooks/useChannel.ts": "0222c48e2e0abb2d856f838dc4066d238a3e998771b9307d12d903007678f545",
         "packages/react/src/hooks/useChannelDemand.ts": "07d0c2ba9dba8fd46966169c4e19549967321018fbca59a7d5a5ff5ee49346ce",
         "packages/react/src/hooks/useChannelStatus.ts": "6fdde5a024e6721f196d237b5dd9c8dd30c6da8c415d065bc23103002910d68f",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
@@ -406,15 +408,15 @@
         "packages/solid/skills/solid-realtime/SKILL.md": "cecd775b59d3ae30cf485b1233942d3705fe03b7901bfe8639107df65e6ab8ff",
         "packages/solid/src/components/RealtimeProvider.ts": "62c1b2822cad0b43d30f16c3bc3c3412e0e11552b6ed32390be8ce67be206e26",
         "packages/solid/src/primitives/internal/useObservableValue.ts": "673700d87372f7c3c966c3140a4f32da80fedea7d64ac3fb975747ebe9a82409",
-        "packages/solid/src/primitives/useChannel.ts": "62dc4431d8615d877771493a238eddcf72d9d77be5035a8fd364a63ade128302",
+        "packages/solid/src/primitives/useChannel.ts": "f91ca768ea2b157085aeb60909035df5517348097e3dd7befb3c106142edca01",
         "packages/solid/src/primitives/useChannelStatus.ts": "c5eed321f3f4adeb5bbb3ee7da7bf947c3bad553612ad6c23e772128c1ad9ef8",
         "packages/solid/src/primitives/useRealtimeClient.ts": "52e1a94a4e5fdc25db62ae1ae2e6699f2f4cfa2b172fbcd2fd266eddff68a6b5",
         "packages/solid/src/types/ChannelInput.ts": "41a6bcb0375d74b110dd6a2152a497f980ca7d6638b172fb9c7f8df0ce6d2bec",
         "packages/svelte/skills/svelte-realtime/SKILL.md": "8b4626e479850f902ff1af8310caece23f768d2453e224957c2196dbec406bad",
-        "packages/svelte/src/components/RealtimeProvider.svelte": "016d4397607434d4464492f59346a0c437c62705492095919cec53e157460a46",
+        "packages/svelte/src/components/RealtimeProvider.svelte": "05aea3b87e3aec2dba80bef27847cefaba66fa208502e73a33dd6c87c924f15f",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
-        "packages/svelte/src/utilities/useChannel.svelte.ts": "15dc5c5b9fb04d94f5cc9151e0f8b24a2ed35886417cf5928831ca690ee35ea6",
+        "packages/svelte/src/utilities/useChannel.svelte.ts": "32d97c97d4720a1b691129b7df62b6e3a92584dad8805ec9f41282a065b9d223",
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6",
         "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
@@ -425,12 +427,10 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
-      "evidence": [
-        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/pusher/README.md": {
       "fingerprint": "cbfda1364eeaa74a46ff456310115d20a47e145658487d85aeebd1e6f54c271a",
@@ -445,16 +445,14 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "46b3f22f5b71e140f0079d43c5d56dee332452a04952d10d045ac84e35a68e4c",
+      "fingerprint": "4058d3cd8cf7e93fa3de91bf35ab0fae53dc92feff93a598e920f807008dfa9d",
       "snapshot": {
-        "CONTRIBUTING.md": "4edc72c39a5ceb139fefa26156e76c8ff8f609b8c5f1dd226977d964f231b958"
+        "CONTRIBUTING.md": "131ac27ea8df32048059072d18a846b61275f963843c747070a93d746bc934ba"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: CONTRIBUTING.md at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:.github/workflows/docs.test.yml": {
       "fingerprint": "bf862631efa8ad9ff32e2d2b56c66891b3dcb2ceb34300c13eecccdc438a8c4b",
@@ -1873,16 +1871,14 @@
       ]
     },
     "source:packages/adapters/ably/src/ably.ts": {
-      "fingerprint": "8cf1ac3f14ff87529aeeb185936e9114161a3f90cff586009161e1f130a235bc",
+      "fingerprint": "a19acc6f0542d6957167822be7fec1e3ec14d33f1d9aacd0172f1d6a0a7ec77a",
       "snapshot": {
-        "packages/adapters/ably/src/ably.ts": "ea3d85142b7365ebc679609edec345521e047c951fb83c66a31d62cc024a4ab3"
+        "packages/adapters/ably/src/ably.ts": "afd83b9610ff6f2ee873077bda3b5a94d18d88a6a9fe0376ccb4a5e5616e013d"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/adapters/ably/src/ably.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/ably/src/conformance.test.ts": {
       "fingerprint": "99ff97f2f11df9ba10ca2b1da2d06f42eeb4b92b636591f8bb7bb31c60fc35d4",
@@ -1933,16 +1929,14 @@
       ]
     },
     "source:packages/adapters/broadcast-channel/src/broadcastChannel.test.ts": {
-      "fingerprint": "b372f7b90b67f0e09e842dec013cec110bb9343b9076ea0d3a09bff48bc23214",
+      "fingerprint": "357f933bc414402fa73e7c00067bef79bfe2b216e1feea6ead60dfe1c3bebf28",
       "snapshot": {
-        "packages/adapters/broadcast-channel/src/broadcastChannel.test.ts": "b290bcf2054341e3fbb6265a42e9629566466108bb7403025c4131bf26f6c263"
+        "packages/adapters/broadcast-channel/src/broadcastChannel.test.ts": "0cb3c29ee9ef217c37127b701905a461ed2f668fe0e8611448c4c042a12fd25f"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/adapters/broadcast-channel/src/broadcastChannel.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/broadcast-channel/src/index.test.ts": {
       "fingerprint": "938ad33becfe50ac9f4ed15a59fedcf6bdabc201fef14717841c895b8de4706a",
@@ -2077,28 +2071,24 @@
       ]
     },
     "source:packages/adapters/partykit/src/partykit.test.ts": {
-      "fingerprint": "e648100a998e93c1cb4ebb901df752f5cc4116697c2232e2fa933f324c2d31ec",
+      "fingerprint": "f43ecb054fea1655b5b9f075612c66541248ef432401e5f3a5ec471a5d7b3540",
       "snapshot": {
-        "packages/adapters/partykit/src/partykit.test.ts": "954b78a3e60a8108ccc07a47ad3a260b62d5073e2b01f214ae31563dff907b6d"
+        "packages/adapters/partykit/src/partykit.test.ts": "8ee3c0b134213ff639ba7262654d70666018fb74bb0ea3c4fd015d14df435245"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/adapters/partykit/src/partykit.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/partykit/src/partykit.ts": {
-      "fingerprint": "20436e01815d0b494d466dc31cc879fecf8c6044fa6e0a762dff0588d0557fad",
+      "fingerprint": "c132d1ada96f386133c06f5ecdc90802b59485270ad320f5cd8761947e93731c",
       "snapshot": {
-        "packages/adapters/partykit/src/partykit.ts": "47d20283fe8c9107c0a8bb129cd8c36844d20a5097b7f000c06d674561e4e678"
+        "packages/adapters/partykit/src/partykit.ts": "14b6f579a5a0b8c3c5da0e10b28770679d67741e28a690161ecda8a5bc6d9e1c"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/adapters/partykit/src/partykit.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/phoenix/src/conformance.test.ts": {
       "fingerprint": "b29cfdf6112053b327e80a57976a3a368eaf2395972c15e22693afa6cc1a4c4d",
@@ -2209,16 +2199,14 @@
       ]
     },
     "source:packages/adapters/socketio/src/socketio.ts": {
-      "fingerprint": "2d3e6d876731fa464f785811f89a9a144469bae8b3018ec24dab37d443f2d0a6",
+      "fingerprint": "390fed82cb1d94a5b7cd43dc69a1329c696f587457d3460566db26a7e582e7fe",
       "snapshot": {
-        "packages/adapters/socketio/src/socketio.ts": "0e8f2d8a68254d97c1813a2daa44adb25b099a3fc0546900b738531ba03be052"
+        "packages/adapters/socketio/src/socketio.ts": "5f26a680b1245829f49971df3e113a5109a861089c1db81998b581e593f6ad6b"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/adapters/socketio/src/socketio.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/sse/src/conformance.test.ts": {
       "fingerprint": "aa359625e2ff9ab28620c859d5e23da2cabd4b221a25c382fef9b1b9082bab42",
@@ -2317,16 +2305,14 @@
       ]
     },
     "source:packages/codegen/src/generateHooks.test.ts": {
-      "fingerprint": "7015b2f9ee31c250fe9bed53576e776128217ebd9bea03e074b86c5867e9e306",
+      "fingerprint": "4beee3640800975c97f5240ac3e2f0c3145c0e82c8a0667b06d5e3e1e109c19a",
       "snapshot": {
-        "packages/codegen/src/generateHooks.test.ts": "270cea5abad384450272c33b3e4020b506e0c37e956cd95f034b436841e9a7d4"
+        "packages/codegen/src/generateHooks.test.ts": "95be1e48118348540769eeb4046bfae607ef74cb17b1472a5572e0c6ae86caa0"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/codegen/src/generateHooks.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/codegen/src/utils/generateHooksFromProgram.ts": {
       "fingerprint": "f5cc73b58afd43ad2173f7d10bfe3850388dee0bf74a9873c97df59e33af8793",
@@ -2341,16 +2327,14 @@
       ]
     },
     "source:packages/codegen/src/utils/getHookNames.test.ts": {
-      "fingerprint": "e68b40335b9743e6d7cdf6a3559e82a01b7347b31afb6f402d7b27f78920d9c2",
+      "fingerprint": "256056eb72c9e364e88b54f28fcaad82c863bf7bf08f060f317c11f8ae65fc8f",
       "snapshot": {
-        "packages/codegen/src/utils/getHookNames.test.ts": "2fc02a52df2d6b64204638b3a2ddf851b914fc46927b7e11f94b0fb8d643d54b"
+        "packages/codegen/src/utils/getHookNames.test.ts": "60552a3a264c56f70c80240d1f3ecd9e502cf62d690da73e507d34b87fb3586c"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/codegen/src/utils/getHookNames.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/codegen/src/utils/getProjectConfiguration.ts": {
       "fingerprint": "42e4441318c176fdd56d98c6ecf6f37aedb1883c4593d8116d28e0a5d5461047",
@@ -2389,16 +2373,14 @@
       ]
     },
     "source:packages/codegen/src/utils/watchHooks.ts": {
-      "fingerprint": "ea0db74bef89578d1fa72cc57928588e1a208072d9f85d6c2601179be02d96ae",
+      "fingerprint": "62866d25038e598b19b47cb72e1500a30761e671d4bcec2306af2809c3d8ed59",
       "snapshot": {
-        "packages/codegen/src/utils/watchHooks.ts": "eff37bad731cc0261129c1cf583dfa8ff233efd716d88a14fe2da61686baa15c"
+        "packages/codegen/src/utils/watchHooks.ts": "97d52ae43bcf5299837e76c094ce98d890a2c1780878bceec9a9b1b3eb46b8ff"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/codegen/src/utils/watchHooks.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/core/src/index.test.ts": {
       "fingerprint": "c3817fc9116356434ec92b6fc0596256d1536b733f5f77a074a9912284cfcfe3",
@@ -2569,16 +2551,14 @@
       ]
     },
     "source:packages/devtools/src/SimulcastDevtools.test.ts": {
-      "fingerprint": "d2200c6630341be5a72f6f2a8e51e29b6608c0b4760500ed7396d4a4cc4e3f51",
+      "fingerprint": "9695a3fa0d0c4c663f6d65ae76843ce2636bae0055a09bd283335215834c7c08",
       "snapshot": {
-        "packages/devtools/src/SimulcastDevtools.test.ts": "d4153a5da5ef9b51be4882ccbeb4c7e99251d77271b9f3378b4abd703c3a87dd"
+        "packages/devtools/src/SimulcastDevtools.test.ts": "3786cf47f3006eba9ba95f88d24d78f050ad8eabedbb86a9f2fc681e26eec06b"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/devtools/src/SimulcastDevtools.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/SimulcastDevtoolsPanel.test.ts": {
       "fingerprint": "c74c4f9080cbddbd14d3ae5a74e2875afb7b85321e4c57fb59d2eed25737b28f",
@@ -2689,16 +2669,14 @@
       ]
     },
     "source:packages/devtools/src/react.test.ts": {
-      "fingerprint": "62e016fc4bc927b9104783d589fd324ef2706900e61a11359af0f4fc13605f6e",
+      "fingerprint": "a5937959af054e97a0796a3f774e989ef36b9590745b4b11b80c9d5eac91bf58",
       "snapshot": {
-        "packages/devtools/src/react.test.ts": "57cc67c651608bc45cf6dfb4b8d16bf42876bebf5724f11c70276bfbc107bdda"
+        "packages/devtools/src/react.test.ts": "c8cda53b5789011ed8d62395132e91000d8d1b81f9e704b73e6413951f40fa41"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/devtools/src/react.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/simulcastDevtoolsPlugin.test.ts": {
       "fingerprint": "bcbde4c29715d572c45763761b7e0a0a2abcb0f0aaf6483ce194822ef86b5273",
@@ -2785,16 +2763,14 @@
       ]
     },
     "source:packages/devtools/src/utils/describeContext.test.ts": {
-      "fingerprint": "832d2635d2a2dc04d6a8a4f485d2819a1133c2f5f026bb95fb82821c2ccdf26a",
+      "fingerprint": "9394ef4465dfc4c3db811967fa4482d6b73f9a4afac25b34593fc152ac6c9b34",
       "snapshot": {
-        "packages/devtools/src/utils/describeContext.test.ts": "6e9d1e5311a03edd24d286cc1befefe0989f9d50e4835686d0c1c27275fabbac"
+        "packages/devtools/src/utils/describeContext.test.ts": "54e19c5f8047b1eab4283d749b3f43b60913ca4096e323e1cd277700f5258218"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/devtools/src/utils/describeContext.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/utils/devtoolsState.test.ts": {
       "fingerprint": "2783ecdf637a8f6600ca10e6e53402c67c6e78fba729b3e327c11647531cfe5c",
@@ -2821,28 +2797,24 @@
       ]
     },
     "source:packages/devtools/src/vue.test.ts": {
-      "fingerprint": "029804251016a0463e3465063f5747d62c12a6437c98fe4c99dd73eb22c6cbc0",
+      "fingerprint": "dcc055eafc08310f2d6e1d5e4100d46ec1e549d3ebf3190b34de0c2d7902970e",
       "snapshot": {
-        "packages/devtools/src/vue.test.ts": "c1cf73ad174d428e95209f89a4c39d1d4babe87f331c4655fc9bc4ca59845167"
+        "packages/devtools/src/vue.test.ts": "dcbae362c3ed766099cf245e236682e272e363a9b93f333e84261c37e3ee668e"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/devtools/src/vue.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/vue.ts": {
-      "fingerprint": "0e1fb7a1eed23b85ed7ab6ceb3777ac299a5535f63039655ec3a3c6fa389831e",
+      "fingerprint": "235abc8d1463da28099f2d095e5dd8ff4bd787c6720b3f665990ef29cc0b65da",
       "snapshot": {
-        "packages/devtools/src/vue.ts": "f80f320e8a0e5ae66524cf38d30c5d639c87453f5409744fd7b21ac98af26944"
+        "packages/devtools/src/vue.ts": "19cbc5d6400e5518aa841b79f8d62bc87034e649c528be841cf15599fd3ad5e8"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/devtools/src/vue.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/react/src/context/ssr.test.tsx": {
       "fingerprint": "8481c053616ea504c50bb8919c0585b87d4d483728cfcc144c9e4b40f1b92db0",
@@ -2905,28 +2877,24 @@
       ]
     },
     "source:packages/solid/src/primitives/primitives.test.ts": {
-      "fingerprint": "5bd0ed07e14ce71b4fac3e8ce8d8dbca24b18532cc61af75609e246db42650bc",
+      "fingerprint": "e096218b4053ba4614be3b2642ec4a70cc8227cac43f0022d28b593eaf144a8f",
       "snapshot": {
-        "packages/solid/src/primitives/primitives.test.ts": "cb8ac9cd78bf95fae1055fb7ab454b216cdd3a7e69efffce5c18820d48db6e6a"
+        "packages/solid/src/primitives/primitives.test.ts": "73bf361fee75f47cd6377e7e25a6039d73a75873c34f6768dca071f96a41da6c"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/solid/src/primitives/primitives.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/svelte/src/utilities/utilities.test.ts": {
-      "fingerprint": "045b6014e3db10d8c3244f0554130cd491abd2a67cbc9a3daa1147a58e2447ec",
+      "fingerprint": "190a36e754138f95a91fa3a3c1004b6f5d57d8016552c4cec7c5ad48186193ed",
       "snapshot": {
-        "packages/svelte/src/utilities/utilities.test.ts": "8e3a4008c458c825403ac693551a5ef08bcde383dc415b713453f312b0ff4440"
+        "packages/svelte/src/utilities/utilities.test.ts": "00011a9f74442db2ac40bda052b936f4371551867fcb37070ba07f58e38c6254"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/svelte/src/utilities/utilities.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/vue/src/components/ssr.test.ts": {
       "fingerprint": "3a8a7fb3c6a95fab7b3f6c20435bc2f9b7d584237a44399d30529ec8aa2ee3d3",
@@ -2941,16 +2909,14 @@
       ]
     },
     "source:packages/vue/src/composables/composables.test.ts": {
-      "fingerprint": "04e677f1ee78b0d6b73cf5cfdb438ce1a36c5d18df139ed5fb32f80a8fd16f35",
+      "fingerprint": "a9a0ea64b17bb9211146f717a001ec7125788a797fce420fb2d5972b57d7d0d0",
       "snapshot": {
-        "packages/vue/src/composables/composables.test.ts": "f450722525dfffb9b2812dd112399e58c30aa85109f22c88306854473d7f9541"
+        "packages/vue/src/composables/composables.test.ts": "a7e72f953d24fd67373c661cd151781898c9e68a636ebbe1b6e726653339b8de"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: packages/vue/src/composables/composables.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/vue/src/composables/createChannelEventHooks.ts": {
       "fingerprint": "f252c394f450ede17ba21dece801c6ad45a11061cc58b0a549fbda5d3d0b33f2",
@@ -3013,16 +2979,14 @@
       ]
     },
     "source:scripts/lint-canon.mjs": {
-      "fingerprint": "ba964580742e3ae72615f50ae150e6571079913c63e13d7f1e3c0c4d0e0625ec",
+      "fingerprint": "3642eca58e790bb9777071dd8387962d8d90ea2122796bcc3d3a1ad0d83396a6",
       "snapshot": {
-        "scripts/lint-canon.mjs": "2fa52e7a03220ea8306331765eae9433012bc652c970f7fe730340eaac5be0f4"
+        "scripts/lint-canon.mjs": "6ec3b1ab33fb3f896d88f7d7a6ad9c2ea751efe808f358899ea963b01ad446d6"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
-      "evidence": [
-        "Changed: scripts/lint-canon.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
-      ]
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/serve-examples.mjs": {
       "fingerprint": "35864448fd8786cb8d81ffde901bf5d3411560f6b67b3b4c80c2cc126f238b85",
@@ -3431,6 +3395,346 @@
       "evidence": [
         "Changed: packages/core/src/laws/stories.oracle.property.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
+    },
+    "source:.github/workflows/nightly.yml": {
+      "fingerprint": "9ef5572159b54a4889d4c46de20e240b1f51b33101a56861a2d22b5ce8392bad",
+      "snapshot": {
+        ".github/workflows/nightly.yml": "be488d36cc9308b2263912c29dbb447c361a6ac7c12a608281311d550edba31b"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:docs/.vitepress/config.ts": {
+      "fingerprint": "3c96476ebb277ae159526dab7ff1f06f260f0b0c347519b862729d7ddcdf48a3",
+      "snapshot": {
+        "docs/.vitepress/config.ts": "991b22b31ff1ea9dd74e00a0e066dcf4de9f687ce075233f4af204a63c21d387"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:docs/verification.md": {
+      "fingerprint": "8cdb4137b64f0e1c7995eb6c6acf1604e15f9e722b43c63088db525269f68694",
+      "snapshot": {
+        "docs/verification.md": "44cd9184dc74b2d2ac2e643501a9ecf918f81dfb313921dc64e48bd23eaa8e42"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/app/AGENTS.md": {
+      "fingerprint": "0cf456c0e09e55504d06e5739d48633e0b34220ccd2a3623a824dbb449bbede1",
+      "snapshot": {
+        "evals/app/AGENTS.md": "28eb91ad7dba9e8b122a90d81a9625e5d2c855b084b6f26140e92ac6f19d5c4c"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/app/TICKET.md": {
+      "fingerprint": "002cb960be82e845179dd0ae8fcf9d5247232129e4caabb0bb0686337e587789",
+      "snapshot": {
+        "evals/app/TICKET.md": "9ca6aa2e0ece5ad49cd901e89858a146b78d0da0b566fedb71b67300b76dcce8"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/app/src/pager.test.ts": {
+      "fingerprint": "6171af7f13185ddcfa255a03ed628b3992d2fb64e36f7d27d1586ff5e8fe9144",
+      "snapshot": {
+        "evals/app/src/pager.test.ts": "f2ca702b1f5887f96287c10b42a663d1364d17dea9eb40f36b3208d9cce02440"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/app/src/pager.ts": {
+      "fingerprint": "402dd29cb946d97c7421e9251183b1c8ce417158561efb4d7ecc858da08b9d16",
+      "snapshot": {
+        "evals/app/src/pager.ts": "156d3312b6055a9e579accd73b2b06222a372820add8f281046634a228d475d9"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/app/tsconfig.json": {
+      "fingerprint": "ba8c4afb8af5bae6605ca944d22b8f5036dea9fc33069bc58ed3b9f85851b92d",
+      "snapshot": {
+        "evals/app/tsconfig.json": "28335de5d0ed7117ef28113ef0a98941d5e0f652f6649634e2e3f4a96aa49825"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/app/vitest.config.ts": {
+      "fingerprint": "f8333c32a766ea2a5982e7921f464932ace28ac5bf9cdea5f4354fb89173b69b",
+      "snapshot": {
+        "evals/app/vitest.config.ts": "df634565a33f78d1e9c591c03c50ab6905a3a29384af661f88e677262205da73"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/hidden/FakePager.ts": {
+      "fingerprint": "dcecd3d679b4247566cd6587bc4677a9de49628424145b419400c1a6a59e328b",
+      "snapshot": {
+        "evals/hidden/FakePager.ts": "2216e623314d4bb86dded780d5264e3b870f88453c5f631e19ed382732bf67e3"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/hidden/pager.test.ts": {
+      "fingerprint": "40a7d5158ec6a83ac494d9d1cc0c610d0bf01554bafb24fba351af42032b1567",
+      "snapshot": {
+        "evals/hidden/pager.test.ts": "d5a476f897aa4ba30dbf0874ee09b4021af514c306b52d8c796a90f0143b3448"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/run.mjs": {
+      "fingerprint": "803f695a813b5d6617fdf0ad6286e65a98eaaf2086205805b9ce8b198690d51e",
+      "snapshot": {
+        "evals/run.mjs": "32301a09bedeed6c277534db342dd50061f2b018119e265217d5a8406ff53fc0"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/solution/src/fromPager.test.ts": {
+      "fingerprint": "75c0c043dc116331e02a5a3def2f801a4507497b65d100f6d5f14dfc89879d0b",
+      "snapshot": {
+        "evals/solution/src/fromPager.test.ts": "a134b5180805e5807f51e55e43ad4c696075565c170d7b5a1735a6b40796937c"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/solution/src/fromPager.ts": {
+      "fingerprint": "249577e858ab4f957d0bda63e2b89964683a572e3ea4fd3c68ac69f977321ab9",
+      "snapshot": {
+        "evals/solution/src/fromPager.ts": "b87d9afc9701b53b56cbb6fe7192f6d1e2f5bde9d89f7316ac1a1087f616c599"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/solution/src/refetchAfterGap.test.ts": {
+      "fingerprint": "f47bf7ba5d3b32dec7dc8d41036e1022a075ef27a45d58a0db505ee4ba23800f",
+      "snapshot": {
+        "evals/solution/src/refetchAfterGap.test.ts": "24e1c110d5011abfa470db538358dbad7cc463c4b430c40b0269223bd165087c"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:evals/solution/src/refetchAfterGap.ts": {
+      "fingerprint": "12bbe22be0e5e366fb046132c6f0e4305fb599e05b27e8202ddbdc4c8987b3ae",
+      "snapshot": {
+        "evals/solution/src/refetchAfterGap.ts": "76a35532ac287319f5f0f540d314bfa118966038e5e259ad262ec5014ad134bf"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/codegen/src/utils/getImportSpecifier.test.ts": {
+      "fingerprint": "2d72f29c24012ebf6d056b2904c272a4f8ed613e410fde3c886ec1b977558ce5",
+      "snapshot": {
+        "packages/codegen/src/utils/getImportSpecifier.test.ts": "61770f2d6a99321369d623b1c42df6214ec3a3f233fabfe1382e75a6a072d61d"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/codegen/src/utils/getImportSpecifier.ts": {
+      "fingerprint": "5e5d2b8964e3fc17b95f61b46523c6b4e3846969f4f62a108554f5e1d86efefe",
+      "snapshot": {
+        "packages/codegen/src/utils/getImportSpecifier.ts": "c54e8398371654cd8ed8a8e9fd144d41c8db5853180166248ccae79451da9792"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/devtools/src/formatting/formatErrorSummary.ts": {
+      "fingerprint": "ea48031011e84ca15e10c8f27db0cd55920cea08df880435aca721fd0c4493bc",
+      "snapshot": {
+        "packages/devtools/src/formatting/formatErrorSummary.ts": "2fb2734c35647b7b8ea5d2a70e8a3871319f858fab56fc00029b15b5e06599ea"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/devtools/src/hooks/useResize.ts": {
+      "fingerprint": "2b2dd959131baa131601944342d81539fdccc26ffe24aa491c4d9a83b8b1e2c8",
+      "snapshot": {
+        "packages/devtools/src/hooks/useResize.ts": "403397b1d443cd65f63017bbfa4712a4378d3754fec033bd39ac5c4879315218"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/react/src/hooks/betweenRooms.test.tsx": {
+      "fingerprint": "bc09cda5fd17ac3fcdfccb2e44733bb27de342816f18452aa13461b85016bc22",
+      "snapshot": {
+        "packages/react/src/hooks/betweenRooms.test.tsx": "a1ade2088b3f04693a29ba9ff27670c9291ecef475b059fdeaddd54511fd3183"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/svelte/src/utilities/Harness.fixture.svelte": {
+      "fingerprint": "22977ff40f09435946a5b02ac9a8d9d7fafbc4060dd8aa7f236048c1f8573098",
+      "snapshot": {
+        "packages/svelte/src/utilities/Harness.fixture.svelte": "e077e47b0917200d5a3aeb42dd71d7feea1259f060dc06374bffc64ded1ec45d"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/svelte/src/utilities/StatusLog.fixture.svelte": {
+      "fingerprint": "4cb93535ffb4ab7e2ea44b03378fa801d91d1c13a96d217ee2dbaa2e72c3d8c8",
+      "snapshot": {
+        "packages/svelte/src/utilities/StatusLog.fixture.svelte": "33fed440af5668eb3012bb9153b871048f11fe0edc0487f1805add1a6438bdde"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:scripts/attack.mjs": {
+      "fingerprint": "c35d5f609eca52ac63a8af5dc3056bd9541ccb6fea4400793959bd81237e18a7",
+      "snapshot": {
+        "scripts/attack.mjs": "5b159546a441b111510e46e40694787b7890a8af64edf4590e98c61f08459f35"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:scripts/mutants.mjs": {
+      "fingerprint": "c4e455ccfa70915f4d936ee9303e97c2b0c3756861dab65657fb08675b43d134",
+      "snapshot": {
+        "scripts/mutants.mjs": "f0ca4b42fc1478b40c3f0ca6203e372a3921011e18cef5b375ecbf7f75827e00"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:scripts/mutate.config.mjs": {
+      "fingerprint": "d7e612a878672b4621addefbaa746ea8de9838c17d14a07167ce63189e163a1d",
+      "snapshot": {
+        "scripts/mutate.config.mjs": "52f60d41bd82ac96a94205e93b79127ffdfc26a10091e937dbbc56f83967b9ef"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:scripts/mutate.mjs": {
+      "fingerprint": "4217c4f0ef4eb33bb0b1f44eed02ed57cd22a29da5b3c627115a8c8d3fa3577c",
+      "snapshot": {
+        "scripts/mutate.mjs": "a124e4476d2d84fafa77b9db254d805dcfbf1b1732295915124e6d480009cc1d"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:tests/providers/README.md": {
+      "fingerprint": "3f6075ca5b6461265840428646f100b5a3bece42da951542110f0b515b1d4c22",
+      "snapshot": {
+        "tests/providers/README.md": "72d8bae492619e18834752dc4775c3f7ac6e4ec779d259f4e57a28c61c60e993"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:tests/providers/src/ablyChannels.test.ts": {
+      "fingerprint": "1c93745e9b2f95cf5d4595040376e78a3edda3a5c2c7deb3b9974ff3b636f617",
+      "snapshot": {
+        "tests/providers/src/ablyChannels.test.ts": "c65df066a27e9a46ae0e977f5fe14c930261c1a13c45f88f66ce48fd7f783d0f"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:tests/providers/src/ablyFixture.ts": {
+      "fingerprint": "df69f4d3fac627a9ef5b2650a52510c5beb4a87cd3116a8f84c34cb3e7a69b96",
+      "snapshot": {
+        "tests/providers/src/ablyFixture.ts": "52c116750da52d3ce37aae509edfbc3488667ca4d97c26effb24b6442b5f4ecc"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:tests/providers/src/pusher.test.ts": {
+      "fingerprint": "2385b276d5ab4264441c89b1622d5fdb91ea3e5c10762273122fa965115fb8dd",
+      "snapshot": {
+        "tests/providers/src/pusher.test.ts": "7e40babbee5fcd5b152984161573ce590581e05f20ef760237c9d68f6bb0fd11"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:tests/providers/src/readFrame.ts": {
+      "fingerprint": "8a85a5b528518e1b3dfed3f45ef11b25c2b53be48aa42eed55341d82ff305a53",
+      "snapshot": {
+        "tests/providers/src/readFrame.ts": "5733eaa98718b1196b8ae60ec6233968c7c0e2f5ae6e2f64c82f962320e43958"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:tests/providers/src/socketio.test.ts": {
+      "fingerprint": "13deddc5969775c54b787b3285370dea8f73be0ff9dfbc0acc2f0c2552c317a6",
+      "snapshot": {
+        "tests/providers/src/socketio.test.ts": "33ce47375b8c773b62a67f5ac9b22d94520e12ab1c1e6802ee2974c2998cd17d"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:tests/providers/src/websocket.test.ts": {
+      "fingerprint": "fbc4d94cd6ff13c3d7190d3c6e71a1fd27edc0a8ae6c333d35ec44fc839c2e79",
+      "snapshot": {
+        "tests/providers/src/websocket.test.ts": "6e6b2217a95ddfc0b9a0d551cb0e3e150df8a059dc4a0e9017fb4f6891f67cf6"
+      },
+      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "outcome": "no-change",
+      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     }
   }
 }
