@@ -22,7 +22,8 @@ export const getImportSpecifier = (
     extension,
   );
 
-  if (relative.startsWith(".")) {
+  // A folder can begin with a dot too.
+  if (/^\.\.?\//.test(relative)) {
     return relative;
   }
 
