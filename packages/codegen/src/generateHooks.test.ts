@@ -432,3 +432,25 @@ test("generated files that Git checked out with CRLF are current", () => {
     [],
   );
 });
+
+test("watch goes on after the configuration was deleted and written again", async () => {
+  const project = createProject();
+  const handleError = vi.fn();
+  const stop = startWatching(project.configFile, handleError);
+
+  try {
+    await vi.waitFor(() =>
+      expect(project.read("generated/index.ts")).toContain("useMessageCreated"),
+    );
+    rmSync(project.configFile);
+    await vi.waitFor(() => expect(handleError).toHaveBeenCalled(), 5_000);
+    project.configure({ "message.created": "useNewMessage" });
+    await vi.waitFor(
+      () =>
+        expect(project.read("generated/index.ts")).toContain("useNewMessage"),
+      5_000,
+    );
+  } finally {
+    await stop();
+  }
+}, 15_000);
