@@ -414,3 +414,21 @@ test("rejects keys that are members of an enum before anything is written", () =
   expect(() => generateHooks(project.configFile)).toThrow("plain string keys");
   expect(existsSync(path.join(project.directory, "generated"))).toBe(false);
 });
+
+test("generated files that Git checked out with CRLF are current", () => {
+  const project = createProject();
+  generateHooks(project.configFile);
+
+  for (const name of [
+    "useMessageCreated.ts",
+    "index.ts",
+    ".simulcast-codegen.json",
+  ]) {
+    const file = `generated/${name}`;
+    project.write(file, project.read(file).replaceAll("\n", "\r\n"));
+  }
+
+  expect(generateHooks(project.configFile, { check: true }).changed).toEqual(
+    [],
+  );
+});
