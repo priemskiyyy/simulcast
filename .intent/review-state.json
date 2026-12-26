@@ -101,7 +101,7 @@
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -124,7 +124,7 @@
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -143,7 +143,7 @@
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -426,7 +426,7 @@
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -2442,7 +2442,7 @@
         "packages/core/src/utils/RealtimeClient.test.ts": "446d3233de6402afa5591b6c8021badd1b265f4669afb8eb741f0fb811511fc2"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/utils/RealtimeClient.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -2466,7 +2466,7 @@
         "packages/core/src/utils/createRealtimeAdapter.test.ts": "90bfd1a30ef4bb6729f666542eea8780a426e70e67bc377a2073c6409416341d"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/utils/createRealtimeAdapter.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -2478,7 +2478,7 @@
         "packages/core/src/utils/diagnostics.test.ts": "2734429074c2351e2d864c87075e4a8e49f32e2faf25bd009f7447af1f49e31e"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/utils/diagnostics.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -3354,7 +3354,7 @@
         "packages/core/src/laws/World.fixture.ts": "1ebe3b988968c7fc0a12e3641a967b945352b7444a39cf40e74ca6bd2e027ec9"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/laws/World.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -3366,7 +3366,7 @@
         "packages/core/src/laws/findBrokenLaw.fixture.ts": "02c6a3a28dd6e908617654112949bbd084fe1c4bc2e864ed3d4c0a259b351cdc"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/laws/findBrokenLaw.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -3378,7 +3378,7 @@
         "packages/core/src/laws/foldStory.fixture.ts": "c181e84af80117119d5ce9973725649550edba95ee9d57b61ccf999ec5cbcd13"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/laws/foldStory.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -3390,7 +3390,7 @@
         "packages/core/src/laws/listStories.fixture.ts": "1619a99a91c19d67d40fc016e3e11a8f231c1f68ac7266f1bab797b10413ab92"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/laws/listStories.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -3402,7 +3402,7 @@
         "packages/core/src/laws/liveStory.fixture.ts": "34a25316618826aba91ccb6c2a7ebea59177bb48d9b53d9e8cb992463247f03f"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/laws/liveStory.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -3414,7 +3414,7 @@
         "packages/core/src/laws/orders.test.ts": "9bf7c03ef54ded3efeaf04ba29cf4ca0d06f5d747546c5d437b1dac58c5b65e0"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/laws/orders.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
@@ -3426,7 +3426,7 @@
         "packages/core/src/laws/stories.oracle.property.test.ts": "bd3980dbd1440d57d4feaf8c19a995e0d746549a9b563c493309035598833740"
       },
       "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
-      "outcome": "updated",
+      "outcome": "no-change",
       "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
         "Changed: packages/core/src/laws/stories.oracle.property.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
