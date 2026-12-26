@@ -123,3 +123,18 @@ test("snapshot edits do not mutate channel ownership", () => {
   expect(connections[0]?.subscriptions[0]?.disposeCount).toBe(1);
   end();
 });
+
+test("a snapshot read while a channel closes does not keep the channel", () => {
+  const { client } = createClient();
+  const { diagnostics } = client;
+  client.connect();
+  // An integration that pairs every event with the snapshot of that moment.
+  const stop = diagnostics.events.subscribe(() => {
+    diagnostics.get();
+  });
+  const leave = client.channel("rooms:one").subscribe(() => {});
+  leave();
+  stop();
+
+  expect(diagnostics.get().channels).toEqual([]);
+});

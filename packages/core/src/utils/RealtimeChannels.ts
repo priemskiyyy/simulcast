@@ -203,6 +203,7 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
     }
 
     this.#channels.delete(channel.name);
+    this.#diagnostics.changed();
     this.#diagnostics.record("runtime", "channel.removed", {}, channel.name);
   };
 
