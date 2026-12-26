@@ -58,8 +58,10 @@ acquired resources and the client remains inactive.
 | Attach              | Reserve the channel, call `connection.subscribe` with a scope-bound observer, register its disposal.                                          |
 | Release             | Remove the registration; dispose the native subscription after the last publication consumer, and the channel record after the last consumer. |
 
-Attachment is reserved before the adapter is called, so a reentrant registration
-cannot create a second subscription. Its scope belongs to the session scope, so
+Attachment is reserved before the adapter is called, and stays reserved until the
+native subscription is gone, so a reentrant registration cannot create a second
+subscription. A consumer that arrives while one closes, or that leaves and joins
+again while one opens, gets the next subscription right after. Its scope belongs to the session scope, so
 ending the session removes native subscriptions even when consumers remain
 mounted. Native removal completes before the attachment is cleared and `detached`
 is published, so a status observer can request the same channel again without
@@ -109,6 +111,9 @@ that fails when the invariant breaks.
 | Cleanup runs in reverse order and tolerates failures | a scope releases resources in reverse order and allows early release; a failed cleanup cannot prevent the rest |
 | Failed setup rolls back                              | subscription setup failure rolls back ownership so the channel can be retried                                  |
 | Reentrant replacement keeps only the latest session  | replacing the session from a channel state callback keeps only the latest connection and subscriptions         |
+| A closing session leaves the state of the next one   | a session that starts while the old one closes keeps its own connection state                                  |
+| One subscription at a time while it opens and closes | a consumer that arrives while the subscription closes gets the next one                                        |
+| All of these together, in every short order          | `src/laws/orders.test.ts`                                                                                      |
 | Startup handles channel churn once                   | channel changes during session startup skip evicted channels and subscribe newly retained ones once            |
 | Native context survives delivery                     | publications reach consumers with their event name and native context intact                                   |
 | Consumer failures are isolated                       | snapshot listener failures leave later listeners and future updates intact                                     |

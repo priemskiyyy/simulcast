@@ -54,6 +54,11 @@ reports `recovered: false`.
   keeps trying on its own; `disconnected` and `unsubscribed` mean it stopped.
   Keep the map in `utils/constants/connectionStates.ts` as a `Record` over the
   provider's state union so a new provider state fails compilation.
+- **Say when it is over, also to who comes later.** A channel demanded after the
+  provider gave up is `unsubscribed`, not `subscribing`. Look up in the SDK's
+  source what ends its retries: a refusal, a limit of attempts, an option.
+- **A refused channel can be asked for again.** Many SDKs keep the channel object
+  by name, with its failure. The next `subscribe` has to send a new request.
 - **Silent after dispose.** Once `dispose()` starts, the adapter emits nothing.
   Do not report `unsubscribed` on dispose; the runtime reports `detached`.
 - **Preserve the native context.** Publications carry the provider's own value
