@@ -143,7 +143,21 @@ export class RealtimeClient<
 
       this.#sessions += 1;
       const id = this.#sessions;
-      scope.addCleanup(() => this.#connection.set("disconnected"));
+      // The session before this one can still be closing, and has not said so yet.
+      this.#connection.set("disconnected");
+
+      if (!scope.isActive()) {
+        return scope.dispose;
+      }
+
+      scope.addCleanup(() => {
+        // A newer session has started meanwhile, and the state is its own.
+        if (this.#sessions !== id) {
+          return;
+        }
+
+        this.#connection.set("disconnected");
+      });
       const connection = this.#adapter.connect({
         state: (state) => {
           if (!scope.isActive()) {
