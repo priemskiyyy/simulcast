@@ -452,9 +452,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:.github/workflows/docs.test.yml": {
       "fingerprint": "bf862631efa8ad9ff32e2d2b56c66891b3dcb2ceb34300c13eecccdc438a8c4b",
@@ -1940,9 +1938,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/broadcast-channel/src/index.test.ts": {
       "fingerprint": "938ad33becfe50ac9f4ed15a59fedcf6bdabc201fef14717841c895b8de4706a",
@@ -2084,9 +2080,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/partykit/src/partykit.ts": {
       "fingerprint": "c132d1ada96f386133c06f5ecdc90802b59485270ad320f5cd8761947e93731c",
@@ -2096,9 +2090,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/phoenix/src/conformance.test.ts": {
       "fingerprint": "b29cfdf6112053b327e80a57976a3a368eaf2395972c15e22693afa6cc1a4c4d",
@@ -2216,9 +2208,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/adapters/sse/src/conformance.test.ts": {
       "fingerprint": "aa359625e2ff9ab28620c859d5e23da2cabd4b221a25c382fef9b1b9082bab42",
@@ -2324,9 +2314,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/codegen/src/utils/generateHooksFromProgram.ts": {
       "fingerprint": "f5cc73b58afd43ad2173f7d10bfe3850388dee0bf74a9873c97df59e33af8793",
@@ -2348,9 +2336,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/codegen/src/utils/getProjectConfiguration.ts": {
       "fingerprint": "42e4441318c176fdd56d98c6ecf6f37aedb1883c4593d8116d28e0a5d5461047",
@@ -2396,9 +2382,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/core/src/index.test.ts": {
       "fingerprint": "c3817fc9116356434ec92b6fc0596256d1536b733f5f77a074a9912284cfcfe3",
@@ -2576,9 +2560,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/SimulcastDevtoolsPanel.test.ts": {
       "fingerprint": "c74c4f9080cbddbd14d3ae5a74e2875afb7b85321e4c57fb59d2eed25737b28f",
@@ -2696,9 +2678,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/simulcastDevtoolsPlugin.test.ts": {
       "fingerprint": "bcbde4c29715d572c45763761b7e0a0a2abcb0f0aaf6483ce194822ef86b5273",
@@ -2792,9 +2772,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/utils/devtoolsState.test.ts": {
       "fingerprint": "2783ecdf637a8f6600ca10e6e53402c67c6e78fba729b3e327c11647531cfe5c",
@@ -2828,9 +2806,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/vue.ts": {
       "fingerprint": "235abc8d1463da28099f2d095e5dd8ff4bd787c6720b3f665990ef29cc0b65da",
@@ -2840,9 +2816,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/react/src/context/ssr.test.tsx": {
       "fingerprint": "8481c053616ea504c50bb8919c0585b87d4d483728cfcc144c9e4b40f1b92db0",
@@ -2912,9 +2886,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/svelte/src/utilities/utilities.test.ts": {
       "fingerprint": "190a36e754138f95a91fa3a3c1004b6f5d57d8016552c4cec7c5ad48186193ed",
@@ -2924,9 +2896,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/vue/src/components/ssr.test.ts": {
       "fingerprint": "3a8a7fb3c6a95fab7b3f6c20435bc2f9b7d584237a44399d30529ec8aa2ee3d3",
@@ -2948,9 +2918,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/vue/src/composables/createChannelEventHooks.ts": {
       "fingerprint": "f252c394f450ede17ba21dece801c6ad45a11061cc58b0a549fbda5d3d0b33f2",
@@ -3020,9 +2988,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/serve-examples.mjs": {
       "fingerprint": "35864448fd8786cb8d81ffde901bf5d3411560f6b67b3b4c80c2cc126f238b85",
@@ -3440,9 +3406,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:docs/.vitepress/config.ts": {
       "fingerprint": "3c96476ebb277ae159526dab7ff1f06f260f0b0c347519b862729d7ddcdf48a3",
@@ -3452,9 +3416,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:docs/verification.md": {
       "fingerprint": "8cdb4137b64f0e1c7995eb6c6acf1604e15f9e722b43c63088db525269f68694",
@@ -3464,9 +3426,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/app/AGENTS.md": {
       "fingerprint": "0cf456c0e09e55504d06e5739d48633e0b34220ccd2a3623a824dbb449bbede1",
@@ -3476,9 +3436,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/app/TICKET.md": {
       "fingerprint": "002cb960be82e845179dd0ae8fcf9d5247232129e4caabb0bb0686337e587789",
@@ -3488,9 +3446,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/app/src/pager.test.ts": {
       "fingerprint": "6171af7f13185ddcfa255a03ed628b3992d2fb64e36f7d27d1586ff5e8fe9144",
@@ -3500,9 +3456,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/app/src/pager.ts": {
       "fingerprint": "402dd29cb946d97c7421e9251183b1c8ce417158561efb4d7ecc858da08b9d16",
@@ -3512,9 +3466,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/app/tsconfig.json": {
       "fingerprint": "ba8c4afb8af5bae6605ca944d22b8f5036dea9fc33069bc58ed3b9f85851b92d",
@@ -3524,9 +3476,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/app/vitest.config.ts": {
       "fingerprint": "f8333c32a766ea2a5982e7921f464932ace28ac5bf9cdea5f4354fb89173b69b",
@@ -3536,9 +3486,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/hidden/FakePager.ts": {
       "fingerprint": "dcecd3d679b4247566cd6587bc4677a9de49628424145b419400c1a6a59e328b",
@@ -3548,9 +3496,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/hidden/pager.test.ts": {
       "fingerprint": "40a7d5158ec6a83ac494d9d1cc0c610d0bf01554bafb24fba351af42032b1567",
@@ -3560,9 +3506,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/run.mjs": {
       "fingerprint": "803f695a813b5d6617fdf0ad6286e65a98eaaf2086205805b9ce8b198690d51e",
@@ -3572,9 +3516,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/solution/src/fromPager.test.ts": {
       "fingerprint": "75c0c043dc116331e02a5a3def2f801a4507497b65d100f6d5f14dfc89879d0b",
@@ -3584,9 +3526,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/solution/src/fromPager.ts": {
       "fingerprint": "249577e858ab4f957d0bda63e2b89964683a572e3ea4fd3c68ac69f977321ab9",
@@ -3596,9 +3536,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/solution/src/refetchAfterGap.test.ts": {
       "fingerprint": "f47bf7ba5d3b32dec7dc8d41036e1022a075ef27a45d58a0db505ee4ba23800f",
@@ -3608,9 +3546,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:evals/solution/src/refetchAfterGap.ts": {
       "fingerprint": "12bbe22be0e5e366fb046132c6f0e4305fb599e05b27e8202ddbdc4c8987b3ae",
@@ -3620,9 +3556,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/codegen/src/utils/getImportSpecifier.test.ts": {
       "fingerprint": "2d72f29c24012ebf6d056b2904c272a4f8ed613e410fde3c886ec1b977558ce5",
@@ -3632,9 +3566,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/codegen/src/utils/getImportSpecifier.ts": {
       "fingerprint": "5e5d2b8964e3fc17b95f61b46523c6b4e3846969f4f62a108554f5e1d86efefe",
@@ -3644,9 +3576,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/formatting/formatErrorSummary.ts": {
       "fingerprint": "ea48031011e84ca15e10c8f27db0cd55920cea08df880435aca721fd0c4493bc",
@@ -3656,9 +3586,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/devtools/src/hooks/useResize.ts": {
       "fingerprint": "2b2dd959131baa131601944342d81539fdccc26ffe24aa491c4d9a83b8b1e2c8",
@@ -3668,9 +3596,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/react/src/hooks/betweenRooms.test.tsx": {
       "fingerprint": "bc09cda5fd17ac3fcdfccb2e44733bb27de342816f18452aa13461b85016bc22",
@@ -3680,9 +3606,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/svelte/src/utilities/Harness.fixture.svelte": {
       "fingerprint": "22977ff40f09435946a5b02ac9a8d9d7fafbc4060dd8aa7f236048c1f8573098",
@@ -3692,9 +3616,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/svelte/src/utilities/StatusLog.fixture.svelte": {
       "fingerprint": "4cb93535ffb4ab7e2ea44b03378fa801d91d1c13a96d217ee2dbaa2e72c3d8c8",
@@ -3704,9 +3626,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/attack.mjs": {
       "fingerprint": "c35d5f609eca52ac63a8af5dc3056bd9541ccb6fea4400793959bd81237e18a7",
@@ -3716,9 +3636,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/mutants.mjs": {
       "fingerprint": "c4e455ccfa70915f4d936ee9303e97c2b0c3756861dab65657fb08675b43d134",
@@ -3728,9 +3646,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "d7e612a878672b4621addefbaa746ea8de9838c17d14a07167ce63189e163a1d",
@@ -3740,9 +3656,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/mutate.mjs": {
       "fingerprint": "4217c4f0ef4eb33bb0b1f44eed02ed57cd22a29da5b3c627115a8c8d3fa3577c",
@@ -3752,9 +3666,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:tests/providers/README.md": {
       "fingerprint": "3f6075ca5b6461265840428646f100b5a3bece42da951542110f0b515b1d4c22",
@@ -3764,9 +3676,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:tests/providers/src/ablyChannels.test.ts": {
       "fingerprint": "55ee18748ae9b9219491ff8423ac899308f8f98e679217a873702671c30fa6ca",
@@ -3788,9 +3698,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:tests/providers/src/pusher.test.ts": {
       "fingerprint": "2385b276d5ab4264441c89b1622d5fdb91ea3e5c10762273122fa965115fb8dd",
@@ -3800,9 +3708,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:tests/providers/src/readFrame.ts": {
       "fingerprint": "8a85a5b528518e1b3dfed3f45ef11b25c2b53be48aa42eed55341d82ff305a53",
@@ -3812,9 +3718,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:tests/providers/src/socketio.test.ts": {
       "fingerprint": "13deddc5969775c54b787b3285370dea8f73be0ff9dfbc0acc2f0c2552c317a6",
@@ -3824,9 +3728,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:tests/providers/src/websocket.test.ts": {
       "fingerprint": "fbc4d94cd6ff13c3d7190d3c6e71a1fd27edc0a8ae6c333d35ec44fc839c2e79",
@@ -3836,9 +3738,7 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": [
-        "pnpm check passed, with every skill example compiled"
-      ]
+      "evidence": ["pnpm check passed, with every skill example compiled"]
     }
   }
 }
