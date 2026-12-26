@@ -917,3 +917,48 @@ test("a channel can be used again when closing it failed while it opened", () =>
   channel.subscribe(vi.fn());
   expect(channel.native.get()).toBe(1);
 });
+
+test("a handler that throws or rejects leaves its siblings and the adapter alone", async () => {
+  const errors: (() => void)[] = [];
+  vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) => {
+    errors.push(callback);
+  });
+  const { client, connections } = createClient();
+  const channel = client.channel("rooms:demo");
+  const handlePublication = vi.fn();
+  client.connect();
+  channel.subscribe(() => {
+    throw new Error("thrown");
+  });
+  channel.subscribe(() => Promise.reject(new Error("rejected")));
+  channel.subscribe(handlePublication);
+  subscriptionFor(
+    connectionAt(connections, 0),
+    "rooms:demo",
+  ).observer.publication({ data: 1, native: null });
+  await Promise.resolve();
+
+  expect(handlePublication).toHaveBeenCalledTimes(1);
+  expect(errors).toHaveLength(2);
+  expect(errors[0]).toThrow("thrown");
+  expect(errors[1]).toThrow("rejected");
+});
+
+test("a repeated state notifies nobody", () => {
+  const { client, connections } = createClient();
+  const channel = client.channel("rooms:demo");
+  const handleStatus = vi.fn();
+  client.connect();
+  channel.subscribe(vi.fn());
+  channel.status.subscribe(handleStatus);
+  const { observer } = subscriptionFor(
+    connectionAt(connections, 0),
+    "rooms:demo",
+  );
+  observer.state("subscribing");
+  observer.state("subscribing");
+  observer.state("subscribed", { recovered: true });
+  observer.state("subscribed", { recovered: true });
+
+  expect(handleStatus).toHaveBeenCalledTimes(2);
+});
