@@ -3,24 +3,24 @@
   "baseline": "07c23cf97481a2c5b0f2583236c42462276fc57f",
   "items": {
     "skill:packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": {
-      "fingerprint": "ca0b0c072a6fc74f8c44b92cd4cfec567a1f816e3d9fab6f847c8401a51ef430",
+      "fingerprint": "ba50befd12de37bbe433b85dcc849cfef5d49ed23f5ee436ee0f2f52379a5a4b",
       "snapshot": {
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "902e3e334851324ff756681664f0199c9cec5633a2860ed88fd2d66f00172051",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
       ]
     },
     "skill:packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": {
-      "fingerprint": "9b4eea1e79b251003ec8e58bf8639ff9cfd2ee96933039104b47e5e0c590bf63",
+      "fingerprint": "312063444b12a2b1b18a7467e54ff6748ddae1ef01c139ab55e412234a2d31aa",
       "snapshot": {
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
         "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
         "packages/adapters/centrifugo/src/centrifugo.ts": "b5f6f2147e3f347c1515da8e5e2fc65cd3d8c840e99e71c6df7f0a3b447aa160",
@@ -28,46 +28,45 @@
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "4f4d85425faf9fd0e2fed1378ccf6398fdef457d45fa6a393434e58316ecc55c",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "ae16e723325c496208a9524feb33eb61e8619b540ddda3cf9b55a206b3cb37f6"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
       ]
     },
     "skill:packages/adapters/pusher/skills/pusher-adapter/SKILL.md": {
-      "fingerprint": "4015f0b84850338d26a3f47e5070f35b688b30c70b78e9a662e06e3d7d258aa9",
+      "fingerprint": "54068fa650f24a02a645324cf44f981f15ce78b7298519f17cb5dc24353f38c7",
       "snapshot": {
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
         "packages/adapters/pusher/src/pusher.ts": "b29858d05f895593482834c0ef03c95eea428f3db5e966574903593d04aa0075",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
       ]
     },
     "skill:packages/adapters/websocket/skills/websocket-adapter/SKILL.md": {
-      "fingerprint": "1977a6f3876efec6fdbfeb6c0df0dd9f3e9f5e299ec926b47efc7d9263fc6298",
+      "fingerprint": "ef3f0c1c3a9a2f477b2dc82cde6aa81bfd1827fc4119ac0e3ac31da6f6d5b12b",
       "snapshot": {
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "8b975a634826f686df979c8a8fc1c723a28137e85a2c232f9ec42542cd0e7639",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "2e806f69953eb366a068f03df65ba60acecc9133d7d7e53e8d63945c37435fe1"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
-      "outcome": "updated",
-      "reason": "Says that a channel demanded after the provider gave up is unsubscribed.",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "outcome": "no-change",
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
       "evidence": [
-        "tests/providers/src/websocket.test.ts",
-        "tests/providers/src/ablyChannels.test.ts"
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
       ]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
@@ -92,26 +91,26 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "63441ec660efd287522641f4c14335874afd00c261dc1bd7eb10360922f8f522",
+      "fingerprint": "2bdfbae7ac472b62641f81e0404c3ccec8d85f2142475fbca2e4bbd9cd79fb20",
       "snapshot": {
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
       ]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "d030d6fabec38cd4a140b79c8651e7c4b4860cd2a6ce1a0557eb5764a65b5f5b",
+      "fingerprint": "48e7557f775bd7b676e8f4f0536f58dc40fc09c1dc2b5f28d513f8c5febee9a3",
       "snapshot": {
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
@@ -124,11 +123,11 @@
         "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
@@ -186,9 +185,9 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "9d2953abc47aab3aa95a6e75c06ecd7cd984044de6190ab267e394f2165f6c45",
+      "fingerprint": "e35de48c4bad8c3162c12e571c617bd26149140d247a2d174be1a1fb504d1fce",
       "snapshot": {
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "docs/writing-an-adapter.md": "94a3927f7ccfc9ee503b4b8506c39f142eed5dcbc303aaa8029a37470c795963",
         "packages/core/skills/write-adapter/SKILL.md": "84c05304a35ff556c4692f131f5174b7cdf8e6ba9de1fbee12b33edd0e465aa4",
         "packages/core/src/testing/testRealtimeAdapter.ts": "1cf76bb2fef0f8bfbad294012d3851d76b07a6d0a734c3d5fa04630e6df68db4",
@@ -198,12 +197,11 @@
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
-      "outcome": "updated",
-      "reason": "Says that a channel demanded after the provider gave up is unsubscribed, and that a refused channel can be asked for again.",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "outcome": "no-change",
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
       "evidence": [
-        "tests/providers/src/websocket.test.ts",
-        "tests/providers/src/ablyChannels.test.ts"
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
       ]
     },
     "skill:packages/devtools/skills/realtime-devtools/SKILL.md": {
@@ -312,12 +310,12 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "cbd7d7b5888aa69aea68910e74ad264c766378752af9c6e89ca073c0cd696920",
+      "fingerprint": "8b2e8cf0b54e6f3851ad8cdc47d9437d022466a39f459f913c8eb880e2b3963a",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
         "_artifacts/skill_tree.yaml": "33960c6f3cdcb915c402833a4dc9efc493b3e541dde2f92034cd3b7cdc4ca850",
-        "docs/adapters.md": "45d4b5ccf539da35109809da7dff588a16a982b223ebdd3867b2ebfc232de150",
+        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/codegen.md": "738e943fea4fd3132b88b45d571ee21f2fdba51534982e7d80d197a2c136a210",
         "docs/devtools.md": "41707ab056050ffb535d986894b40b203c5bd093ff01fc39f0b33b7e3b7d7f2a",
@@ -427,10 +425,12 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "evidence": [
+        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+      ]
     },
     "source:packages/adapters/pusher/README.md": {
       "fingerprint": "cbfda1364eeaa74a46ff456310115d20a47e145658487d85aeebd1e6f54c271a",
@@ -452,7 +452,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:.github/workflows/docs.test.yml": {
       "fingerprint": "bf862631efa8ad9ff32e2d2b56c66891b3dcb2ceb34300c13eecccdc438a8c4b",
@@ -1871,14 +1873,16 @@
       ]
     },
     "source:packages/adapters/ably/src/ably.ts": {
-      "fingerprint": "a19acc6f0542d6957167822be7fec1e3ec14d33f1d9aacd0172f1d6a0a7ec77a",
+      "fingerprint": "ed860fab363b8005decda24206fad55925e1879a1e9f077fbf9c7f530cc120a9",
       "snapshot": {
-        "packages/adapters/ably/src/ably.ts": "afd83b9610ff6f2ee873077bda3b5a94d18d88a6a9fe0376ccb4a5e5616e013d"
+        "packages/adapters/ably/src/ably.ts": "0650ae741b89319634ce34422e74a83d00c135716d9930b4a2515c94c440ce1d"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "evidence": [
+        "Changed: packages/adapters/ably/src/ably.ts at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+      ]
     },
     "source:packages/adapters/ably/src/conformance.test.ts": {
       "fingerprint": "99ff97f2f11df9ba10ca2b1da2d06f42eeb4b92b636591f8bb7bb31c60fc35d4",
@@ -1936,7 +1940,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/adapters/broadcast-channel/src/index.test.ts": {
       "fingerprint": "938ad33becfe50ac9f4ed15a59fedcf6bdabc201fef14717841c895b8de4706a",
@@ -2078,7 +2084,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/adapters/partykit/src/partykit.ts": {
       "fingerprint": "c132d1ada96f386133c06f5ecdc90802b59485270ad320f5cd8761947e93731c",
@@ -2088,7 +2096,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/adapters/phoenix/src/conformance.test.ts": {
       "fingerprint": "b29cfdf6112053b327e80a57976a3a368eaf2395972c15e22693afa6cc1a4c4d",
@@ -2206,7 +2216,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/adapters/sse/src/conformance.test.ts": {
       "fingerprint": "aa359625e2ff9ab28620c859d5e23da2cabd4b221a25c382fef9b1b9082bab42",
@@ -2312,7 +2324,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/codegen/src/utils/generateHooksFromProgram.ts": {
       "fingerprint": "f5cc73b58afd43ad2173f7d10bfe3850388dee0bf74a9873c97df59e33af8793",
@@ -2334,7 +2348,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/codegen/src/utils/getProjectConfiguration.ts": {
       "fingerprint": "42e4441318c176fdd56d98c6ecf6f37aedb1883c4593d8116d28e0a5d5461047",
@@ -2380,7 +2396,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/core/src/index.test.ts": {
       "fingerprint": "c3817fc9116356434ec92b6fc0596256d1536b733f5f77a074a9912284cfcfe3",
@@ -2558,7 +2576,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/devtools/src/SimulcastDevtoolsPanel.test.ts": {
       "fingerprint": "c74c4f9080cbddbd14d3ae5a74e2875afb7b85321e4c57fb59d2eed25737b28f",
@@ -2676,7 +2696,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/devtools/src/simulcastDevtoolsPlugin.test.ts": {
       "fingerprint": "bcbde4c29715d572c45763761b7e0a0a2abcb0f0aaf6483ce194822ef86b5273",
@@ -2770,7 +2792,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/devtools/src/utils/devtoolsState.test.ts": {
       "fingerprint": "2783ecdf637a8f6600ca10e6e53402c67c6e78fba729b3e327c11647531cfe5c",
@@ -2804,7 +2828,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/devtools/src/vue.ts": {
       "fingerprint": "235abc8d1463da28099f2d095e5dd8ff4bd787c6720b3f665990ef29cc0b65da",
@@ -2814,7 +2840,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/react/src/context/ssr.test.tsx": {
       "fingerprint": "8481c053616ea504c50bb8919c0585b87d4d483728cfcc144c9e4b40f1b92db0",
@@ -2884,7 +2912,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/svelte/src/utilities/utilities.test.ts": {
       "fingerprint": "190a36e754138f95a91fa3a3c1004b6f5d57d8016552c4cec7c5ad48186193ed",
@@ -2894,7 +2924,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/vue/src/components/ssr.test.ts": {
       "fingerprint": "3a8a7fb3c6a95fab7b3f6c20435bc2f9b7d584237a44399d30529ec8aa2ee3d3",
@@ -2916,7 +2948,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/vue/src/composables/createChannelEventHooks.ts": {
       "fingerprint": "f252c394f450ede17ba21dece801c6ad45a11061cc58b0a549fbda5d3d0b33f2",
@@ -2986,7 +3020,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:scripts/serve-examples.mjs": {
       "fingerprint": "35864448fd8786cb8d81ffde901bf5d3411560f6b67b3b4c80c2cc126f238b85",
@@ -3404,7 +3440,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:docs/.vitepress/config.ts": {
       "fingerprint": "3c96476ebb277ae159526dab7ff1f06f260f0b0c347519b862729d7ddcdf48a3",
@@ -3414,7 +3452,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:docs/verification.md": {
       "fingerprint": "8cdb4137b64f0e1c7995eb6c6acf1604e15f9e722b43c63088db525269f68694",
@@ -3424,7 +3464,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/app/AGENTS.md": {
       "fingerprint": "0cf456c0e09e55504d06e5739d48633e0b34220ccd2a3623a824dbb449bbede1",
@@ -3434,7 +3476,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/app/TICKET.md": {
       "fingerprint": "002cb960be82e845179dd0ae8fcf9d5247232129e4caabb0bb0686337e587789",
@@ -3444,7 +3488,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/app/src/pager.test.ts": {
       "fingerprint": "6171af7f13185ddcfa255a03ed628b3992d2fb64e36f7d27d1586ff5e8fe9144",
@@ -3454,7 +3500,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/app/src/pager.ts": {
       "fingerprint": "402dd29cb946d97c7421e9251183b1c8ce417158561efb4d7ecc858da08b9d16",
@@ -3464,7 +3512,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/app/tsconfig.json": {
       "fingerprint": "ba8c4afb8af5bae6605ca944d22b8f5036dea9fc33069bc58ed3b9f85851b92d",
@@ -3474,7 +3524,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/app/vitest.config.ts": {
       "fingerprint": "f8333c32a766ea2a5982e7921f464932ace28ac5bf9cdea5f4354fb89173b69b",
@@ -3484,7 +3536,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/hidden/FakePager.ts": {
       "fingerprint": "dcecd3d679b4247566cd6587bc4677a9de49628424145b419400c1a6a59e328b",
@@ -3494,7 +3548,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/hidden/pager.test.ts": {
       "fingerprint": "40a7d5158ec6a83ac494d9d1cc0c610d0bf01554bafb24fba351af42032b1567",
@@ -3504,7 +3560,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/run.mjs": {
       "fingerprint": "803f695a813b5d6617fdf0ad6286e65a98eaaf2086205805b9ce8b198690d51e",
@@ -3514,7 +3572,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/solution/src/fromPager.test.ts": {
       "fingerprint": "75c0c043dc116331e02a5a3def2f801a4507497b65d100f6d5f14dfc89879d0b",
@@ -3524,7 +3584,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/solution/src/fromPager.ts": {
       "fingerprint": "249577e858ab4f957d0bda63e2b89964683a572e3ea4fd3c68ac69f977321ab9",
@@ -3534,7 +3596,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/solution/src/refetchAfterGap.test.ts": {
       "fingerprint": "f47bf7ba5d3b32dec7dc8d41036e1022a075ef27a45d58a0db505ee4ba23800f",
@@ -3544,7 +3608,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:evals/solution/src/refetchAfterGap.ts": {
       "fingerprint": "12bbe22be0e5e366fb046132c6f0e4305fb599e05b27e8202ddbdc4c8987b3ae",
@@ -3554,7 +3620,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/codegen/src/utils/getImportSpecifier.test.ts": {
       "fingerprint": "2d72f29c24012ebf6d056b2904c272a4f8ed613e410fde3c886ec1b977558ce5",
@@ -3564,7 +3632,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/codegen/src/utils/getImportSpecifier.ts": {
       "fingerprint": "5e5d2b8964e3fc17b95f61b46523c6b4e3846969f4f62a108554f5e1d86efefe",
@@ -3574,7 +3644,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/devtools/src/formatting/formatErrorSummary.ts": {
       "fingerprint": "ea48031011e84ca15e10c8f27db0cd55920cea08df880435aca721fd0c4493bc",
@@ -3584,7 +3656,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/devtools/src/hooks/useResize.ts": {
       "fingerprint": "2b2dd959131baa131601944342d81539fdccc26ffe24aa491c4d9a83b8b1e2c8",
@@ -3594,7 +3668,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/react/src/hooks/betweenRooms.test.tsx": {
       "fingerprint": "bc09cda5fd17ac3fcdfccb2e44733bb27de342816f18452aa13461b85016bc22",
@@ -3604,7 +3680,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/svelte/src/utilities/Harness.fixture.svelte": {
       "fingerprint": "22977ff40f09435946a5b02ac9a8d9d7fafbc4060dd8aa7f236048c1f8573098",
@@ -3614,7 +3692,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:packages/svelte/src/utilities/StatusLog.fixture.svelte": {
       "fingerprint": "4cb93535ffb4ab7e2ea44b03378fa801d91d1c13a96d217ee2dbaa2e72c3d8c8",
@@ -3624,7 +3704,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:scripts/attack.mjs": {
       "fingerprint": "c35d5f609eca52ac63a8af5dc3056bd9541ccb6fea4400793959bd81237e18a7",
@@ -3634,7 +3716,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:scripts/mutants.mjs": {
       "fingerprint": "c4e455ccfa70915f4d936ee9303e97c2b0c3756861dab65657fb08675b43d134",
@@ -3644,7 +3728,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "d7e612a878672b4621addefbaa746ea8de9838c17d14a07167ce63189e163a1d",
@@ -3654,7 +3740,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:scripts/mutate.mjs": {
       "fingerprint": "4217c4f0ef4eb33bb0b1f44eed02ed57cd22a29da5b3c627115a8c8d3fa3577c",
@@ -3664,7 +3752,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:tests/providers/README.md": {
       "fingerprint": "3f6075ca5b6461265840428646f100b5a3bece42da951542110f0b515b1d4c22",
@@ -3674,17 +3764,21 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:tests/providers/src/ablyChannels.test.ts": {
-      "fingerprint": "1c93745e9b2f95cf5d4595040376e78a3edda3a5c2c7deb3b9974ff3b636f617",
+      "fingerprint": "55ee18748ae9b9219491ff8423ac899308f8f98e679217a873702671c30fa6ca",
       "snapshot": {
-        "tests/providers/src/ablyChannels.test.ts": "c65df066a27e9a46ae0e977f5fe14c930261c1a13c45f88f66ce48fd7f783d0f"
+        "tests/providers/src/ablyChannels.test.ts": "678ebf96f62f52974ca70f1d12ec28f5a848852bf9e092bf40e6ddeb08f77f3e"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "evidence": [
+        "Changed: tests/providers/src/ablyChannels.test.ts at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+      ]
     },
     "source:tests/providers/src/ablyFixture.ts": {
       "fingerprint": "df69f4d3fac627a9ef5b2650a52510c5beb4a87cd3116a8f84c34cb3e7a69b96",
@@ -3694,7 +3788,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:tests/providers/src/pusher.test.ts": {
       "fingerprint": "2385b276d5ab4264441c89b1622d5fdb91ea3e5c10762273122fa965115fb8dd",
@@ -3704,7 +3800,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:tests/providers/src/readFrame.ts": {
       "fingerprint": "8a85a5b528518e1b3dfed3f45ef11b25c2b53be48aa42eed55341d82ff305a53",
@@ -3714,7 +3812,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:tests/providers/src/socketio.test.ts": {
       "fingerprint": "13deddc5969775c54b787b3285370dea8f73be0ff9dfbc0acc2f0c2552c317a6",
@@ -3724,7 +3824,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     },
     "source:tests/providers/src/websocket.test.ts": {
       "fingerprint": "fbc4d94cd6ff13c3d7190d3c6e71a1fd27edc0a8ae6c333d35ec44fc839c2e79",
@@ -3734,7 +3836,9 @@
       "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "evidence": [
+        "pnpm check passed, with every skill example compiled"
+      ]
     }
   }
 }
