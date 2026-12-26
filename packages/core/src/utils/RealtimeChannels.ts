@@ -167,16 +167,11 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
         return;
       }
 
-      if (channel.consumers.status.size === 0) {
-        this.#channels.delete(name);
-        this.#diagnostics.record("runtime", "channel.removed", {}, name);
+      try {
+        channel.attachment?.scope.dispose();
+      } finally {
+        this.#removeUnused(channel);
       }
-
-      if (channel.attachment === null) {
-        return;
-      }
-
-      channel.attachment.scope.dispose();
     });
 
     return consumer.setup(() => {
@@ -185,6 +180,30 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
       this.#subscribe(channel);
       return consumer.dispose;
     });
+  };
+
+  // Only once the native subscription is closed: whoever asks for the channel until then has to find this one, and wait.
+  #removeUnused = (
+    channel: Channel<TNativePublication, TNativeSubscription>,
+  ) => {
+    if (channel.consumers.publications.size > 0) {
+      return;
+    }
+
+    if (channel.consumers.status.size > 0) {
+      return;
+    }
+
+    if (channel.attachment !== null) {
+      return;
+    }
+
+    if (this.#channels.get(channel.name) !== channel) {
+      return;
+    }
+
+    this.#channels.delete(channel.name);
+    this.#diagnostics.record("runtime", "channel.removed", {}, channel.name);
   };
 
   #getOrCreateChannel = (
@@ -264,12 +283,10 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
     // Reserve the channel before adapter callbacks can acquire it again.
     const scope = new ResourceScope();
     channel.attachment = { scope, sessionId: session.id };
-    scope.addCleanup(() => {
-      if (channel.attachment === null) {
-        return;
-      }
+    let progress: "opening" | "opened" | "refused" = "opening";
 
-      if (channel.attachment.scope !== scope) {
+    const detach = () => {
+      if (channel.attachment?.scope !== scope) {
         return;
       }
 
@@ -282,11 +299,31 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
         {},
         channel.name,
       );
+      this.#removeUnused(channel);
+
+      // A provider that refused is asked again by the next consumer or session, and not by its own failure.
+      if (progress === "refused") {
+        return;
+      }
+
+      // A consumer that arrived while this one closed is still waiting. If that fails, it is no failure of whoever closed.
+      invokeIsolated(() => this.#subscribe(channel));
+    };
+
+    scope.addCleanup(() => {
+      const isSameSession = this.#session.get()?.id === session.id;
+
+      // This connection holds it until `subscribe` has answered, and would have two for one channel. Another connection may go ahead.
+      if (progress === "opening" && isSameSession) {
+        return;
+      }
+
+      detach();
     });
     session.scope.adopt(scope);
 
-    scope.setup(() => {
-      const subscription = session.connection.subscribe({
+    const open = () =>
+      session.connection.subscribe({
         channel: channel.name,
         observer: {
           state: (state, detail = { recovered: false }) => {
@@ -339,13 +376,33 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
           },
         },
       });
-      scope.addCleanup(subscription.dispose);
+
+    const openOrDetach = () => {
+      try {
+        return open();
+      } catch (error) {
+        progress = "refused";
+        detach();
+        throw error;
+      }
+    };
+
+    scope.setup(() => {
+      const subscription = openOrDetach();
+      progress = "opened";
 
       // It was closed while it opened.
       if (!scope.isActive()) {
+        try {
+          subscription.dispose();
+        } finally {
+          detach();
+        }
+
         return;
       }
 
+      scope.addCleanup(subscription.dispose);
       channel.native.set(subscription.native);
     });
   };

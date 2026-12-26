@@ -3,6 +3,7 @@ import type {
   MockAdapterOptions,
   MockConnection,
 } from "src/mock/createMockAdapter";
+import { createRealtimeAdapter } from "src/utils/createRealtimeAdapter";
 import { RealtimeClient } from "src/utils/RealtimeClient";
 import { expect, test, vi } from "vitest";
 
@@ -780,4 +781,139 @@ test("a subscription that is closed while it opens is never exposed as native", 
   expect(connections[0]?.subscriptions[0]?.disposeCount).toBe(1);
   expect(channel.status.get().state).toBe("detached");
   expect(channel.native.get()).toBeNull();
+});
+
+test.each([
+  { observed: true, name: "with a status observer" },
+  { observed: false, name: "without one" },
+])(
+  "a consumer that arrives while the subscription closes gets the next one, $name",
+  ({ observed }) => {
+    const calls: string[] = [];
+    let handleClosing = () => {};
+    const adapter = createRealtimeAdapter<null, unknown, null>({
+      name: "provider",
+      connect: () => ({
+        native: null,
+        subscribe: () => {
+          calls.push("open");
+
+          return {
+            native: null,
+            dispose: () => {
+              handleClosing();
+              calls.push("closed");
+            },
+          };
+        },
+        dispose: vi.fn(),
+      }),
+    });
+    const client = new RealtimeClient({ adapter });
+    const channel = client.channel("rooms:demo");
+
+    if (observed) {
+      channel.status.subscribe(vi.fn());
+    }
+
+    client.connect();
+    const unsubscribe = channel.subscribe(vi.fn());
+    handleClosing = () => {
+      handleClosing = () => {};
+      channel.subscribe(vi.fn());
+    };
+    unsubscribe();
+
+    expect(calls).toEqual(["open", "closed", "open"]);
+  },
+);
+
+test("leaving and joining again while the subscription opens waits for the first one to close", () => {
+  const calls: string[] = [];
+  const adapter = createRealtimeAdapter<null, unknown, number>({
+    name: "provider",
+    connect: () => ({
+      native: null,
+      subscribe: ({ observer }) => {
+        const number = calls.length;
+        calls.push("opening");
+        observer.state("subscribing");
+        calls.push("open");
+
+        return { native: number, dispose: () => calls.push("closed") };
+      },
+      dispose: vi.fn(),
+    }),
+  });
+  const client = new RealtimeClient({ adapter });
+  const channel = client.channel("rooms:demo");
+  const handleMessage = vi.fn();
+  const leave = channel.subscribe(handleMessage);
+  let join = () => {
+    join = () => {};
+    leave();
+    channel.subscribe(handleMessage);
+  };
+
+  channel.status.subscribe(() => {
+    if (channel.status.get().state === "subscribing") {
+      join();
+    }
+  });
+  client.connect();
+
+  expect(calls).toEqual(["opening", "open", "closed", "opening", "open"]);
+  expect(channel.native.get()).toBe(3);
+  expect(channel.status.get().state).toBe("subscribing");
+});
+
+test("a provider that refuses a subscription is not asked again by its own failure", () => {
+  const onSubscribe = vi.fn(() => {
+    throw new Error("refused");
+  });
+  const { adapter } = createMockAdapter({ onSubscribe });
+  const client = new RealtimeClient({ adapter });
+  const channel = client.channel("rooms:demo");
+  client.connect();
+
+  expect(() => channel.subscribe(vi.fn())).toThrow("refused");
+  expect(onSubscribe).toHaveBeenCalledTimes(1);
+  expect(client.diagnostics.get().channels).toEqual([]);
+});
+
+test("a channel can be used again when closing it failed while it opened", () => {
+  const opened: number[] = [];
+  const adapter = createRealtimeAdapter<null, unknown, number>({
+    name: "provider",
+    connect: () => ({
+      native: null,
+      subscribe: ({ observer }) => {
+        const number = opened.length;
+        opened.push(number);
+        observer.state("subscribing");
+
+        return {
+          native: number,
+          dispose: () => {
+            if (number === 0) {
+              throw new Error("already closed");
+            }
+          },
+        };
+      },
+      dispose: vi.fn(),
+    }),
+  });
+  const client = new RealtimeClient({ adapter });
+  const channel = client.channel("rooms:demo");
+  const leave = channel.subscribe(vi.fn());
+  const stop = channel.status.subscribe(() => leave());
+
+  expect(() => client.connect()).toThrow("already closed");
+  stop();
+  expect(channel.status.get().state).toBe("detached");
+
+  client.connect();
+  channel.subscribe(vi.fn());
+  expect(channel.native.get()).toBe(1);
 });
