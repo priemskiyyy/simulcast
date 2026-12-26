@@ -445,15 +445,15 @@
       ]
     },
     "source:CONTRIBUTING.md": {
-      "fingerprint": "89297954e7c7e8138a7877da885db2f6e1a70f7c80dc0c0a7afb62d2c723cd1a",
+      "fingerprint": "532f33d81d34209fc7804d2bd47f0a27cc2e15d03b94b59a8c5a2f6973493ac7",
       "snapshot": {
-        "CONTRIBUTING.md": "9b43d9cb431b27c5d50278a613c00fdb57f98a454164e183ec9ce41c2a4ceafe"
+        "CONTRIBUTING.md": "b856cc6f272ce5b41f3731d89b087e4a46c6d271519a11091212108a5d14e27f"
       },
-      "head": "1ebaa8bf2663eadc51aaa20b058ede639372bab5",
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
       "outcome": "no-change",
-      "reason": "Contributor guide and check script only; no skill teaches them",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
       "evidence": [
-        "Changed: CONTRIBUTING.md at 1ebaa8bf2663eadc51aaa20b058ede639372bab5"
+        "Changed: CONTRIBUTING.md at 6e161936a6393002e0d5bcab188ec72b678fad54"
       ]
     },
     "source:.github/workflows/docs.test.yml": {
@@ -625,28 +625,27 @@
       ]
     },
     "source:scripts/verify-snippets.mjs": {
-      "fingerprint": "0d1235ba7248204f97fa1e1626df712bd523296d1404eae0a3ce4521fdc747fa",
+      "fingerprint": "3d397306ba92f08f8fd0b04d748acefdcae7ca90ff55558ae6deaad12c6c1fd6",
       "snapshot": {
-        "scripts/verify-snippets.mjs": "9d63cce0adbb7bd8f441ad2c53bbe544229ba81277c0838b2ea14cf9502d1868"
+        "scripts/verify-snippets.mjs": "a70e00820d9a8fcf061dc42cea26c00f489c1871d74930afda8b5b81c2a308c2"
       },
-      "head": "7eba804bc1e0319acdc34d7632e0b76bfc5350b5",
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
       "outcome": "no-change",
-      "reason": "Snippet verifier and the application stand-ins it compiles doc examples against; no skill guidance changed",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
       "evidence": [
-        "node scripts/verify-snippets.mjs: 291 snippets compile as marked across 64 files, 10 no-check skipped; PROTO_NODE_VERSION=24.18.0 pnpm check exits 0",
-        "Changed: scripts/verify-snippets.mjs"
+        "Changed: scripts/verify-snippets.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
       ]
     },
     "source:vitest.config.ts": {
-      "fingerprint": "9abad5f8edaf29df583a266366edcef764291d03477d56bb9e647ad9ec80ee0d",
+      "fingerprint": "531a7c3740bab44c250717879db571f058bf3943854c85abe554003f36bae4e0",
       "snapshot": {
-        "vitest.config.ts": "500a12eeaecfce48354734fd51ce8daa14d50c803ebf8bfe634f6e10113451b0"
+        "vitest.config.ts": "0ef66ef28fcc7135830a6623166a0e2c43b829046652e7b3a5608e2263c13633"
       },
-      "head": "fc21b3d997fbed3fa1424dc4508e69ae7818c3d7",
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
       "outcome": "no-change",
-      "reason": "Test configuration only: the devtools project inlines the TanStack shell so it renders with the deduplicated React",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
       "evidence": [
-        "Changed: vitest.config.ts at 400fb0e7f8d33cb6672130245f43af7ae54123c1"
+        "Changed: vitest.config.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
       ]
     },
     "source:CHANGELOG.md": {
@@ -710,15 +709,531 @@
       ]
     },
     "source:pnpm-workspace.yaml": {
-      "fingerprint": "cee1c8ba72323db914a75f93ba668519292c99a520e7ae360cf1c6fe68911917",
+      "fingerprint": "cb9813080fe0cdb4a5bc3bec5ef3ef83d8ea9d16c5d79ea4c549186faa48aae2",
       "snapshot": {
-        "pnpm-workspace.yaml": "6a6406f382bf22cb5aa6bb6e6fba020852fcfa75d52b31f3dfed2c74bfd6c2c8"
+        "pnpm-workspace.yaml": "dbd57aba8fc0a76863b9a614d5c4fd5c5b3c25010db011133038642dba821fd7"
       },
-      "head": "859d260e6815c3cf768d81d0054fe6bb2c62235d",
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
       "outcome": "no-change",
-      "reason": "Only versions of dependencies changed, and no skill names one of them.",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
       "evidence": [
-        "Changed: pnpm-workspace.yaml at 859d260e6815c3cf768d81d0054fe6bb2c62235d"
+        "Changed: pnpm-workspace.yaml at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:.github/workflows/packages.test.yml": {
+      "fingerprint": "72333a3c0c1a7da88917252ffbe550f22e2a94177eaec7264c08ba569b66ef7d",
+      "snapshot": {
+        ".github/workflows/packages.test.yml": "79934d625c3b08f6c01decf5e636bc302da8471b3092b517af9f693143e5c8ac"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: .github/workflows/packages.test.yml at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/expo/tsconfig.json": {
+      "fingerprint": "7ae2378a0f6071411ec4a82bf0061d19711a5d2d8d4ba4abf78213c6dabaa798",
+      "snapshot": {
+        "examples/expo/tsconfig.json": "48360cb9e62bc1431fafb207429acdf0d3d2d6407e003bc1cf0f89fc6ea4c3e1"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/expo/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/react/tsconfig.json": {
+      "fingerprint": "7980ba049aca2aa83427c9180ebf8a1fae466dd23e9a736ce51bbc27ef4e90ae",
+      "snapshot": {
+        "examples/react/tsconfig.json": "85bdc2f6ab89be64d76e178296b8ae0c94cf31779c70eca4ad4bdc8344326572"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/react/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/solid/tsconfig.json": {
+      "fingerprint": "8d11317658e16b96fe5884d07641f32bf7afece6f6d898de8f57c51d677f61dd",
+      "snapshot": {
+        "examples/solid/tsconfig.json": "768d4cf449a1da04fde1dccc2020d8467aa314bf592d8c634b0724dc16e32011"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/solid/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/svelte/src/components/AlertRow.svelte": {
+      "fingerprint": "bc895b5749f1001242678c219ed79de9c16db46ba1dbfc2f5890fe2c00331662",
+      "snapshot": {
+        "examples/svelte/src/components/AlertRow.svelte": "827182df76f8499c052e2e914c7a2098720d7e9987fec448e93a5f9bace35fc0"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/AlertRow.svelte at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/svelte/src/components/AlertsPanel.svelte": {
+      "fingerprint": "74b02c41fc095eac395d91313e32a5a4d5252af5a8c6fe28b6031195b3ba0e5c",
+      "snapshot": {
+        "examples/svelte/src/components/AlertsPanel.svelte": "db295e8bbd07007b643a37998262c77bd6571974c9bbb84048e55fa666eef0bc"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/AlertsPanel.svelte at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/svelte/src/components/SimulationControls.svelte": {
+      "fingerprint": "8f8d1c9a76aa3cdb51ed7354aeabf30577241ff12836c147ebe18be9aa693390",
+      "snapshot": {
+        "examples/svelte/src/components/SimulationControls.svelte": "3b460b28e6972d714ef89aea15b5f640d67b3e7ccdda4f2dd455698df66754f2"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/SimulationControls.svelte at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/svelte/src/components/SourceSwitch.svelte": {
+      "fingerprint": "082762a8a4cc89815fd4ae06c6dc35df5c269beec02ce6a7113af45663276cee",
+      "snapshot": {
+        "examples/svelte/src/components/SourceSwitch.svelte": "0ad3ba30eb9070723771d396ebb21abbcf528d667b6b8ae193bb6e810e34702c"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/svelte/src/components/SourceSwitch.svelte at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/svelte/tsconfig.json": {
+      "fingerprint": "12b8afd8d5f8f74256a655c32f4c7a1c48085791af20bd97ca3844ebb6390750",
+      "snapshot": {
+        "examples/svelte/tsconfig.json": "c4d76ee3954bbf8a4840e7f82c532befef0deb5337c6b95127229768655258e8"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/svelte/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:examples/vue/tsconfig.json": {
+      "fingerprint": "1a9bb2b29f23d5112c4f047f9ebfcb3000b07341c873c815ad3ac0c983eaee1a",
+      "snapshot": {
+        "examples/vue/tsconfig.json": "45f35b6be7226429f2c22cda3ba9caae82234bd7f61f1d1f12f2e9cc8d335fb8"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: examples/vue/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/ably/tsconfig.json": {
+      "fingerprint": "837ebe7e27a76cff2abaff04f8dc369c761f23ee730f6007bbfb8c46d0d02a75",
+      "snapshot": {
+        "packages/adapters/ably/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/ably/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/broadcast-channel/tsconfig.json": {
+      "fingerprint": "c25d9b4f06652e44c4d8bf601f7c4195af9b47071d204246243845c9582f07e6",
+      "snapshot": {
+        "packages/adapters/broadcast-channel/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/broadcast-channel/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/centrifugo/tsconfig.json": {
+      "fingerprint": "8856959b9e385d3e1d23458c69aaad9e5a893ecf358d791d94143fecc061d222",
+      "snapshot": {
+        "packages/adapters/centrifugo/tsconfig.json": "d2d0c4ab4027418573e05766281104669d7b16f53481cc2aaeb6538d553aa2cc"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/centrifugo/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/mqtt/tsconfig.json": {
+      "fingerprint": "538992412054d9e1a42560f6336fa69d9f6bd34b7786fd26ac3e375a76c3d572",
+      "snapshot": {
+        "packages/adapters/mqtt/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/mqtt/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/partykit/tsconfig.json": {
+      "fingerprint": "390ba1ee880477005430ff7ee7a275579ca3c2ab4315418d997412535b3c6a0b",
+      "snapshot": {
+        "packages/adapters/partykit/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/partykit/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/phoenix/tsconfig.json": {
+      "fingerprint": "63ac33a36600e43182707a2c23fb910b342fb9a7b3cad942a05f1a400869f435",
+      "snapshot": {
+        "packages/adapters/phoenix/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/phoenix/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/pusher/tsconfig.json": {
+      "fingerprint": "5ba4f904b59dab9d92ddb8e4c1ad7ad0aed628dd2f4ad75f09efc77386d3fbd6",
+      "snapshot": {
+        "packages/adapters/pusher/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/pusher/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/socketio/tsconfig.json": {
+      "fingerprint": "346d5df6502cedbfd6cecfb83944ff20c9265e9bcc88d352df97e814f0559e0e",
+      "snapshot": {
+        "packages/adapters/socketio/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/socketio/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/sse/tsconfig.json": {
+      "fingerprint": "abf3cb3b46c650d5eb257e293c66526330c0f721f4aed6e80846458bae1368dc",
+      "snapshot": {
+        "packages/adapters/sse/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/sse/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/supabase/tsconfig.json": {
+      "fingerprint": "d67810fd9a55c35863162768958fd0997f72c8c351d16bfb127e4d58897a12ce",
+      "snapshot": {
+        "packages/adapters/supabase/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/supabase/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/websocket/src/conformance.test.ts": {
+      "fingerprint": "825009b22553cd1f1a6707618ef2c0cc3ee9f790715d94e207b9c0bb963b1233",
+      "snapshot": {
+        "packages/adapters/websocket/src/conformance.test.ts": "19583e769dc147e58531bf958de7aa5c46fa4c48b9dd51a57afc0f2ad8d12507"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/websocket/src/conformance.test.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/websocket/src/websocket.test.ts": {
+      "fingerprint": "66d0b7711bbc0137fc7260862ef7b9e4ca0add4b4d94d180dacfc9d77cf7705b",
+      "snapshot": {
+        "packages/adapters/websocket/src/websocket.test.ts": "462dc00440e99eaa5dd655d63d2b0572316cb41e50442a2b6934b630204d062d"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/websocket/src/websocket.test.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/adapters/websocket/tsconfig.json": {
+      "fingerprint": "7d0a4725cf6221081cd58d807938fe6a7d7c6c39e83255f71ea55ebd42341b55",
+      "snapshot": {
+        "packages/adapters/websocket/tsconfig.json": "2f723952ef058c07bfb6cbd0e04b34941f25d7279ac5e3aef6a36048751818b9"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/adapters/websocket/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/codegen/src/utils/createEventMapSource.ts": {
+      "fingerprint": "83a47541a7de182c1ee198b8dbdf263a96ce780039c79ef3ffd4dc3435bf3976",
+      "snapshot": {
+        "packages/codegen/src/utils/createEventMapSource.ts": "f6ab13a55fb68bc586dd71a56e269083021c933819e835a58cf78c912c60eba3"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/codegen/src/utils/createEventMapSource.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/codegen/tsconfig.json": {
+      "fingerprint": "e6283d3370a8879a8dab1e00596381741b175d17b74a3a06e7a0e6f747e79890",
+      "snapshot": {
+        "packages/codegen/tsconfig.json": "badeee1ed11e705370bb0f3e6efb7d84171c0e9dbaa43030ee7841eb64071650"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/codegen/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/core/tsconfig.json": {
+      "fingerprint": "55e0e31fc1c24dc89fab68289dcedd0dbfce877419c7fe5b5481a9a5842b4aae",
+      "snapshot": {
+        "packages/core/tsconfig.json": "9e7a9dd5ef471725a71aa3b519a8807482dadb41f59c6bff99ad4135b945b2b7"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/core/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/devtools/src/svelteModules.d.ts": {
+      "fingerprint": "4b81b0720d9f985c2c8fda27a4ac78d4bf693bcf9ecc73f2da2d419628ffab40",
+      "snapshot": {
+        "packages/devtools/src/svelteModules.d.ts": "c6690a98afdf39fd00e39286d189d7da3af9aa56952cff3669f51709026002d0"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/devtools/src/svelteModules.d.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/devtools/tsconfig.json": {
+      "fingerprint": "1f6500fbdb1755c267aa394dfb797db7ae691cf89680c6f935f3387ff4b534ea",
+      "snapshot": {
+        "packages/devtools/tsconfig.json": "bfcc9b220e11fa9af5aedee589944f8d72f456702664bb5b2b0be8bad389cc16"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/devtools/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/devtools/tsdown.config.ts": {
+      "fingerprint": "7ecb7a71d37a4dfc81238544f076dcf58716923e09384c462926662cffab4698",
+      "snapshot": {
+        "packages/devtools/tsdown.config.ts": "88284cc215bb9bdaf11f4da077b979e383c92f82d433ab67199043379fca7beb"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/devtools/tsdown.config.ts at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/react/tsconfig.json": {
+      "fingerprint": "56a4df9f342e3c1a0efd5f05167a66725e0e70d3e1dd80419233e1610d49c0e2",
+      "snapshot": {
+        "packages/react/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/react/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/solid/tsconfig.json": {
+      "fingerprint": "cb7123afeb881d680b3ac14a7330a6f8d961db6b1a4fbe8ecaffc5883197a82d",
+      "snapshot": {
+        "packages/solid/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/solid/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/svelte/tsconfig.json": {
+      "fingerprint": "496313d6f80e62628bbc621a5bde4854e39cdb43a8fa3b2cecc1540b874e359b",
+      "snapshot": {
+        "packages/svelte/tsconfig.json": "67af1ef541bc27e83ee507f3b89cda0860f3d19e463372c4e80fc3a1ddbdf0a0"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/svelte/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:packages/vue/tsconfig.json": {
+      "fingerprint": "1aaf8ce97c8e47f5e6a791a2e45ab16b6b7a56e18e12a8941623c439777cf09b",
+      "snapshot": {
+        "packages/vue/tsconfig.json": "c1c982e23abc2a18b25b2edd3001142f63a0ea3203a173e7ed5dea82bb39fdb5"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: packages/vue/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:scripts/check.mjs": {
+      "fingerprint": "b086a6bee0defa0031dc38a95f0d9fba8239ca1b09a11d9dbc82e1061b41f39e",
+      "snapshot": {
+        "scripts/check.mjs": "ecc4e99267f88025a45af34f9f0a57cbcc40daf0307c6a1138e531ef24371afc"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: scripts/check.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:scripts/packages.mjs": {
+      "fingerprint": "3c3475b8a0b12c419b3b518cca5afb6f2ecfabe2051b82c50151c8931e94c55b",
+      "snapshot": {
+        "scripts/packages.mjs": "232147ad4f8e4cd66a01e831ce7d8573c9b4928c838541da7a35f582a5f405b2"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: scripts/packages.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:scripts/verify-lint-rules.mjs": {
+      "fingerprint": "1242ca602d04c0b4b2ee2d5b030ed1fef3a36b940bb63ca55ae6227e9525007f",
+      "snapshot": {
+        "scripts/verify-lint-rules.mjs": "66d2f1dac16e3c4fdfafe29e97ac1eb063c466121461388460e4cbf06ef9fced"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: scripts/verify-lint-rules.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:scripts/verify-no-any.mjs": {
+      "fingerprint": "d4dbb12da8db1705be12adc1d5786db26db6de47eecdb3120ffea3b9dc4f7446",
+      "snapshot": {
+        "scripts/verify-no-any.mjs": "f1150a70b8ee1ec1becd6f5508aa510af013c80d32a4697ea2b18bad615b1593"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: scripts/verify-no-any.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:scripts/verify-packages.mjs": {
+      "fingerprint": "55c5003a650a4cddcbd38a0ae26e484140b0422a2b85a61d52a3a72bfe9ecfd5",
+      "snapshot": {
+        "scripts/verify-packages.mjs": "6fc4e53dce5c6db1f660a3857be6341bb417654e7346646a7878d6f80aedec8e"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: scripts/verify-packages.mjs at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:tests/browser/apps/solid/tsconfig.json": {
+      "fingerprint": "fdfb488d22efaa90175314713c1904b42b9a540f9ceaa952b381777d31604c2a",
+      "snapshot": {
+        "tests/browser/apps/solid/tsconfig.json": "5fd77059383ed3fd3be9b90897406642a222e60178b326ea181881e34c37aaa5"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: tests/browser/apps/solid/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:tests/browser/apps/svelte/Application.svelte": {
+      "fingerprint": "02600d4ee182196857ba63f25781008bb63a1043b5612a7461e99c0b483eeb2a",
+      "snapshot": {
+        "tests/browser/apps/svelte/Application.svelte": "fa9c0770ebad31da350a0ec22f5af5d6d84f6155ce6f2884093d7fa4ef1b7b27"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: tests/browser/apps/svelte/Application.svelte at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:tests/browser/apps/svelte/tsconfig.json": {
+      "fingerprint": "9e2a1921da07fc4de3d8f1eb7815f9ac3a293be0c586e5ee7d5da46513167309",
+      "snapshot": {
+        "tests/browser/apps/svelte/tsconfig.json": "b2c70a14edb611c4789cadb08d186b9a3ecff557a2f17ad3a6deaf5e46990c9c"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: tests/browser/apps/svelte/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:tests/browser/apps/vue/tsconfig.json": {
+      "fingerprint": "ca2cd3b148b845162c78395def9ed9a91c07c6fb39cbdc7d203dff9ee75907a6",
+      "snapshot": {
+        "tests/browser/apps/vue/tsconfig.json": "29994c1e3a716d5dd53ac76c856bb2ce9c3a8bb0b8e88b8caff47864558bf8de"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: tests/browser/apps/vue/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
+      ]
+    },
+    "source:tests/browser/tsconfig.json": {
+      "fingerprint": "f4f6c83aa192b929f7e7e12d2a24821dce7a59ab7809c3be2bf25666a487a184",
+      "snapshot": {
+        "tests/browser/tsconfig.json": "24c1342d3e4cfe44aab84aa619acce4f1101313797df08c3d52f56e36f04c1aa"
+      },
+      "head": "6e161936a6393002e0d5bcab188ec72b678fad54",
+      "outcome": "no-change",
+      "reason": "Development tools only: TypeScript 6 and 7, Vitest 5, tsdown and the gates. No API or behavior a skill describes changed, and every skill example compiles against the new build.",
+      "evidence": [
+        "Changed: tests/browser/tsconfig.json at 6e161936a6393002e0d5bcab188ec72b678fad54"
       ]
     }
   }

@@ -42,7 +42,7 @@ export type EventKeys = keyof EventMap;
 
     return ts.sys.fileExists(target);
   };
-  const getRootNames = (files: Iterable<string>) => [
+  const getRootNames = (files: Iterable<string, void, undefined>) => [
     ...new Set([
       ...files,
       configuration.events.file,

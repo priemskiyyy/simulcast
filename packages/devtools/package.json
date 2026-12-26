@@ -48,7 +48,7 @@
   },
   "scripts": {
     "build": "vite build && tsdown",
-    "lint:typescript": "tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../.. --project devtools"
   },

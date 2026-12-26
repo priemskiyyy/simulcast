@@ -15,9 +15,9 @@
 
 <Panel title="Alerts" icon={Bell}>
   {#snippet aside()}
-    <Badge tone={alerts.length > 0 ? "warning" : "positive"}
-      >{alerts.length} open</Badge
-    >
+    <Badge tone={alerts.length > 0 ? "warning" : "positive"}>
+      {alerts.length} open
+    </Badge>
   {/snippet}
   {#if alerts.length === 0}
     <EmptyState

@@ -1,9 +1,8 @@
 import assert from "node:assert/strict";
-import { spawn, spawnSync } from "node:child_process";
+import { execFile, spawn, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
   copyFileSync,
-  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -14,15 +13,43 @@ import {
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { clearTimeout, setTimeout } from "node:timers";
-import { fileURLToPath } from "node:url";
+import { promisify } from "node:util";
+import { packages, workspace } from "./packages.mjs";
 
-const workspace = fileURLToPath(new URL("..", import.meta.url));
 const artifacts = path.join(workspace, ".artifacts");
 const release = path.join(artifacts, "release");
 const consumer = mkdtempSync(path.join(tmpdir(), "simulcast-consumer-"));
 const rootPackage = JSON.parse(
   readFileSync(path.join(workspace, "package.json"), "utf8"),
 );
+
+const secondCompiler = JSON.parse(
+  readFileSync(path.join(workspace, "tools/typescript-7/package.json"), "utf8"),
+);
+// Whoever uses Simulcast may still have the last TypeScript 5, or already 7.
+// simulcast-codegen takes TypeScript 5 only, so that one is the consumer's own.
+const COMPILERS = {
+  typescript: "5.8.3",
+  "typescript-6": `npm:typescript@${rootPackage.devDependencies.typescript}`,
+  "typescript-7": `npm:typescript@${secondCompiler.devDependencies.typescript}`,
+};
+const PACKED_AT_ONCE = 4;
+
+const runBeside = async (command, args, cwd = consumer) => {
+  try {
+    const { stdout } = await promisify(execFile)(command, args, {
+      cwd,
+      timeout: 180_000,
+    });
+
+    return stdout;
+  } catch (error) {
+    throw new Error(
+      `${command} ${args.join(" ")} failed:\n${error.stdout}\n${error.stderr}`,
+      { cause: error },
+    );
+  }
+};
 
 const run = (command, args, cwd = consumer) => {
   const result = spawnSync(command, args, {
@@ -111,69 +138,66 @@ const verifyWatchShutdown = (cli) =>
 try {
   rmSync(release, { recursive: true, force: true });
   mkdirSync(artifacts, { recursive: true });
-  const tarballs = ["packages", "packages/adapters"].flatMap((group) =>
-    readdirSync(path.join(workspace, group))
-      .filter((directory) =>
-        existsSync(path.join(workspace, group, directory, "package.json")),
-      )
-      .map((directory) => {
-        const packageDirectory = path.join(workspace, group, directory);
-        process.stdout.write(
-          run("pnpm", ["exec", "publint", packageDirectory], workspace),
-        );
-        const [packed] = JSON.parse(
-          run(
-            "npm",
-            [
-              "pack",
-              "--ignore-scripts",
-              "--json",
-              "--pack-destination",
-              artifacts,
-            ],
-            packageDirectory,
-          ),
-        );
-        assert(packed.files.some((file) => file.path === "README.md"));
-        assert(packed.files.some((file) => file.path === "LICENSE"));
-        assert(!packed.files.some((file) => file.path.startsWith("src/")));
-        assert(
-          !packed.files.some((file) =>
-            /\.(test|fixture|contracts)\./.test(file.path),
-          ),
-        );
-        const tarball = path.join(artifacts, packed.filename);
-        stageRelease(packed.name, tarball);
-        return tarball;
-      }),
-  );
+  const pack = async ({ directory }) => {
+    const packageDirectory = path.join(workspace, directory);
+    process.stdout.write(
+      await runBeside("pnpm", ["exec", "publint", packageDirectory], workspace),
+    );
+    const [packed] = JSON.parse(
+      await runBeside(
+        "npm",
+        ["pack", "--ignore-scripts", "--json", "--pack-destination", artifacts],
+        packageDirectory,
+      ),
+    );
+    assert(packed.files.some((file) => file.path === "README.md"));
+    assert(packed.files.some((file) => file.path === "LICENSE"));
+    assert(!packed.files.some((file) => file.path.startsWith("src/")));
+    assert(
+      !packed.files.some((file) =>
+        /\.(test|fixture|contracts)\./.test(file.path),
+      ),
+    );
+    const tarball = path.join(artifacts, packed.filename);
+    stageRelease(packed.name, tarball);
+    return tarball;
+  };
+  const tarballs = [];
+
+  // A few at a time: one after the other takes most of the run.
+  for (let start = 0; start < packages.length; start += PACKED_AT_ONCE) {
+    const batch = packages.slice(start, start + PACKED_AT_ONCE);
+    tarballs.push(...(await Promise.all(batch.map(pack))));
+  }
 
   json("package.json", {
     name: "simulcast-package-consumer",
     private: true,
     type: "module",
-    dependencies: Object.fromEntries(
-      [
-        "react",
-        "react-dom",
-        "centrifuge",
-        "pusher-js",
-        "ably",
-        "@supabase/realtime-js",
-        "socket.io-client",
-        "phoenix",
-        "@types/phoenix",
-        "mqtt",
-        "partysocket",
-        "vue",
-        "solid-js",
-        "svelte",
-        "typescript",
-        "vite",
-        "@types/react",
-        "@types/react-dom",
-      ].map((name) => [name, rootPackage.devDependencies[name]]),
-    ),
+    dependencies: {
+      ...COMPILERS,
+      ...Object.fromEntries(
+        [
+          "react",
+          "react-dom",
+          "centrifuge",
+          "pusher-js",
+          "ably",
+          "@supabase/realtime-js",
+          "socket.io-client",
+          "phoenix",
+          "@types/phoenix",
+          "mqtt",
+          "partysocket",
+          "vue",
+          "solid-js",
+          "svelte",
+          "vite",
+          "@types/react",
+          "@types/react-dom",
+        ].map((name) => [name, rootPackage.devDependencies[name]]),
+      ),
+    },
   });
   process.stdout.write(
     "Installing packed packages in an isolated consumer...\n",
@@ -437,7 +461,19 @@ assert.deepEqual(connections, []);\n`,
   assert.equal(invalidArguments.stdout, "");
   run(process.execPath, [cli, "generate"]);
   run(process.execPath, [cli, "check"]);
-  run(process.execPath, ["node_modules/typescript/bin/tsc", "--noEmit"]);
+  // Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
+  await Promise.all(
+    Object.keys(COMPILERS).flatMap((compiler) =>
+      ["true", "false"].map((isExact) =>
+        runBeside(process.execPath, [
+          `node_modules/${compiler}/bin/tsc`,
+          "--noEmit",
+          "--exactOptionalPropertyTypes",
+          isExact,
+        ]),
+      ),
+    ),
+  );
   run(process.execPath, ["ssr.mjs"]);
   run(process.execPath, ["node_modules/vite/bin/vite.js", "build"]);
   const assets = path.join(consumer, "dist/assets");

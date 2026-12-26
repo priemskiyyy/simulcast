@@ -7,7 +7,6 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "verbatimModuleSyntax": true,
-    "baseUrl": ".",
     "paths": { "src/*": ["./src/*"] }
   },
   "include": ["index.ts", "src/**/*.ts", "src/**/*.tsx"],

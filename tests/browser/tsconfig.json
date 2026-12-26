@@ -1,7 +1,6 @@
 {
   "extends": "../../tsconfig.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "paths": {
       "@priemskiyyy/simulcast": ["../../packages/core/dist/index.d.ts"],
       "@priemskiyyy/simulcast-react": ["../../packages/react/dist/index.d.ts"],

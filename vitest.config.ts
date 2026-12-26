@@ -99,8 +99,8 @@ const project = (
 });
 
 export default defineConfig({
-  // Workspace peers must use the same React instance as the renderer under test.
-  resolve: { dedupe: ["react", "react-dom"] },
+  // Workspace peers must use the same React and Vue instance as the renderer under test.
+  resolve: { dedupe: ["react", "react-dom", "vue"] },
   test: {
     globals: false,
     environment: "node",

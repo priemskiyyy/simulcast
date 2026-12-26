@@ -8,7 +8,7 @@ class FakeWebSocket extends EventTarget {
   readonly OPEN = 1;
   readonly CLOSING = 2;
   readonly CLOSED = 3;
-  readyState = 0;
+  readyState: 0 | 1 | 2 | 3 = 0;
   sent: string[] = [];
 
   constructor(readonly url: string) {

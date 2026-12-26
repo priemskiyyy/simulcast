@@ -7,7 +7,7 @@
     "build": "vite build",
     "generate:hooks": "simulcast-codegen generate",
     "validate:generated": "simulcast-codegen check",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "clsx": "2.1.1",

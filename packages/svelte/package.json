@@ -35,7 +35,7 @@
   },
   "scripts": {
     "build": "svelte-package -i src -o dist",
-    "lint:typescript": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "lint:typescript": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && ../../tools/typescript-7/node_modules/.bin/svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "lint:eslint": "eslint src",
     "test:unit": "vitest run --root ../.. --project svelte --project svelte-ssr"
   },

@@ -7,14 +7,14 @@
     "build": "vite build",
     "generate:hooks": "simulcast-codegen generate",
     "validate:generated": "simulcast-codegen check",
-    "lint:typescript": "tsc --noEmit -p ."
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p ."
   },
   "dependencies": {
     "@phosphor-icons/react": "2.1.10",
     "clsx": "2.1.1",
     "example-shared": "workspace:*",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
     "@priemskiyyy/simulcast": "workspace:*",
     "@priemskiyyy/simulcast-react": "workspace:*",
     "ts-pattern": "5.9.0"

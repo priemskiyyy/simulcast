@@ -85,11 +85,7 @@ const projectDependencies = [
   [path.join(workspace, project, "node_modules", name)],
 ]);
 
-const paths = Object.fromEntries([
-  ...entries,
-  ...projectDependencies,
-  ["src/*", ["./src/*"]],
-]);
+const paths = Object.fromEntries([...entries, ...projectDependencies]);
 
 if (!existsSync(paths["@priemskiyyy/simulcast"][0])) {
   process.stderr.write(
@@ -355,7 +351,7 @@ for (const snippet of snippets) {
       ...(isSolid(snippet)
         ? { jsx: ts.JsxEmit.Preserve, jsxImportSource: "solid-js" }
         : {}),
-      baseUrl: directory,
+      paths: { ...paths, "src/*": [path.join(directory, "src/*")] },
     },
     host,
     oldProgram: previous,

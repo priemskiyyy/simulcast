@@ -6,7 +6,7 @@
     "test": "vitest run --config vitest.config.ts",
     "services:up": "docker compose up --build --wait --wait-timeout 180",
     "services:down": "docker compose down --volumes --remove-orphans",
-    "lint:typescript": "tsc --noEmit"
+    "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit"
   },
   "devDependencies": {
     "@types/ws": "8.18.1",
