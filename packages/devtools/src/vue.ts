@@ -52,5 +52,12 @@ export const SimulcastDevtools = defineComponent(
 
     return () => h("div", { ref: host, "data-simulcast-devtools": "" });
   },
-  { name: "SimulcastDevtools", props: ["initialIsOpen", "maxEvents"] },
+  {
+    name: "SimulcastDevtools",
+    props: {
+      // With its type, Vue reads the attribute alone as true.
+      initialIsOpen: { type: Boolean, default: undefined },
+      maxEvents: { type: Number, default: undefined },
+    },
+  },
 );
