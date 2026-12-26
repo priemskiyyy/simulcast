@@ -50,20 +50,73 @@ const createSubscription = (
   const handleMessage = (message: InboundMessage) =>
     observer.publication(toPublication(message));
 
+  let isListening = false;
+
+  const listen = () => {
+    // Ably keeps a refused channel, and `subscribe` rejects on it until it attaches again.
+    if (channel.state === "failed") {
+      channel.attach().catch(ignoreRejection);
+    }
+
+    if (channel.state === "failed") {
+      return;
+    }
+
+    isListening = true;
+    channel.subscribe(handleMessage).catch(ignoreRejection);
+  };
+
+  // Ably attaches nothing while the connection is suspended or over, and does not come back to a channel that never began.
+  const isWaiting = () => {
+    if (options?.attachOnSubscribe === false) {
+      return false;
+    }
+
+    return !isListening || channel.state === "initialized";
+  };
+
+  const reportWaiting = () => {
+    if (!isWaiting()) {
+      return;
+    }
+
+    const connection = CONNECTION_STATES[client.connection.state];
+    observer.state(
+      connection === "disconnected" ? "unsubscribed" : "subscribing",
+    );
+  };
+
+  const handleConnectionChange = ({ current }: ConnectionStateChange) => {
+    if (current !== "connected" || !isWaiting()) {
+      reportWaiting();
+      return;
+    }
+
+    if (!isListening) {
+      listen();
+      return;
+    }
+
+    channel.attach().catch(ignoreRejection);
+  };
+
   channel.on(handleStateChange);
+  client.connection.on(handleConnectionChange);
 
   // A channel shared with native code may already be attaching; `subscribe` then emits no transition.
-  if (channel.state !== "initialized") {
+  if (channel.state !== "initialized" && channel.state !== "failed") {
     observer.state(SUBSCRIPTION_STATES[channel.state]);
   }
 
-  channel.subscribe(handleMessage).catch(ignoreRejection);
+  listen();
+  reportWaiting();
 
   return {
     native: channel,
     dispose: () => {
       channel.unsubscribe(handleMessage);
       channel.off(handleStateChange);
+      client.connection.off(handleConnectionChange);
       channel.detach().catch(ignoreRejection);
     },
   };
