@@ -2,39 +2,47 @@ import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
 import type {
   AdapterSubscribeRequest,
   AdapterSubscription,
-  ConnectionState,
   RealtimeAdapter,
 } from "@priemskiyyy/simulcast";
 import { io } from "socket.io-client";
 import type { Socket } from "socket.io-client";
 import type { SocketioAdapterOptions } from "src/types/SocketioAdapterOptions";
 
-// Socket.IO reconnects on its own after most disconnects; `active` says whether it still will.
-const stateAfterDisconnect = (socket: Socket): ConnectionState =>
-  socket.active ? "connecting" : "disconnected";
+/** Whether Socket.IO still tries to connect on its own. */
+type Retry = { isActive: boolean };
+
+// `active` only says that the socket did not leave. Reconnecting can be switched off for its manager.
+const willRetry = (socket: Socket) => socket.active && socket.io.reconnection();
 
 // A channel is an event name. Rooms are joined by the server, so nothing is sent here.
 const createSubscription = (
   socket: Socket,
   { channel: event, observer }: AdapterSubscribeRequest<unknown[]>,
+  retry: Retry,
 ): AdapterSubscription<Socket> => {
+  const getWaitingState = () =>
+    retry.isActive ? "subscribing" : "unsubscribed";
   const handleEvent = (...args: unknown[]) =>
     observer.publication({ event, data: args[0], native: args });
   const handleConnect = () => observer.state("subscribed");
-  const handleDisconnect = () =>
-    observer.state(socket.active ? "subscribing" : "unsubscribed");
+  // The connection has its own listeners for these, and they ran before.
+  const handleStop = () => observer.state(getWaitingState());
 
   socket.on(event, handleEvent);
   socket.on("connect", handleConnect);
-  socket.on("disconnect", handleDisconnect);
-  observer.state(socket.connected ? "subscribed" : "subscribing");
+  socket.on("disconnect", handleStop);
+  socket.on("connect_error", handleStop);
+  socket.io.on("reconnect_failed", handleStop);
+  observer.state(socket.connected ? "subscribed" : getWaitingState());
 
   return {
     native: socket,
     dispose: () => {
       socket.off(event, handleEvent);
       socket.off("connect", handleConnect);
-      socket.off("disconnect", handleDisconnect);
+      socket.off("disconnect", handleStop);
+      socket.off("connect_error", handleStop);
+      socket.io.off("reconnect_failed", handleStop);
     },
   };
 };
@@ -59,27 +67,39 @@ export const socketio = ({
     name: "socketio",
     connect: (observer) => {
       const socket = io(url, { ...options, autoConnect: false });
-      const handleConnect = () => observer.state("connected");
-      const handleDisconnect = () =>
-        observer.state(stateAfterDisconnect(socket));
+      const retry: Retry = { isActive: true };
+      const handleConnect = () => {
+        retry.isActive = true;
+        observer.state("connected");
+      };
+      const handleDisconnect = () => {
+        retry.isActive = willRetry(socket);
+        observer.state(retry.isActive ? "connecting" : "disconnected");
+      };
       const handleConnectError = (error: Error) => {
         observer.error({ error });
-        observer.state(stateAfterDisconnect(socket));
+        handleDisconnect();
+      };
+      const handleReconnectFailed = () => {
+        retry.isActive = false;
+        observer.state("disconnected");
       };
 
       socket.on("connect", handleConnect);
       socket.on("disconnect", handleDisconnect);
       socket.on("connect_error", handleConnectError);
+      socket.io.on("reconnect_failed", handleReconnectFailed);
       observer.state("connecting");
       socket.connect();
 
       return {
         native: socket,
-        subscribe: (request) => createSubscription(socket, request),
+        subscribe: (request) => createSubscription(socket, request, retry),
         dispose: () => {
           socket.off("connect", handleConnect);
           socket.off("disconnect", handleDisconnect);
           socket.off("connect_error", handleConnectError);
+          socket.io.off("reconnect_failed", handleReconnectFailed);
           socket.disconnect();
         },
       };

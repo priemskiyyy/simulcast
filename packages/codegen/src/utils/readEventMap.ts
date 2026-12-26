@@ -93,6 +93,12 @@ const requireStringKeys = (keysType: ts.Type): void => {
     return !(key.flags & ts.TypeFlags.Never);
   });
 
+  if (keys.some((key) => key.flags & ts.TypeFlags.EnumLiteral)) {
+    throw new CodegenFailure(
+      "The event map must have plain string keys. A generated hook names its event as text, which TypeScript does not accept for an enum member.",
+    );
+  }
+
   if (invalid) {
     throw new CodegenFailure(
       "The event map must have finite string keys. Numeric and symbol keys are not supported.",

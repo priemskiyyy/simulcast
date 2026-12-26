@@ -3,7 +3,7 @@ import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import type { MockConnection } from "@priemskiyyy/simulcast/mock";
 import { fireEvent, within } from "@testing-library/dom";
 import { SimulcastDevtools } from "src/SimulcastDevtools";
-import { afterEach, expect, test } from "vitest";
+import { afterEach, expect, test, vi } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();
@@ -200,4 +200,33 @@ test("the inspector follows a replacement client, keeps history across mounts, a
   devtools.mount(host);
   expect(text()).toContain("message-created");
   expect(text()).not.toContain("while-unmounted");
+});
+
+test("a size dragged between two pixels survives a reload", () => {
+  const { client } = createClient();
+  const first = mountDevtools({ client, initialIsOpen: true });
+  fireEvent.click(
+    first.view().getByRole("button", { name: "Dock to the right" }),
+  );
+  const handle = first
+    .view()
+    .getByRole("separator", { name: "Resize devtools" });
+  handle.setPointerCapture = vi.fn();
+  const drag = (type: string, clientX: number) => {
+    const event = new MouseEvent(type, { bubbles: true, composed: true });
+    // jsdom rounds what the constructor gets. A scaled display does not.
+    Object.defineProperty(event, "clientX", { value: clientX });
+    handle.dispatchEvent(event);
+  };
+  drag("pointerdown", 500);
+  drag("pointermove", 450.4);
+  drag("pointerup", 450.4);
+  first.devtools.unmount();
+
+  const second = mountDevtools({ client });
+  const panel = second
+    .view()
+    .getByRole("complementary", { name: "Simulcast devtools" });
+  expect(panel.dataset.position).toBe("right");
+  expect(panel.style.width).toBe("570px");
 });

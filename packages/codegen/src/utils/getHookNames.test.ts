@@ -11,3 +11,10 @@ test("inherited object properties are not hook name overrides", () => {
 test("rejects filenames that collide on case-insensitive filesystems", () => {
   expect(() => getHookNames(["message", "MESSAGE"])).toThrow("Multiple events");
 });
+
+test("rejects a hook that would be named like the dispatcher it calls", () => {
+  expect(() => getHookNames(["channel.event"])).toThrow("like the dispatcher");
+  expect(
+    getHookNames(["channel.event"], { "channel.event": "useAnyEvent" }),
+  ).toEqual([{ event: "channel.event", name: "useAnyEvent" }]);
+});

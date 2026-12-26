@@ -14,6 +14,7 @@
     "@priemskiyyy/simulcast-ably": "workspace:*",
     "@priemskiyyy/simulcast-broadcast-channel": "workspace:*",
     "@priemskiyyy/simulcast-mqtt": "workspace:*",
+    "@priemskiyyy/simulcast-pusher": "workspace:*",
     "@priemskiyyy/simulcast-socketio": "workspace:*",
     "@priemskiyyy/simulcast-sse": "workspace:*",
     "@priemskiyyy/simulcast-websocket": "workspace:*",

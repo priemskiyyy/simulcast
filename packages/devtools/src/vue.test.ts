@@ -43,3 +43,25 @@ test("server rendering emits only the host element and opens no connections", as
   expect(html).toMatch(/<div data-simulcast-devtools(="")?><\/div>/);
   expect(connections).toEqual([]);
 });
+
+test("the attribute alone opens the inspector", async () => {
+  const { adapter } = createMockAdapter();
+  const client = new RealtimeClient({ adapter });
+  const wrapper = mount(
+    defineComponent({
+      components: { RealtimeProvider, SimulcastDevtools },
+      setup: () => () =>
+        h(
+          RealtimeProvider,
+          { client },
+          // What `<SimulcastDevtools initial-is-open />` compiles to.
+          { default: () => h(SimulcastDevtools, { "initial-is-open": "" }) },
+        ),
+    }),
+  );
+  await wrapper.vm.$nextTick();
+
+  const host = wrapper.find("[data-simulcast-devtools]").element;
+  expect(host.shadowRoot?.textContent).toContain("All channels");
+  wrapper.unmount();
+});

@@ -1,0 +1,28 @@
+name: nightly
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * *"
+
+permissions:
+  contents: read
+
+env:
+  TZ: UTC
+
+jobs:
+  # What takes minutes, which is too long for every push. The same command runs on your machine.
+  attack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup workspace
+        uses: ./.github/actions/setup
+
+      - name: Attack Simulcast
+        run: pnpm attack

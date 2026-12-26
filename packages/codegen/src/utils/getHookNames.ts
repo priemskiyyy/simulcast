@@ -1,5 +1,8 @@
 import { CodegenFailure } from "src/errors/CodegenFailure";
 
+/** What each generated file calls the dispatcher that it imports. */
+export const DISPATCHER_NAME = "useChannelEvent";
+
 export const getHookNames = (
   events: string[],
   overrides: Record<string, string> = {},
@@ -28,6 +31,12 @@ export const getHookNames = (
     if (!/^use[A-Z][a-zA-Z0-9]*$/.test(name)) {
       throw new CodegenFailure(
         `Cannot generate a valid hook name for "${event}". Add a hookNames override.`,
+      );
+    }
+
+    if (name === DISPATCHER_NAME) {
+      throw new CodegenFailure(
+        `The hook of "${event}" would be named "${name}", like the dispatcher that it calls. Add a hookNames override.`,
       );
     }
 

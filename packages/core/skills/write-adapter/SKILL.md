@@ -169,6 +169,9 @@ Use this for every native state, connection and subscription alike, as the `CONN
 | `disconnected` or `unsubscribed` | the provider stopped and will not resume this resource         |
 
 - Map through a `Record` over the provider's state union, so a new provider state fails to compile.
+- The meaning holds for a channel that is demanded later, too. Once the provider gave up, a new channel is `unsubscribed`, because nothing will open it. Remember that the connection ended, or ask the client before you report `subscribing`.
+- Look up in the SDK's source what ends its retries: a refused login, a limit of attempts, an option that switches reconnecting off. Many SDKs say so in an event of their own, and some in none.
+- A refused channel can be asked for again. If the SDK keeps the channel object by name with its failure, the next `subscribe` has to make it send a new request.
 - A provider with no shared connection reports `connected` at once with `native: null`, and carries all state on its channels. SSE, PartyKit and BroadcastChannel do this.
 
 ### Report recovery when the provider has it

@@ -19,7 +19,10 @@ export const useResize = ({
     const available =
       position() === "bottom" ? window.innerHeight : window.innerWidth;
 
-    return Math.min(Math.max(value, MIN_SIZE), available - EDGE_MARGIN);
+    // A pointer stands between two pixels on a scaled display.
+    return Math.round(
+      Math.min(Math.max(value, MIN_SIZE), available - EDGE_MARGIN),
+    );
   };
   // Dragging the handle away from its edge grows the panel on either axis.
   const dragDistance = (start: PointerEvent, move: PointerEvent) =>

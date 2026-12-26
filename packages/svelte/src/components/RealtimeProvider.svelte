@@ -12,6 +12,7 @@ Effects do not run on the server, so server rendering opens nothing.
 ```
 -->
 <script lang="ts">
+  import { untrack } from "svelte";
   import { setRealtimeClient } from "../context/realtimeClientContext.js";
   import type { RealtimeProviderProps } from "../types/RealtimeProviderProps.js";
 
@@ -35,7 +36,8 @@ Effects do not run on the server, so server rendering opens nothing.
       return;
     }
 
-    return active.client.connect();
+    // What an adapter or a listener reads while this runs is not ours to follow.
+    return untrack(active.client.connect);
   });
 </script>
 

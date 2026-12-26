@@ -1,4 +1,4 @@
-import { createEffect, createMemo, onCleanup } from "solid-js";
+import { createEffect, createMemo, onCleanup, untrack } from "solid-js";
 import type { Accessor } from "solid-js";
 import { useRealtimeClient } from "src/primitives/useRealtimeClient";
 import type { ChannelInput } from "src/types/ChannelInput";
@@ -49,6 +49,9 @@ export const useChannel = <TData = unknown>(
       return;
     }
 
-    onCleanup(client().channel(name()).subscribe(handlePublication));
+    const current = client().channel(name());
+
+    // What an adapter or a listener reads while this runs is not ours to follow.
+    onCleanup(untrack(() => current.subscribe(handlePublication)));
   });
 };

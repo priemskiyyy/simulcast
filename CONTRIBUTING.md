@@ -26,6 +26,16 @@ Prefer descriptive names, early returns, `type` over `interface`, and exhaustive
 
 An adapter maps one provider onto the contract and nothing more: its state maps live in `utils/constants/`, and `createRealtimeAdapter` supplies the shared bookkeeping. Every adapter runs the shared conformance suite from `@priemskiyyy/simulcast/testing` in `src/conformance.test.ts`; provider-specific behavior gets its own tests next to it. Add behavior tests for changes to subscription ownership, callbacks, or cleanup. Keep hook JSDoc short and include an example.
 
+## Laws and planted mistakes
+
+`packages/core/src/laws` checks what the runtime promises: `pnpm test:orders` on every short story of one channel, with something done inside of every callback, and `pnpm test:stories` on long random ones. A failure prints the law and the story. Look at the story by hand first: until now, the checker was wrong more often than the runtime.
+
+`pnpm test:mutation` plants each mistake of `scripts/mutants.mjs` in what Vitest loads, so no file changes, and names those that no fixed test notices. `pnpm test:mutation websocket` runs one adapter. When you change a line that a mistake is written for, change the mistake too. It needs `pnpm build`.
+
+`pnpm attack` builds, and runs all of this at the size of the night. It takes minutes, so `pnpm check` leaves it out. The `nightly` workflow calls the same command.
+
+[What never ran](docs/verification.md) lists what no test has seen. Take a line from there only when it really ran.
+
 ## Provider integration tests
 
 Run `pnpm build && pnpm test:providers`. This suite uses the built public packages with a real Socket.IO server, an Aedes MQTT broker, a WebSocket server, HTTP SSE streams, and native BroadcastChannel. It needs no Docker or hosted credentials. Servers bind to automatically assigned loopback ports and are closed after each test. `pnpm check` and the package CI matrix also run it.

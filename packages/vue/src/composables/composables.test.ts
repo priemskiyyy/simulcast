@@ -17,7 +17,7 @@ import { useNativeChannel } from "src/composables/useNativeChannel";
 import { useNativeConnection } from "src/composables/useNativeConnection";
 import { useRealtimeClient } from "src/composables/useRealtimeClient";
 import { expect, test, vi } from "vitest";
-import { defineComponent, h, nextTick, ref } from "vue";
+import { defineComponent, h, nextTick, ref, shallowRef } from "vue";
 import type { Ref } from "vue";
 
 const createHarness = (options?: MockAdapterOptions) => {
@@ -332,5 +332,41 @@ test("useNativeChannel follows the demanded subscription without opening one", a
   demanded.value = false;
   await nextTick();
   expect(native?.value).toBeNull();
+  wrapper.unmount();
+});
+
+test("a new client shows its own state, and not the last one of the old client", async () => {
+  const first = createHarness({
+    onConnect: ({ observer }) => observer.state("connected"),
+  });
+  const second = createHarness({
+    onConnect: ({ observer }) => observer.state("connecting"),
+  });
+  // The application connects them, so neither says anything while they are exchanged.
+  first.client.connect();
+  second.client.connect();
+  const client = shallowRef(first.client);
+  const wrapper = mount(
+    defineComponent(() => {
+      const Child = defineComponent(() => {
+        const connection = useConnectionState();
+        return () => h("span", connection.value);
+      });
+
+      return () =>
+        h(
+          RealtimeProvider,
+          { client: client.value, session: { enabled: false } },
+          { default: () => h(Child) },
+        );
+    }),
+  );
+  await nextTick();
+  expect(wrapper.text()).toBe("connected");
+
+  client.value = second.client;
+  await nextTick();
+
+  expect(wrapper.text()).toBe("connecting");
   wrapper.unmount();
 });

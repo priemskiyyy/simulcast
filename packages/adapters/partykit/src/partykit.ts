@@ -10,11 +10,23 @@ const createSubscription = (
   options: PartykitAdapterOptions,
   { channel: room, observer }: AdapterSubscribeRequest<MessageEvent>,
 ): AdapterSubscription<PartySocket> => {
-  const socket = new PartySocket({ ...options, room });
+  const { maxRetries = Number.POSITIVE_INFINITY } = options;
+  let hasRetriesLeft = true;
+  const socket = new PartySocket({
+    ...options,
+    room,
+    // PartySocket asks this before it starts the next retry, and says nothing when there is none left.
+    shouldReconnectOnClose: (event) => {
+      hasRetriesLeft = socket.retryCount < maxRetries;
+
+      return options.shouldReconnectOnClose?.(event) ?? true;
+    },
+  });
   const handleOpen = () => observer.state("subscribed");
-  // PartySocket reconnects on its own until `close()`, which only dispose calls.
   const handleClose = () =>
-    observer.state(socket.shouldReconnect ? "subscribing" : "unsubscribed");
+    observer.state(
+      socket.shouldReconnect && hasRetriesLeft ? "subscribing" : "unsubscribed",
+    );
   const handleError = (event: Event) => observer.error({ error: event });
   const handleMessage = (event: MessageEvent) =>
     observer.publication({ data: event.data, native: event });

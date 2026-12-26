@@ -92,8 +92,8 @@ overwrite.
 
 Finite, required, string keys, each with required `channel: string` and
 `payload` fields. Template-literal channels, imported DTOs, re-exports,
-intersections, and generic maps with defaults are supported. Numeric and symbol
-keys, index signatures, unions of maps, and optional fields are rejected with a
+intersections, and generic maps with defaults are supported. Numeric, symbol, and
+enum keys, index signatures, unions of maps, and optional fields are rejected with a
 message naming the event.
 
 ## Programmatic use

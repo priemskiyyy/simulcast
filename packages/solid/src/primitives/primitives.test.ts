@@ -5,7 +5,12 @@ import type {
   MockConnection,
 } from "@priemskiyyy/simulcast/mock";
 import { cleanup, renderHook } from "@solidjs/testing-library";
-import { createComponent, createSignal } from "solid-js";
+import {
+  createComponent,
+  createEffect,
+  createSignal,
+  onCleanup,
+} from "solid-js";
 import type { ParentProps } from "solid-js";
 import { RealtimeProvider } from "src/components/RealtimeProvider";
 import type { RealtimeProviderProps } from "src/components/RealtimeProvider";
@@ -304,4 +309,30 @@ test("useNativeChannel follows the demanded subscription without opening one", (
 
   setDemanded(false);
   expect(result()).toBeNull();
+});
+
+test("a signal that a listener reads while a channel opens does not subscribe it again", () => {
+  const { connections, wrapper } = createHarness({
+    onSubscribe: ({ observer }) => observer.state("subscribing"),
+  });
+  const [user, setUser] = createSignal("ada");
+  const seen: string[] = [];
+
+  renderHook(
+    () => {
+      const client = useRealtimeClient();
+
+      // The listener of docs/solid.md.
+      createEffect(() => {
+        const { status } = client().channel("rooms:one");
+        onCleanup(status.subscribe(() => seen.push(user())));
+      });
+      useChannel("rooms:one", () => {});
+    },
+    { wrapper },
+  );
+  expect(seen).toEqual(["ada"]);
+  setUser("grace");
+
+  expect(connections[0]?.subscriptions).toHaveLength(1);
 });

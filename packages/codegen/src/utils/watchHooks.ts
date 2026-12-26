@@ -15,6 +15,9 @@ type GenerationResult = ReturnType<typeof generateHooksFromProgram>;
  */
 type WatchTask = Effect.Effect<GenerationResult | undefined, CodegenError>;
 
+// Asked for only while the file is missing, and TypeScript throws without it.
+const POLLING_INTERVAL = 250;
+
 type WatchUpdate = Either.Either<GenerationResult, CodegenError>;
 
 export const watchHooks = (configFile: string) =>
@@ -91,13 +94,17 @@ export const watchHooks = (configFile: string) =>
 
     yield* Effect.acquireRelease(
       tryCodegen(() =>
-        watchFile(configFile, () => {
-          tasks.unsafeOffer(
-            ScopedRef.set(project, acquireProjectWatcher).pipe(
-              Effect.as(undefined),
-            ),
-          );
-        }),
+        watchFile(
+          configFile,
+          () => {
+            tasks.unsafeOffer(
+              ScopedRef.set(project, acquireProjectWatcher).pipe(
+                Effect.as(undefined),
+              ),
+            );
+          },
+          POLLING_INTERVAL,
+        ),
       ),
       (watcher) => Effect.sync(() => watcher.close()),
     );

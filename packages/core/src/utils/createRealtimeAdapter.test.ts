@@ -176,6 +176,7 @@ test("a subscription acquired while the connection is disposed is released and s
     },
   });
 
+  expect(disposeSubscription).toHaveBeenCalledOnce();
   publish?.({ late: true });
   subscription.dispose();
 

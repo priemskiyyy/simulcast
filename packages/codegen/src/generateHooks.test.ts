@@ -405,3 +405,52 @@ test("failed configuration watcher acquisition closes the project watchers", asy
     cleanups.forEach((close) => close());
   }
 });
+
+test("rejects keys that are members of an enum before anything is written", () => {
+  const project = createProject(
+    'export enum Name { Created = "message.created" } export type Events = { [Name.Created]: { channel: string; payload: string } };',
+  );
+
+  expect(() => generateHooks(project.configFile)).toThrow("plain string keys");
+  expect(existsSync(path.join(project.directory, "generated"))).toBe(false);
+});
+
+test("generated files that Git checked out with CRLF are current", () => {
+  const project = createProject();
+  generateHooks(project.configFile);
+
+  for (const name of [
+    "useMessageCreated.ts",
+    "index.ts",
+    ".simulcast-codegen.json",
+  ]) {
+    const file = `generated/${name}`;
+    project.write(file, project.read(file).replaceAll("\n", "\r\n"));
+  }
+
+  expect(generateHooks(project.configFile, { check: true }).changed).toEqual(
+    [],
+  );
+});
+
+test("watch goes on after the configuration was deleted and written again", async () => {
+  const project = createProject();
+  const handleError = vi.fn();
+  const stop = startWatching(project.configFile, handleError);
+
+  try {
+    await vi.waitFor(() =>
+      expect(project.read("generated/index.ts")).toContain("useMessageCreated"),
+    );
+    rmSync(project.configFile);
+    await vi.waitFor(() => expect(handleError).toHaveBeenCalled(), 5_000);
+    project.configure({ "message.created": "useNewMessage" });
+    await vi.waitFor(
+      () =>
+        expect(project.read("generated/index.ts")).toContain("useNewMessage"),
+      5_000,
+    );
+  } finally {
+    await stop();
+  }
+}, 15_000);

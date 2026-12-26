@@ -129,3 +129,39 @@ test("disposing the connection closes every room without observer calls", async 
   expect(observer.publication).not.toHaveBeenCalled();
   expect(observer.state.mock.calls).toEqual([["subscribing"], ["subscribed"]]);
 });
+
+test("a room is unsubscribed when its last retry has failed, and not before", async () => {
+  const connection = partykit({ ...configuration(), maxRetries: 2 }).connect(
+    connectionObserver(),
+  );
+  const observer = subscriptionObserver();
+  connection.subscribe({ channel: "lobby", observer });
+
+  for (const count of [1, 2, 3]) {
+    expect(observer.state).toHaveBeenLastCalledWith("subscribing");
+    const socket = await latestSocket(count);
+    // The socket gets its listeners right after it was created.
+    await Promise.resolve();
+    socket.drop(1006);
+  }
+
+  expect(observer.state).toHaveBeenLastCalledWith("unsubscribed");
+  connection.dispose();
+});
+
+test("the application still decides whether a close is retried", async () => {
+  const shouldReconnectOnClose = vi.fn(() => false);
+  const connection = partykit({
+    ...configuration(),
+    shouldReconnectOnClose,
+  }).connect(connectionObserver());
+  const observer = subscriptionObserver();
+  connection.subscribe({ channel: "lobby", observer });
+  const socket = await latestSocket(1);
+  socket.open();
+  socket.drop(4001);
+
+  expect(shouldReconnectOnClose).toHaveBeenCalledTimes(1);
+  expect(observer.state).toHaveBeenLastCalledWith("unsubscribed");
+  connection.dispose();
+});

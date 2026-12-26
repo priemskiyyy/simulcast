@@ -39,3 +39,70 @@ test("Socket.IO server disconnect is terminal until a fresh session starts", asy
   await provider.publish("rooms/one", "fresh session");
   await expect.poll(() => messages.mock.calls.length).toBe(1);
 });
+
+test("Socket.IO: channels are unsubscribed when the server refuses the socket, before and after", async () => {
+  const provider = await socketioFixture();
+  const client = new RealtimeClient({
+    adapter: socketio({
+      url: provider.url,
+      options: { auth: { token: "wrong" } },
+    }),
+  });
+  const early = client.channel("rooms/one");
+  const late = client.channel("rooms/two");
+  onTestFinished(early.subscribe(vi.fn()));
+  onTestFinished(client.connect());
+  await expect.poll(() => client.connection.get()).toBe("disconnected");
+  onTestFinished(late.subscribe(vi.fn()));
+
+  expect(early.status.get().state).toBe("unsubscribed");
+  expect(late.status.get().state).toBe("unsubscribed");
+});
+
+test("Socket.IO: a lost connection is final when reconnecting is switched off", async () => {
+  const provider = await socketioFixture();
+  const client = new RealtimeClient({
+    adapter: socketio({
+      url: provider.url,
+      options: { auth: { token: "test-token" }, reconnection: false },
+    }),
+  });
+  const room = client.channel("rooms/one");
+  onTestFinished(room.subscribe(vi.fn()));
+  onTestFinished(client.connect());
+  await expect.poll(() => room.status.get().state).toBe("subscribed");
+  provider.drop();
+  await expect.poll(() => client.connection.get()).toBe("disconnected");
+  expect(room.status.get().state).toBe("unsubscribed");
+
+  // An application that connects again by itself gets its channels back.
+  client.native.get()?.connect();
+  await expect.poll(() => room.status.get().state).toBe("subscribed");
+  expect(client.connection.get()).toBe("connected");
+});
+
+test("Socket.IO: the last failed attempt is final, and the ones before are not", async () => {
+  const client = new RealtimeClient({
+    adapter: socketio({
+      // Nothing listens there.
+      url: "http://127.0.0.1:9",
+      options: {
+        transports: ["websocket"],
+        reconnectionAttempts: 2,
+        reconnectionDelay: 10,
+        reconnectionDelayMax: 10,
+      },
+    }),
+  });
+  const room = client.channel("rooms/one");
+  const states: string[] = [];
+  onTestFinished(room.subscribe(vi.fn()));
+  onTestFinished(
+    room.status.subscribe(() => states.push(room.status.get().state)),
+  );
+  onTestFinished(client.connect());
+  await expect.poll(() => client.connection.get()).toBe("disconnected");
+
+  expect(states).toEqual(["subscribing", "unsubscribed"]);
+  expect(client.native.get()?.connected).toBe(false);
+});

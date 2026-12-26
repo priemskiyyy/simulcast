@@ -71,6 +71,7 @@ const eslint = new ESLint({
     ...node({
       files: [
         "scripts/**/*.mjs",
+        "evals/run.mjs",
         "tests/browser/server.mjs",
         "examples/expo/metro.config.js",
         "*.config.js",
@@ -84,7 +85,7 @@ const eslint = new ESLint({
     },
     {
       // They print what they found.
-      files: ["scripts/**/*.mjs", "tests/browser/server.mjs"],
+      files: ["scripts/**/*.mjs", "evals/run.mjs", "tests/browser/server.mjs"],
       rules: { "no-console": "off" },
     },
     {

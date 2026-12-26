@@ -66,3 +66,15 @@ test("channels with different names do not cross", async () => {
     connection.dispose();
   }
 });
+
+test("a released channel is closed, and holds nothing open", () => {
+  const connection = broadcastChannel().connect(connectionObserver());
+  const { native, dispose } = connection.subscribe({
+    channel: "rooms",
+    observer: subscriptionObserver(),
+  });
+  dispose();
+
+  expect(() => native.postMessage("late")).toThrow();
+  connection.dispose();
+});

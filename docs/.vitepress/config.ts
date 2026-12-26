@@ -186,6 +186,7 @@ export default defineConfig({
           { text: "Browser devtools", link: "/devtools" },
           { text: "Application testing", link: "/testing" },
           { text: "Provider integration tests", link: "/integration-testing" },
+          { text: "What never ran", link: "/verification" },
           { text: "Errors and recovery", link: "/error-handling" },
           { text: "Troubleshooting", link: "/troubleshooting" },
         ],

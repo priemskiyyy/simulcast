@@ -61,6 +61,7 @@ export const websocket = ({
       let attempt = 0;
       let timer: ReturnType<typeof setTimeout> | undefined;
       let disposed = false;
+      let hasStopped = false;
 
       const send = (frame: WebSocketFrame | null) => {
         if (frame === null) {
@@ -132,6 +133,7 @@ export const websocket = ({
           const delay = delayAfter(event);
 
           if (delay <= 0) {
+            hasStopped = true;
             observer.state("disconnected");
 
             for (const channelObserver of channels.values()) {
@@ -171,7 +173,12 @@ export const websocket = ({
         subscribe: ({ channel, observer: channelObserver }) => {
           channels.set(channel, channelObserver);
           const sent = send(protocol.subscribe(channel));
-          channelObserver.state(sent ? "subscribed" : "subscribing");
+
+          if (hasStopped) {
+            channelObserver.state("unsubscribed");
+          } else {
+            channelObserver.state(sent ? "subscribed" : "subscribing");
+          }
 
           return {
             native: channel,

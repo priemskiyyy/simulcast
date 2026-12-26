@@ -11,6 +11,10 @@ import { GENERATED_HEADER } from "src/utils/renderHooks";
 
 const MANIFEST_FILENAME = ".simulcast-codegen.json";
 
+// Git can check a text file out with CRLF, which changes nothing in it.
+const readText = (filename: string) =>
+  readFileSync(filename, "utf8").replaceAll("\r\n", "\n");
+
 const parseManifest = (filename: string): unknown => {
   try {
     return JSON.parse(readFileSync(filename, "utf8"));
@@ -78,7 +82,7 @@ export const writeGeneratedFiles = (
       return;
     }
 
-    const current = readFileSync(target, "utf8");
+    const current = readText(target);
 
     if (!current.startsWith(GENERATED_HEADER)) {
       throw new CodegenFailure(
@@ -95,7 +99,7 @@ export const writeGeneratedFiles = (
   const manifestPath = path.join(directory, MANIFEST_FILENAME);
   if (!existsSync(manifestPath)) {
     changed.push(MANIFEST_FILENAME);
-  } else if (readFileSync(manifestPath, "utf8") !== manifest) {
+  } else if (readText(manifestPath) !== manifest) {
     changed.push(MANIFEST_FILENAME);
   }
 

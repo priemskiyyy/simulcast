@@ -26,6 +26,8 @@ const createSubscription = (
     }
 
     if (event === "pusher:subscription_error") {
+      // When the server refuses, pusher-js goes on waiting, and would send nothing for the next consumer.
+      channel.subscriptionPending = false;
       observer.error({ error: data });
       observer.state("unsubscribed");
       return;
