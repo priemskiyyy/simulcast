@@ -32,7 +32,12 @@ export const useChannel = <TData = unknown>(
   const enabled = options.enabled ?? true;
 
   const handlePublication = useEffectEvent(
-    (publication: RegisteredPublication) => {
+    (publication: RegisteredPublication, source: string) => {
+      // React has shown the next channel already, and leaves the previous one a moment later.
+      if (source !== channel) {
+        return;
+      }
+
       if (typeof options.parse !== "function") {
         return onEvent(publication.data as TData, publication);
       }
@@ -48,6 +53,6 @@ export const useChannel = <TData = unknown>(
 
     return client
       .channel(channel)
-      .subscribe((publication) => handlePublication(publication));
+      .subscribe((publication) => handlePublication(publication, channel));
   }, [client, channel, enabled]);
 };

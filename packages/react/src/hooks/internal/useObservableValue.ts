@@ -18,7 +18,12 @@ export const useObservableValue = <TValue>(
   getServerSnapshot: () => TValue,
   onChange?: (value: TValue) => void | Promise<unknown>,
 ) => {
-  const handleChange = useEffectEvent(() => {
+  const handleChange = useEffectEvent((source: ObservableValue<TValue>) => {
+    // React has shown the next value already, and leaves the previous one a moment later.
+    if (source !== value) {
+      return;
+    }
+
     if (typeof onChange !== "function") {
       return;
     }
@@ -34,7 +39,7 @@ export const useObservableValue = <TValue>(
       return;
     }
 
-    return value.subscribe(() => handleChange());
+    return value.subscribe(() => handleChange(value));
   }, [value, hasOnChange]);
 
   return useSyncExternalStore(value.subscribe, value.get, getServerSnapshot);
