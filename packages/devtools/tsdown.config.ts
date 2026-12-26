@@ -9,14 +9,14 @@ const wrapper: UserConfig = {
   dts: true,
   clean: false,
   sourcemap: true,
-  external: ["@priemskiyyy/simulcast-devtools"],
+  deps: { neverBundle: ["@priemskiyyy/simulcast-devtools"] },
 };
 
 export default defineConfig([
   {
     entry: { index: "src/index.ts" },
     platform: "neutral",
-    dts: { emitDtsOnly: true },
+    dts: { dtsOnly: true },
     clean: false,
   },
   { ...wrapper, entry: { react: "src/react.ts" }, banner: '"use client";' },

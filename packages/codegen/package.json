@@ -30,7 +30,7 @@
   },
   "scripts": {
     "build": "tsdown && node scripts/generate-config-schema.ts",
-    "lint:typescript": "tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "lint:eslint": "eslint src scripts",
     "test:unit": "vitest run --root ../.. --project codegen"
   },

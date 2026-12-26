@@ -84,13 +84,12 @@
     {isRunning ? "Pause" : "Resume"}
   </button>
   {#each ACTIONS as action (action.label)}
-    {@const ActionIcon = action.icon}
     <button
       type="button"
       class={simulationButtonStyles()}
       onclick={() => action.run()}
     >
-      <ActionIcon size={14} weight="bold" />
+      <action.icon size={14} weight="bold" />
       {action.label}
     </button>
   {/each}

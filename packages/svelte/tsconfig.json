@@ -3,6 +3,8 @@
   "compilerOptions": {
     "types": ["node", "vite/client", "svelte"]
   },
+  // TypeScript 7 sees no .svelte file without it. TypeScript 6 does not know this field.
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "include": ["src/**/*.ts", "src/**/*.svelte"],
   "exclude": ["node_modules", "dist"]
 }

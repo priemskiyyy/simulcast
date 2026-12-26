@@ -8,7 +8,7 @@
     "./styles/*": "./src/styles/*.ts"
   },
   "scripts": {
-    "lint:typescript": "tsc --noEmit -p .",
+    "lint:typescript": "tsc --noEmit -p . && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit -p .",
     "test:unit": "vitest run --root ../.. --project example-shared"
   },
   "dependencies": {

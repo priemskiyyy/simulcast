@@ -16,7 +16,7 @@
     "@priemskiyyy/simulcast": "workspace:*",
     "@priemskiyyy/simulcast-vue": "workspace:*",
     "ts-pattern": "5.9.0",
-    "vue": "3.5.42"
+    "vue": "3.5.48"
   },
   "devDependencies": {
     "@tailwindcss/vite": "4.3.3",

@@ -19,14 +19,13 @@
   class="inline-flex rounded-full bg-zinc-200/70 p-1 dark:bg-zinc-800"
 >
   {#each OPTIONS as option (option.type)}
-    {@const OptionIcon = option.icon}
     <button
       type="button"
       aria-pressed={sourceType === option.type}
       class={sourceButtonStyles({ selected: sourceType === option.type })}
       onclick={() => (sourceType = option.type)}
     >
-      <OptionIcon size={14} weight="bold" />
+      <option.icon size={14} weight="bold" />
       {option.label}
     </button>
   {/each}
