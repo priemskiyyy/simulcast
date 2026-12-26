@@ -205,3 +205,27 @@ test("closing the plugin's tab unmounts the panel and reopening it mounts it aga
   expect(reopened.host).not.toBe(host);
   expect(reopened.shadow.textContent).toContain("All channels");
 });
+
+test("a render of the application leaves the settings of the inspector alone", () => {
+  const { client } = createClient();
+  const application = () =>
+    createElement(
+      RealtimeProvider,
+      { client },
+      createElement(SimulcastDevtools, { initialIsOpen: true }),
+    );
+  const view = render(application());
+  const root = () =>
+    view.container.querySelector("[data-simulcast-devtools]")?.shadowRoot;
+  const pause = [...(root()?.querySelectorAll("button") ?? [])].find(
+    (button) =>
+      button.getAttribute("aria-label") === "Pause" ||
+      button.textContent === "Pause",
+  );
+  act(() => pause?.click());
+  expect(root()?.innerHTML).toContain("Resume");
+
+  view.rerender(application());
+
+  expect(root()?.innerHTML).toContain("Resume");
+});

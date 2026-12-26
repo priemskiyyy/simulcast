@@ -1,5 +1,5 @@
 import { useRealtimeClient } from "@priemskiyyy/simulcast-react";
-import { createElement, useEffect, useState } from "react";
+import { createElement, useCallback, useEffect, useState } from "react";
 import { getPluginPanel } from "src/utils/internal/getPluginPanel";
 import {
   SimulcastDevtools as Devtools,
@@ -50,14 +50,18 @@ export const SimulcastDevtools = ({
     devtools.setMaxEvents(maxEvents);
   }, [devtools, maxEvents]);
 
-  const handleHostRef = (element: HTMLDivElement | null) => {
-    if (element === null) {
-      return;
-    }
+  // React calls a new function again, which would mount the inspector anew on every render.
+  const handleHostRef = useCallback(
+    (element: HTMLDivElement | null) => {
+      if (element === null) {
+        return;
+      }
 
-    devtools.mount(element);
-    return devtools.unmount;
-  };
+      devtools.mount(element);
+      return devtools.unmount;
+    },
+    [devtools],
+  );
 
   return createElement("div", {
     ref: handleHostRef,
