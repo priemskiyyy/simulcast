@@ -761,3 +761,23 @@ test("a session that starts while the old one closes keeps its own connection st
   expect(client.native.get()).toBe(connections[1]);
   expect(client.connection.get()).toBe("connected");
 });
+
+test("a subscription that is closed while it opens is never exposed as native", () => {
+  const { adapter, connections } = createMockAdapter({
+    onSubscribe: ({ observer }) => observer.state("subscribing"),
+  });
+  const client = new RealtimeClient({ adapter });
+  const channel = client.channel("rooms:demo");
+  const disconnect = client.connect();
+
+  channel.status.subscribe(() => {
+    if (channel.status.get().state === "subscribing") {
+      disconnect();
+    }
+  });
+  channel.subscribe(vi.fn());
+
+  expect(connections[0]?.subscriptions[0]?.disposeCount).toBe(1);
+  expect(channel.status.get().state).toBe("detached");
+  expect(channel.native.get()).toBeNull();
+});

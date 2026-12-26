@@ -340,6 +340,12 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
         },
       });
       scope.addCleanup(subscription.dispose);
+
+      // It was closed while it opened.
+      if (!scope.isActive()) {
+        return;
+      }
+
       channel.native.set(subscription.native);
     });
   };
