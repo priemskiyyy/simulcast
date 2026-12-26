@@ -138,14 +138,14 @@ Use this for every protocol: `decode` must turn any frame into a publication or 
 
 Use this table before relying on a channel's status with this adapter.
 
-| State                   | When                                                                                                                   |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| connection `connecting` | a socket is opening, the first time or after a close                                                                   |
-| connection `connected`  | the socket fired `open`                                                                                                |
-| channel `subscribed`    | when demanded, if the `subscribe` frame was sent                                                                       |
-| channel `subscribed`    | on every `open`, for each demanded channel, whether or not a frame went out                                            |
-| channel `subscribing`   | demanded while the socket was not open, or while `subscribe` returned `null`; it turns `subscribed` on the next `open` |
-| `recovered`             | always `false`; refetch after every reconnect                                                                          |
+| State                   | When                                                                                                                                                              |
+| ----------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| connection `connecting` | a socket is opening, the first time or after a close                                                                                                              |
+| connection `connected`  | the socket fired `open`                                                                                                                                           |
+| channel `subscribed`    | when demanded, if the `subscribe` frame was sent                                                                                                                  |
+| channel `subscribed`    | on every `open`, for each demanded channel, whether or not a frame went out                                                                                       |
+| channel `subscribing`   | demanded while the socket was not open, or while `subscribe` returned `null`; it turns `subscribed` on the next `open`. After the last close it is `unsubscribed` |
+| `recovered`             | always `false`; refetch after every reconnect                                                                                                                     |
 
 - The protocol has no acknowledgement, so a server that rejects a subscription still leaves the channel `subscribed`.
 - To report a rejection, have the server close the socket with an application close code that your `reconnectDelay` recognizes.

@@ -132,6 +132,9 @@ Each message becomes a publication whose `event` is the message name and whose
 
 States: `disconnected` and `suspended` report `connecting`; `attaching` and
 `suspended` report `subscribing`; `detached` and `failed` report `unsubscribed`.
+A channel demanded while the connection is `suspended` attaches once it is back,
+unless its options say `attachOnSubscribe: false`. A denied channel is asked for
+again by the next consumer.
 
 ## Supabase Realtime
 
@@ -181,7 +184,8 @@ the first event argument in `data` and every argument in `native`.
 
 States: a channel is `subscribed` while the socket is connected and
 `subscribing` while Socket.IO reconnects. A disconnect Socket.IO will not retry
-reports `disconnected` and `unsubscribed`.
+reports `disconnected` and `unsubscribed`: a refused or kicked socket, a manager
+with `reconnection: false`, or used-up `reconnectionAttempts`.
 
 ## Phoenix Channels
 
@@ -268,7 +272,8 @@ reconnects after a close, resends every demanded `subscribe` frame, and routes
 decoded publications. `realtime.native.get()` exposes a handle with the current `socket` and a `send` method.
 
 States: `connecting` while reopening, with every channel `subscribing`; a
-`reconnectDelay` of `0` turns a close into `disconnected` and `unsubscribed`.
+`reconnectDelay` of `0` turns a close into `disconnected` and `unsubscribed`, also
+for channels demanded afterwards.
 
 ## Server-Sent Events
 
@@ -308,7 +313,8 @@ For PartyKit and Cloudflare's PartyServer: a channel is a room with its own
 `parse`.
 
 States: `subscribing` until the room socket opens or while `partysocket`
-reconnects, `subscribed` while open. The connection-level native value is `null`;
+reconnects, `subscribed` while open, `unsubscribed` once `maxRetries` is used up.
+The connection-level native value is `null`;
 the high-level client does not expose each room's PartySocket for publishing.
 
 ## BroadcastChannel
