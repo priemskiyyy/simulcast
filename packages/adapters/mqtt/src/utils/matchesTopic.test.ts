@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { matchesTopic } from "src/utils/matchesTopic";
+import { expect, test } from "vitest";
 
 test.each([
   ["rooms/one", "rooms/one", true],

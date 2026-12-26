@@ -1,5 +1,5 @@
-import { expect, test } from "vitest";
 import { captureError } from "src/utils/internal/captureError";
+import { expect, test } from "vitest";
 
 test("runs the operation synchronously and returns no errors on success", () => {
   let completed = false;

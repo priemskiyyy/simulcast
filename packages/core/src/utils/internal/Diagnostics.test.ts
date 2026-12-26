@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { Diagnostics } from "src/utils/internal/Diagnostics";
+import { expect, test, vi } from "vitest";
 
 const createDiagnostics = () =>
   new Diagnostics(() => ({

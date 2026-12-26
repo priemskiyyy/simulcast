@@ -1,7 +1,7 @@
-import type React from "react";
 import { ChatsCircle, Users } from "@phosphor-icons/react";
 import { formatRelativeTime } from "example-shared";
 import type { Message } from "example-shared";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";

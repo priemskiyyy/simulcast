@@ -1,4 +1,3 @@
-import type React from "react";
 import {
   alertResolutionSchema,
   alertSchema,
@@ -9,6 +8,7 @@ import {
   metricSchema,
   presenceSchema,
 } from "example-shared";
+import type React from "react";
 import { useReducer } from "react";
 import { AlertsPanel } from "src/components/Dashboard/AlertsPanel";
 import { DeploysPanel } from "src/components/Dashboard/DeploysPanel";

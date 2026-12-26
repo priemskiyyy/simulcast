@@ -1,5 +1,5 @@
-import { createSignal } from "solid-js";
 import type { RealtimeClient } from "@priemskiyyy/simulcast";
+import { createSignal } from "solid-js";
 import { EventLog } from "src/utils/EventLog";
 
 /** What every presentation renders from. The log belongs to the owner, so recorded events outlive a mount. */

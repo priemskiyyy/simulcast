@@ -113,7 +113,9 @@ describe.each(networkProviders)("$name network lifecycle", ({ create }) => {
     await expect.poll(() => room.status.get().state).toBe("subscribed");
     onTestFinished(
       room.status.subscribe(() => {
-        if (room.status.get().state === "subscribing") stop();
+        if (room.status.get().state === "subscribing") {
+          stop();
+        }
       }),
     );
     provider.drop();

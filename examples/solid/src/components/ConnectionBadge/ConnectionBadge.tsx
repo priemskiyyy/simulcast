@@ -1,9 +1,9 @@
-import type { Component } from "solid-js";
+import { useConnectionState } from "@priemskiyyy/simulcast-solid";
 import { formatConnectionState, getConnectionTone } from "example-shared";
 import { LoaderCircle, Plug, PlugZap } from "lucide-solid";
-import { useConnectionState } from "@priemskiyyy/simulcast-solid";
-import { match } from "ts-pattern";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
+import { match } from "ts-pattern";
 
 export const ConnectionBadge: Component = () => {
   const connection = useConnectionState();

@@ -1,9 +1,9 @@
-import type React from "react";
 import { CircleNotch, Plugs, PlugsConnected } from "@phosphor-icons/react";
-import { formatConnectionState, getConnectionTone } from "example-shared";
 import { useConnectionState } from "@priemskiyyy/simulcast-react";
-import { match } from "ts-pattern";
+import { formatConnectionState, getConnectionTone } from "example-shared";
+import type React from "react";
 import { Badge } from "src/components/Badge/Badge";
+import { match } from "ts-pattern";
 
 export const ConnectionBadge: React.FunctionComponent = () => {
   const connection = useConnectionState();

@@ -1,6 +1,6 @@
-import { beforeEach, expect, vi } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
 import { supabase } from "src/supabase";
+import { beforeEach, expect, vi } from "vitest";
 
 type Frame = [unknown, unknown, string, string, unknown];
 

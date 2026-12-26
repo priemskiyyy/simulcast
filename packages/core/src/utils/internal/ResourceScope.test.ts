@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { ResourceScope } from "src/utils/internal/ResourceScope";
+import { expect, test, vi } from "vitest";
 
 test("scope methods remain bound when passed as callbacks", () => {
   const { setup, addCleanup, adopt, dispose, isActive } = new ResourceScope();

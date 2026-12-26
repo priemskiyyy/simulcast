@@ -2,11 +2,11 @@ import type { AdapterConnection } from "src/types/AdapterConnection";
 import type { ConnectionState } from "src/types/ConnectionState";
 import type { ObservableValue } from "src/types/ObservableValue";
 import type { RealtimeAdapter } from "src/types/RealtimeAdapter";
-import { RealtimeChannels } from "src/utils/RealtimeChannels";
 import { Diagnostics } from "src/utils/internal/Diagnostics";
+import { notifyOnChange } from "src/utils/internal/notifyOnChange";
 import { ResourceScope } from "src/utils/internal/ResourceScope";
 import { ValueStore } from "src/utils/internal/ValueStore";
-import { notifyOnChange } from "src/utils/internal/notifyOnChange";
+import { RealtimeChannels } from "src/utils/RealtimeChannels";
 
 type Session<TNativeConnection, TNativePublication, TNativeSubscription> =
   | {

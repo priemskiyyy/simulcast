@@ -1,14 +1,14 @@
 import type { AdapterConnection } from "src/types/AdapterConnection";
 import type { ChannelStatus } from "src/types/ChannelStatus";
 import type { RealtimeChannel } from "src/types/RealtimeChannel";
-import type { RealtimePublication } from "src/types/RealtimePublication";
 import type { RealtimeSnapshot } from "src/types/RealtimeDiagnostics";
+import type { RealtimePublication } from "src/types/RealtimePublication";
 import { DETACHED_CHANNEL_STATUS } from "src/utils/constants/realtimeChannel";
+import { assertUnreachable } from "src/utils/internal/assertUnreachable";
 import type { Diagnostics } from "src/utils/internal/Diagnostics";
+import { invokeIsolated } from "src/utils/internal/invokeIsolated";
 import { ResourceScope } from "src/utils/internal/ResourceScope";
 import { ValueStore } from "src/utils/internal/ValueStore";
-import { assertUnreachable } from "src/utils/internal/assertUnreachable";
-import { invokeIsolated } from "src/utils/internal/invokeIsolated";
 
 type ChannelSession<TNativePublication, TNativeSubscription> = {
   id: number;

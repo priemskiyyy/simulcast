@@ -1,9 +1,9 @@
-import { onMounted, onWatcherCleanup, toValue, watch } from "vue";
-import type { MaybeRefOrGetter } from "vue";
 import { useRealtimeClient } from "src/composables/useRealtimeClient";
 import type { ChannelInput } from "src/types/ChannelInput";
 import type { PublicationHandler } from "src/types/PublicationHandler";
 import type { RegisteredPublication } from "src/types/Register";
+import type { MaybeRefOrGetter } from "vue";
+import { onMounted, onWatcherCleanup, toValue, watch } from "vue";
 
 export type UseChannelOptions<TData = unknown> = {
   /** Whether this listener is active. Defaults to true. */

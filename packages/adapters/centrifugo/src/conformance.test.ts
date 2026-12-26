@@ -1,7 +1,7 @@
-import { Centrifuge, State } from "centrifuge";
-import { beforeEach, vi } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
+import { Centrifuge, State } from "centrifuge";
 import { centrifugo } from "src/centrifugo";
+import { beforeEach, vi } from "vitest";
 
 beforeEach(() => {
   vi.spyOn(Centrifuge.prototype, "connect").mockImplementation(function (

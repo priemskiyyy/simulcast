@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { createChannelEventMatcher } from "src/utils/createChannelEventMatcher";
+import { expect, test, vi } from "vitest";
 
 type Events = {
   "message.created": { channel: `rooms:${string}`; payload: string };

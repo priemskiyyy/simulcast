@@ -1,8 +1,8 @@
-import type React from "react";
 import { cva } from "class-variance-authority";
 import clsx from "clsx";
 import type { ApplicationState, RealtimeSource } from "example-shared";
 import { Planet } from "phosphor-react-native";
+import type React from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { ConnectionBadge } from "src/components/ConnectionBadge/ConnectionBadge";
 import { useScheme } from "src/hooks/useScheme";

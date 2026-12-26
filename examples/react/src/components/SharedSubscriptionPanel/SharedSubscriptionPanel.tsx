@@ -1,12 +1,12 @@
-import type React from "react";
 import { Broadcast, MinusCircle, PlusCircle } from "@phosphor-icons/react";
-import { messageSchema } from "example-shared";
-import { simulationButtonStyles } from "example-shared/styles/simulationButtonStyles";
-import { useState, useSyncExternalStore } from "react";
 import {
   useChannelStatus,
   useRealtimeClient,
 } from "@priemskiyyy/simulcast-react";
+import { messageSchema } from "example-shared";
+import { simulationButtonStyles } from "example-shared/styles/simulationButtonStyles";
+import type React from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Badge } from "src/components/Badge/Badge";
 import { Panel } from "src/components/Panel/Panel";
 import { useMessageCreated } from "src/hooks/generated/useMessageCreated";

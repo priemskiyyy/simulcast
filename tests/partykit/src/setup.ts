@@ -52,7 +52,9 @@ export default async function setup(project: TestProject) {
     });
   });
   const signalGroup = (signal: NodeJS.Signals | 0) => {
-    if (server.pid === undefined) return false;
+    if (server.pid === undefined) {
+      return false;
+    }
     try {
       process.kill(-server.pid, signal);
       return true;
@@ -62,36 +64,46 @@ export default async function setup(project: TestProject) {
         error !== null &&
         "code" in error &&
         error.code === "ESRCH"
-      )
+      ) {
         return false;
+      }
       throw error;
     }
   };
   const stop = async () => {
     // pnpm can exit before its workerd child, so clean the whole process group.
-    if (!signalGroup("SIGTERM")) return;
+    if (!signalGroup("SIGTERM")) {
+      return;
+    }
     const deadline = Date.now() + 3_000;
-    while (signalGroup(0) && Date.now() < deadline) await setTimeout(50);
+    while (signalGroup(0) && Date.now() < deadline) {
+      await setTimeout(50);
+    }
     signalGroup("SIGKILL");
     await stopped;
   };
   try {
     const deadline = Date.now() + 60_000;
     while (true) {
-      if (spawnError !== undefined)
+      if (spawnError !== undefined) {
         throw new Error(`PartyKit failed to start: ${output}`, {
           cause: spawnError,
         });
-      if (server.exitCode !== null || server.signalCode !== null)
+      }
+      if (server.exitCode !== null || server.signalCode !== null) {
         throw new Error(`PartyKit exited: ${output}`);
+      }
       const ready = await fetch(`http://${host}/parties/main/health`, {
         signal: AbortSignal.timeout(1_000),
       })
         .then((response) => response.ok)
         .catch(() => false);
-      if (ready) break;
-      if (Date.now() > deadline)
+      if (ready) {
+        break;
+      }
+      if (Date.now() > deadline) {
         throw new Error(`PartyKit did not start: ${output}`);
+      }
       await setTimeout(100);
     }
     project.provide("partykitHost", host);

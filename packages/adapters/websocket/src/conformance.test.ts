@@ -1,6 +1,6 @@
-import { beforeEach } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
 import { websocket } from "src/websocket";
+import { beforeEach } from "vitest";
 
 class FakeWebSocket extends EventTarget {
   static instances: FakeWebSocket[] = [];

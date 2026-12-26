@@ -1,7 +1,7 @@
-import { Realtime } from "ably";
-import { beforeEach, vi } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
+import { Realtime } from "ably";
 import { ably } from "src/ably";
+import { beforeEach, vi } from "vitest";
 
 beforeEach(() => {
   vi.spyOn(Realtime.prototype, "connect").mockImplementation(() => {});

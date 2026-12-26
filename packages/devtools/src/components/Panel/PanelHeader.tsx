@@ -1,5 +1,5 @@
-import type { ParentProps } from "solid-js";
 import type { RealtimeSnapshot } from "@priemskiyyy/simulcast";
+import type { ParentProps } from "solid-js";
 import { SimulcastIcon } from "src/components/SimulcastIcon";
 
 type PanelHeaderProps = ParentProps<{ snapshot: RealtimeSnapshot }>;

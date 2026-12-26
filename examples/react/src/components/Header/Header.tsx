@@ -1,8 +1,8 @@
-import type React from "react";
-import { sessionButtonStyles } from "example-shared/styles/sessionButtonStyles";
 import { Planet } from "@phosphor-icons/react";
 import clsx from "clsx";
 import type { ApplicationState, RealtimeSource } from "example-shared";
+import { sessionButtonStyles } from "example-shared/styles/sessionButtonStyles";
+import type React from "react";
 import { ConnectionBadge } from "src/components/ConnectionBadge/ConnectionBadge";
 import { SourceSwitch } from "src/components/Header/SourceSwitch";
 

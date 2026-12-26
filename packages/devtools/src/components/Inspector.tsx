@@ -1,5 +1,5 @@
-import type { ParentProps } from "solid-js";
 import type { RealtimeSnapshot } from "@priemskiyyy/simulcast";
+import type { ParentProps } from "solid-js";
 import { ChannelList } from "src/components/Channels/ChannelList";
 import { PanelHeader } from "src/components/Panel/PanelHeader";
 import { Timeline } from "src/components/Timeline/Timeline";

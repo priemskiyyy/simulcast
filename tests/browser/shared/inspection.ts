@@ -4,7 +4,7 @@ import type { Subscription, SubscriptionEvents } from "centrifuge";
 const sockets = new Set<WebSocket>();
 const clients = new Set<Centrifuge>();
 const subscriptions = new Set<Subscription>();
-const subscriptionEvents: Array<keyof SubscriptionEvents> = [
+const subscriptionEvents: (keyof SubscriptionEvents)[] = [
   "state",
   "error",
   "publication",

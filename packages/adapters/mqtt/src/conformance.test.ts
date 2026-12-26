@@ -1,7 +1,7 @@
-import { MqttClient } from "mqtt";
-import { beforeEach, vi } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
+import { MqttClient } from "mqtt";
 import { mqtt } from "src/mqtt";
+import { beforeEach, vi } from "vitest";
 
 beforeEach(() => {
   vi.spyOn(MqttClient.prototype, "connect").mockImplementation(function (

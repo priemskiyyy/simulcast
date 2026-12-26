@@ -1,4 +1,3 @@
-import { toValue } from "vue";
 import { createChannelEventMatcher } from "@priemskiyyy/simulcast";
 import type {
   ChannelEventConfiguration,
@@ -8,6 +7,7 @@ import { useChannel } from "src/composables/useChannel";
 import type { UseChannelOptions } from "src/composables/useChannel";
 import type { ChannelInput } from "src/types/ChannelInput";
 import type { PublicationHandler } from "src/types/PublicationHandler";
+import { toValue } from "vue";
 
 /**
  * Creates a `useChannelEvent` composable typed by your event map. Providers with

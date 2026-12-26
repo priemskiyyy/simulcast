@@ -219,7 +219,9 @@ describe.each(providers)("$name local server", ({ create, deniedError }) => {
     await expect.poll(() => room.status.get().state).toBe("subscribed");
     onTestFinished(
       room.status.subscribe(() => {
-        if (room.status.get().state === "subscribing") stop();
+        if (room.status.get().state === "subscribing") {
+          stop();
+        }
       }),
     );
     await fixture.drop();

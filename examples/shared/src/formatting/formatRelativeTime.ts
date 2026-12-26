@@ -2,11 +2,11 @@ const UNITS = [
   { limit: 60, divisor: 1, unit: "second" },
   { limit: 3_600, divisor: 60, unit: "minute" },
   { limit: 86_400, divisor: 3_600, unit: "hour" },
-] as const satisfies ReadonlyArray<{
+] as const satisfies readonly {
   limit: number;
   divisor: number;
   unit: Intl.RelativeTimeFormatUnit;
-}>;
+}[];
 const formatter = new Intl.RelativeTimeFormat("en", { numeric: "auto" });
 
 /** "just now", "3 minutes ago", and so on; anything older than a day falls back to days. */

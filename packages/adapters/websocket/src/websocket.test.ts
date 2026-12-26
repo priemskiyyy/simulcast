@@ -1,6 +1,6 @@
-import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import type { WebSocketFrame } from "src/types/WebSocketProtocol";
 import { websocket } from "src/websocket";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 class FakeWebSocket extends EventTarget {
   static instances: FakeWebSocket[] = [];
@@ -240,7 +240,9 @@ test("disposing inside a reconnect notification cancels the scheduled socket", (
     observer: {
       ...subscriptionObserver(),
       state: (state) => {
-        if (state === "subscribing") connection.dispose();
+        if (state === "subscribing") {
+          connection.dispose();
+        }
       },
     },
   });

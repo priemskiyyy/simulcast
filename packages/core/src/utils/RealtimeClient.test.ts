@@ -1,10 +1,10 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type {
   MockAdapterOptions,
   MockConnection,
 } from "src/mock/createMockAdapter";
 import { RealtimeClient } from "src/utils/RealtimeClient";
+import { expect, test, vi } from "vitest";
 
 const createClient = (options?: MockAdapterOptions) => {
   const { adapter, connections } = createMockAdapter(options);
@@ -478,7 +478,7 @@ test("a status observer can resubscribe immediately after the previous subscript
   const connection = connectionAt(connections, 0);
   const first = channel.subscribe(() => {});
   const previous = subscriptionFor(connection, "rooms:one");
-  const cleanups: Array<() => void> = [];
+  const cleanups: (() => void)[] = [];
   const stopObserving = channel.status.subscribe(() => {
     if (channel.status.get().state !== "detached") {
       return;
@@ -692,7 +692,7 @@ test("a channel exposes the adapter's subscription without demanding one", () =>
   const mock = createMockAdapter();
   const client = new RealtimeClient({ adapter: mock.adapter });
   const channel = client.channel("rooms:one");
-  const seen: Array<unknown> = [];
+  const seen: unknown[] = [];
   const stop = channel.native.subscribe(() => seen.push(channel.native.get()));
 
   // Observing is passive: no session, no subscription, no demand.

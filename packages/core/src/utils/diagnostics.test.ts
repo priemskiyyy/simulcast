@@ -1,7 +1,7 @@
-import { expect, test, vi } from "vitest";
-import type { RealtimeDiagnosticEvent } from "src/types/RealtimeDiagnostics";
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import type { RealtimeDiagnosticEvent } from "src/types/RealtimeDiagnostics";
 import { RealtimeClient } from "src/utils/RealtimeClient";
+import { expect, test, vi } from "vitest";
 
 const createClient = () => {
   const { adapter, connections } = createMockAdapter();

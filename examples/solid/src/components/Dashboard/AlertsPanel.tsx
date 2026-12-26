@@ -1,17 +1,17 @@
-import type { Component } from "solid-js";
-import { Info, Siren, TriangleAlert, Bell, ShieldCheck } from "lucide-solid";
-import { createMemo, For, Show } from "solid-js";
 import {
   formatRelativeTime,
   formatSeverity,
   getSeverityTone,
 } from "example-shared";
 import type { Alert } from "example-shared";
-import { match } from "ts-pattern";
+import { Info, Siren, TriangleAlert, Bell, ShieldCheck } from "lucide-solid";
+import { createMemo, For, Show } from "solid-js";
+import type { Component } from "solid-js";
 import { Badge } from "src/components/Badge/Badge";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 import { useNow } from "src/primitives/useNow";
+import { match } from "ts-pattern";
 
 type AlertRowProps = { alert: Alert; now: number };
 const AlertRow: Component<AlertRowProps> = (props) => {

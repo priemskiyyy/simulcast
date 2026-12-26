@@ -145,7 +145,7 @@ for (const file of files) {
 
   for (const [index, line] of lines.entries()) {
     if (open === null) {
-      const fence = /^```(tsx?)(?: +(?:\[([^\]]+)\] *)?(.*))?$/.exec(line);
+      const fence = /^```(tsx?)(?: +(?:\[([^\]]+)\] *)?(\S.*)?)?$/.exec(line);
 
       if (fence === null) {
         continue;
@@ -280,7 +280,7 @@ host.getSourceFile = (fileName, ...rest) => {
 
 rmSync(output, { recursive: true, force: true });
 
-const slug = (text) => text.replace(/[^a-zA-Z0-9]+/g, "_");
+const slug = (text) => text.replace(/[^a-z0-9]+/gi, "_");
 const failures = [];
 let previous;
 

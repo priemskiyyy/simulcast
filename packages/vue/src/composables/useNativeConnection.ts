@@ -1,7 +1,7 @@
-import type { ShallowRef } from "vue";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useRealtimeClient } from "src/composables/useRealtimeClient";
 import type { RegisteredNativeConnection } from "src/types/Register";
+import type { ShallowRef } from "vue";
 
 /**
  * The adapter's native client as a readonly ref, following session

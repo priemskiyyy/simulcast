@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { broadcastChannel } from "src/broadcastChannel";
+import { expect, test, vi } from "vitest";
 
 const connectionObserver = () => ({ state: vi.fn(), error: vi.fn() });
 const subscriptionObserver = () => ({

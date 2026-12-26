@@ -1,5 +1,4 @@
 import { createEffect, createMemo, createSignal, untrack } from "solid-js";
-import { z } from "zod";
 import { Launcher } from "src/components/Launcher";
 import { DevtoolsPanel } from "src/components/Panel/DevtoolsPanel";
 import { useRecording } from "src/hooks/useRecording";
@@ -10,6 +9,7 @@ import type { RecordingSource } from "src/types/RecordingSource";
 import { assertUnreachable } from "src/utils/assertUnreachable";
 import { devtoolsReducer, initialDevtoolsState } from "src/utils/devtoolsState";
 import type { DevtoolsAction } from "src/utils/devtoolsState";
+import { z } from "zod";
 
 const DEFAULT_SIZE = { bottom: 420, right: 520 } satisfies Record<
   PanelPosition,

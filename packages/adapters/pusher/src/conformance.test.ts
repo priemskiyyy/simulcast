@@ -1,7 +1,7 @@
-import Pusher from "pusher-js";
-import { beforeEach, vi } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
+import Pusher from "pusher-js";
 import { pusher } from "src/pusher";
+import { beforeEach, vi } from "vitest";
 
 beforeEach(() => {
   vi.spyOn(Pusher.prototype, "connect").mockImplementation(function (

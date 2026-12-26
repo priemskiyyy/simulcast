@@ -1,10 +1,10 @@
-import { cleanup, render } from "@solidjs/testing-library";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-solid";
+import { cleanup, render } from "@solidjs/testing-library";
 import { createComponent } from "solid-js";
-import { afterEach, expect, test } from "vitest";
 import { SimulcastDevtools } from "src/solid";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

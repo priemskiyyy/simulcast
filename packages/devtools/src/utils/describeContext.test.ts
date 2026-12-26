@@ -1,6 +1,6 @@
 import type { RealtimeDiagnosticEvent } from "@priemskiyyy/simulcast";
-import { expect, test, vi } from "vitest";
 import { describeContext } from "src/utils/describeContext";
+import { expect, test, vi } from "vitest";
 
 const event = (
   context: unknown,

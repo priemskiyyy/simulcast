@@ -1,6 +1,6 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import { createRealtimeAdapter } from "src/utils/createRealtimeAdapter";
+import { expect, test, vi } from "vitest";
 
 const observer = () => ({
   state: vi.fn(),
@@ -107,12 +107,16 @@ test.each(
           native: channel,
           dispose() {
             cleaned.push(this.native);
-            if (errors.has(this.native)) throw errors.get(this.native);
+            if (errors.has(this.native)) {
+              throw errors.get(this.native);
+            }
           },
         }),
         dispose() {
           cleaned.push(this.native);
-          if (errors.has(this.native)) throw errors.get(this.native);
+          if (errors.has(this.native)) {
+            throw errors.get(this.native);
+          }
         },
       }),
     }).connect(observer());
@@ -132,12 +136,15 @@ test.each(
       expect(failure).toBe(errors.get("first"));
     } else {
       expect(failure).toBeInstanceOf(AggregateError);
-      if (!(failure instanceof AggregateError))
+      if (!(failure instanceof AggregateError)) {
         throw new Error("Expected cleanup failures");
+      }
       expect(failure.errors).toEqual([...errors.values()]);
     }
     expect(() => connection.dispose()).not.toThrow();
-    for (const subscription of subscriptions) subscription.dispose();
+    for (const subscription of subscriptions) {
+      subscription.dispose();
+    }
     expect(cleaned).toEqual(["first", "second", "connection"]);
   },
 );

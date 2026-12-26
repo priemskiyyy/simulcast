@@ -1,6 +1,6 @@
+import type { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createComponent } from "solid-js";
 import { render } from "solid-js/web";
-import type { RealtimeClient } from "@priemskiyyy/simulcast";
 import { Devtools } from "src/components/Devtools";
 import { createRecordingSource } from "src/utils/createRecordingSource";
 

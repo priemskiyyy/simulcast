@@ -1,8 +1,8 @@
-import type React from "react";
-import { deployProgressStyles } from "example-shared/styles/deployProgressStyles";
 import { RocketLaunch } from "@phosphor-icons/react";
 import { DEPLOY_STAGES, formatStage, getStageIndex } from "example-shared";
 import type { Deploy } from "example-shared";
+import { deployProgressStyles } from "example-shared/styles/deployProgressStyles";
+import type React from "react";
 import { EmptyState } from "src/components/EmptyState/EmptyState";
 import { Panel } from "src/components/Panel/Panel";
 
@@ -56,6 +56,7 @@ const DeployPipeline: React.FunctionComponent<DeployPipelineProps> = ({
         {DEPLOY_STAGES.map((stage, index) => {
           const isCurrent = index === currentIndex;
           const isDone = index < currentIndex || deploy.stage === "LIVE";
+          const percent = isCurrent ? deploy.percent : 0;
 
           return (
             <li key={stage} aria-current={isCurrent ? "step" : undefined}>
@@ -63,7 +64,7 @@ const DeployPipeline: React.FunctionComponent<DeployPipelineProps> = ({
                 <div
                   className={deployProgressStyles({ done: isDone })}
                   style={{
-                    width: `${isDone ? 100 : isCurrent ? deploy.percent : 0}%`,
+                    width: `${isDone ? 100 : percent}%`,
                   }}
                 />
               </div>

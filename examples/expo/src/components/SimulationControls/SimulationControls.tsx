@@ -1,4 +1,3 @@
-import type React from "react";
 import { createSimulation } from "example-shared";
 import type { Publication } from "example-shared";
 import {
@@ -11,6 +10,7 @@ import {
   RocketLaunch,
 } from "phosphor-react-native";
 import type { Icon } from "phosphor-react-native";
+import type React from "react";
 import { useEffect, useState } from "react";
 import { Pressable, Text, View } from "react-native";
 import { useAppActive } from "src/hooks/useAppActive";

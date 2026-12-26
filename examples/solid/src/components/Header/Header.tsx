@@ -1,12 +1,11 @@
-import type { Component } from "solid-js";
-import { sessionButtonStyles } from "example-shared/styles/sessionButtonStyles";
 import clsx from "clsx";
-import type { RealtimeSource } from "example-shared";
+import type { RealtimeSource, ApplicationState } from "example-shared";
+import { sessionButtonStyles } from "example-shared/styles/sessionButtonStyles";
 import { Orbit } from "lucide-solid";
+import type { Component } from "solid-js";
 import { Show } from "solid-js";
 import { ConnectionBadge } from "src/components/ConnectionBadge/ConnectionBadge";
 import { SourceSwitch } from "src/components/Header/SourceSwitch";
-import type { ApplicationState } from "example-shared";
 
 type HeaderProps = {
   state: ApplicationState;

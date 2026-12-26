@@ -1,8 +1,8 @@
-import { expect, test, vi } from "vitest";
 import { reportUnhandledError } from "src/utils/internal/reportUnhandledError";
+import { expect, test, vi } from "vitest";
 
 test("reports the original failure in a microtask outside the caller's stack", () => {
-  const scheduled: Array<() => void> = [];
+  const scheduled: (() => void)[] = [];
   vi.spyOn(globalThis, "queueMicrotask").mockImplementation((callback) => {
     scheduled.push(callback);
   });

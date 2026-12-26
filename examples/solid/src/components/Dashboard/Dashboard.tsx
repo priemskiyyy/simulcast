@@ -1,4 +1,3 @@
-import type { Component } from "solid-js";
 import {
   alertResolutionSchema,
   alertSchema,
@@ -10,6 +9,7 @@ import {
   presenceSchema,
 } from "example-shared";
 import type { DashboardAction } from "example-shared";
+import type { Component } from "solid-js";
 import { createSignal } from "solid-js";
 import { AlertsPanel } from "src/components/Dashboard/AlertsPanel";
 import { DeploysPanel } from "src/components/Dashboard/DeploysPanel";

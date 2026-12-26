@@ -1,8 +1,8 @@
 import path from "node:path";
-import ts from "typescript";
+import { CodegenFailure } from "src/errors/CodegenFailure";
 import type { CodegenConfiguration } from "src/types/CodegenConfiguration";
 import { getImportSpecifier } from "src/utils/getImportSpecifier";
-import { CodegenFailure } from "src/errors/CodegenFailure";
+import ts from "typescript";
 
 export const createEventMapSource = (configuration: CodegenConfiguration) => {
   const extension = path

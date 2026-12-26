@@ -1,5 +1,5 @@
-import { mount } from "svelte";
 import Application from "src/Application.svelte";
+import { mount } from "svelte";
 import "src/styles.css";
 
 const root = document.getElementById("root");

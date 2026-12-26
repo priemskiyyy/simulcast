@@ -90,8 +90,9 @@ test("Ably closes while authentication is pending and ignores a late HTTP respon
   stop();
   await expect.poll(() => native?.connection.state).toBe("closed");
   const eventCount = provider.events.length;
-  if (pending === undefined)
+  if (pending === undefined) {
     throw new Error("Expected a pending authorization request");
+  }
   pending.writeHead(403).end("Denied after disposal");
   await setTimeout(150);
   expect(provider.events).toHaveLength(eventCount);
@@ -108,7 +109,9 @@ test("Ably authentication failure can synchronously dispose the session without 
   onTestFinished(stop);
   onTestFinished(
     provider.client.diagnostics.events.subscribe((event) => {
-      if (event.source === "connection" && event.type === "error") stop();
+      if (event.source === "connection" && event.type === "error") {
+        stop();
+      }
     }),
   );
   await expect.poll(() => provider.client.native.get()).toBeNull();

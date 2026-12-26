@@ -1,13 +1,13 @@
+import { RealtimeClient, createRealtimeAdapter } from "@priemskiyyy/simulcast";
+import type { RealtimeChannel } from "@priemskiyyy/simulcast";
 import { Centrifuge, State, Subscription, SubscriptionState } from "centrifuge";
 import type {
   PublicationContext,
   SubscribedContext,
   SubscriptionErrorContext,
 } from "centrifuge";
-import { RealtimeClient, createRealtimeAdapter } from "@priemskiyyy/simulcast";
-import type { RealtimeChannel } from "@priemskiyyy/simulcast";
-import { beforeEach, expect, expectTypeOf, test, vi } from "vitest";
 import { centrifugo } from "src/centrifugo";
+import { beforeEach, expect, expectTypeOf, test, vi } from "vitest";
 
 const transport = "ws://localhost:8000/connection/websocket";
 

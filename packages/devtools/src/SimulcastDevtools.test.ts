@@ -1,9 +1,9 @@
-import { fireEvent, within } from "@testing-library/dom";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import type { MockConnection } from "@priemskiyyy/simulcast/mock";
-import { afterEach, expect, test } from "vitest";
+import { fireEvent, within } from "@testing-library/dom";
 import { SimulcastDevtools } from "src/SimulcastDevtools";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   document.body.replaceChildren();

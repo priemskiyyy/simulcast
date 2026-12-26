@@ -1,8 +1,8 @@
-import { cleanup, render } from "@testing-library/svelte";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
-import { afterEach, expect, test } from "vitest";
+import { cleanup, render } from "@testing-library/svelte";
 import Fixture from "src/svelte.fixture.svelte";
+import { afterEach, expect, test } from "vitest";
 
 afterEach(() => {
   cleanup();

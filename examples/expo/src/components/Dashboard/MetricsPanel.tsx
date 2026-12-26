@@ -1,10 +1,17 @@
-import type React from "react";
-import { useMemo } from "react";
+import { cva } from "class-variance-authority";
+import clsx from "clsx";
 import type {
   MetricName,
   DashboardState,
   MetricReading,
   Tone,
+} from "example-shared";
+import {
+  METRIC_NAMES,
+  formatMetricName,
+  formatMetricValue,
+  getMetricTone,
+  getMetricTrend,
 } from "example-shared";
 import {
   Bug,
@@ -16,21 +23,14 @@ import {
   Minus,
 } from "phosphor-react-native";
 import type { Icon } from "phosphor-react-native";
-import {
-  METRIC_NAMES,
-  formatMetricName,
-  formatMetricValue,
-  getMetricTone,
-  getMetricTrend,
-} from "example-shared";
+import type React from "react";
+import { useMemo } from "react";
 import { Text, View } from "react-native";
-import { match } from "ts-pattern";
 import { Panel } from "src/components/Panel/Panel";
 import { useScheme } from "src/hooks/useScheme";
-import { toneContainerStyles } from "src/utils/toneContainerStyles";
-import { cva } from "class-variance-authority";
-import clsx from "clsx";
 import { getToneColor } from "src/utils/getToneColor";
+import { toneContainerStyles } from "src/utils/toneContainerStyles";
+import { match } from "ts-pattern";
 
 const metricCardStyles = cva("min-w-0 flex-1 rounded-xl border p-3", {
   variants: {

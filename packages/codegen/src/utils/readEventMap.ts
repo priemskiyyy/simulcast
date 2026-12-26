@@ -1,5 +1,5 @@
-import ts from "typescript";
 import { CodegenFailure } from "src/errors/CodegenFailure";
+import ts from "typescript";
 
 const readEventName = (
   checker: ts.TypeChecker,

@@ -1,7 +1,7 @@
-import { Socket } from "socket.io-client";
-import { beforeEach, vi } from "vitest";
 import { testRealtimeAdapter } from "@priemskiyyy/simulcast/testing";
+import { Socket } from "socket.io-client";
 import { socketio } from "src/socketio";
+import { beforeEach, vi } from "vitest";
 
 const fire = (socket: Socket, event: string, ...args: unknown[]) => {
   for (const listener of socket.listeners(event)) {

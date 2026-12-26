@@ -1,9 +1,9 @@
-import { MqttClient } from "mqtt";
-import type { IPublishPacket, ISubscriptionGrant } from "mqtt";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import type { RealtimeChannel } from "@priemskiyyy/simulcast";
-import { beforeEach, expect, expectTypeOf, test, vi } from "vitest";
+import { MqttClient } from "mqtt";
+import type { IPublishPacket, ISubscriptionGrant } from "mqtt";
 import { mqtt } from "src/mqtt";
+import { beforeEach, expect, expectTypeOf, test, vi } from "vitest";
 
 const configuration = { url: "mqtt://localhost:1" };
 
@@ -233,8 +233,9 @@ test.each(["rejected grant", "callback error"])(
       grantSubscription(client, 128);
     } else {
       const callback = subscribe.mock.calls.at(-1)?.[2];
-      if (callback === undefined)
+      if (callback === undefined) {
         throw new Error("Expected a subscription callback");
+      }
       callback(new Error("subscription failed"));
     }
     client.emit("close");

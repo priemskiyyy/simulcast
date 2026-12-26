@@ -1,13 +1,11 @@
-import { act, cleanup, render } from "@testing-library/react";
-import { Fragment, StrictMode, createElement } from "react";
-import { renderToString } from "react-dom/server";
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import { RealtimeProvider } from "@priemskiyyy/simulcast-react";
 import { TanStackDevtools } from "@tanstack/react-devtools";
 import type { TanStackDevtoolsReactPlugin } from "@tanstack/react-devtools";
-import { afterEach, expect, test, vi } from "vitest";
-import type { DevtoolsTheme } from "@priemskiyyy/simulcast-devtools";
+import { act, cleanup, render } from "@testing-library/react";
+import { Fragment, StrictMode, createElement } from "react";
+import { renderToString } from "react-dom/server";
 import {
   SimulcastDevtools,
   SimulcastDevtoolsPanel,
@@ -19,6 +17,8 @@ import {
   stubResizeObserver,
   waitForPluginPane,
 } from "src/testing/fixtures";
+import { afterEach, expect, test, vi } from "vitest";
+import type { DevtoolsTheme } from "@priemskiyyy/simulcast-devtools";
 
 afterEach(() => {
   cleanup();

@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
+import { RealtimeClient } from "@priemskiyyy/simulcast";
+import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
 import { act } from "@testing-library/react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
-import { RealtimeClient } from "@priemskiyyy/simulcast";
-import { createMockAdapter } from "@priemskiyyy/simulcast/mock";
-import { expect, test, vi } from "vitest";
 import { RealtimeProvider } from "src/context/RealtimeProvider";
 import { useChannel } from "src/hooks/useChannel";
 import { useChannelStatus } from "src/hooks/useChannelStatus";
 import { useConnectionState } from "src/hooks/useConnectionState";
+import { expect, test, vi } from "vitest";
 
 test("SSR is inert and hydrates from the same snapshots before connecting", async () => {
   const { adapter, connections } = createMockAdapter({

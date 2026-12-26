@@ -14,6 +14,7 @@ Use Node 22.18 or newer and the pnpm version in `package.json`. Run `pnpm instal
 - `tests/providers`: local transport tests for Socket.IO, MQTT, WebSocket, SSE, and BroadcastChannel, plus Ably authentication failure tests.
 - `tests/partykit`, `tests/pusher`, `tests/services`: official local PartyKit, Pusher-compatible Soketi, Phoenix, and Supabase fixtures.
 - `scripts`: the gates. Each was tried on something deliberately broken, so keep that habit when changing one. `pnpm test:lint` writes a wrong line for each ESLint rule and expects the rule to say so. `pnpm test:any` fails on an `any` that TypeScript inferred and nobody wrote. `pnpm test:package` compiles and runs the packed packages in an application of their own, on TypeScript 5.8, 6 and 7.
+- `scripts/lint-canon.mjs`: the owner's own ESLint rules, from a private package. `ASSAY_CANON=<checkout> pnpm lint:canon` needs a built checkout of it, so neither `pnpm check` nor CI runs it. A rule that does not fit here is switched off in that file, with its reason. Its `--fix` changes layout only.
 - `tools/typescript-7`: TypeScript 7, beside the TypeScript 6 of the workspace. `pnpm lint:typescript` runs both, except for the Vue, Svelte and Expo examples, whose checkers run on one.
 - `tests/browser`: a browser fixture backed by a real Centrifugo container.
 

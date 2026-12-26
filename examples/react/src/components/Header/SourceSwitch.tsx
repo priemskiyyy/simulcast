@@ -1,7 +1,7 @@
-import type React from "react";
-import { sourceButtonStyles } from "example-shared/styles/sourceButtonStyles";
 import { Broadcast, Cpu } from "@phosphor-icons/react";
 import type { RealtimeSource } from "example-shared";
+import { sourceButtonStyles } from "example-shared/styles/sourceButtonStyles";
+import type React from "react";
 
 type SourceSwitchProps = {
   value: RealtimeSource["type"];

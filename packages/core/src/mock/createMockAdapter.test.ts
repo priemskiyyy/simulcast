@@ -1,5 +1,5 @@
-import { expect, test, vi } from "vitest";
 import { createMockAdapter } from "src/mock/createMockAdapter";
+import { expect, test, vi } from "vitest";
 
 const observer = () => ({
   state: vi.fn(),

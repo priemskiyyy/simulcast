@@ -1,9 +1,9 @@
 import path from "node:path";
 import { Either, ParseResult, Schema } from "effect";
-import ts from "typescript";
 import { CodegenFailure } from "src/errors/CodegenFailure";
 import { CodegenConfigurationSchema } from "src/schemas/CodegenConfigurationSchema";
 import type { CodegenConfiguration } from "src/types/CodegenConfiguration";
+import ts from "typescript";
 
 const decodeConfiguration = Schema.decodeUnknownEither(
   CodegenConfigurationSchema,

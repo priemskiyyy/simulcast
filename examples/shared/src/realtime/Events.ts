@@ -1,5 +1,5 @@
-import type { Alert } from "../schemas/alertSchema";
 import type { AlertResolution } from "../schemas/alertResolutionSchema";
+import type { Alert } from "../schemas/alertSchema";
 import type { Deploy } from "../schemas/deploySchema";
 import type { Message } from "../schemas/messageSchema";
 import type { Metric } from "../schemas/metricSchema";
