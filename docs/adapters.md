@@ -133,8 +133,8 @@ Each message becomes a publication whose `event` is the message name and whose
 States: `disconnected` and `suspended` report `connecting`; `attaching` and
 `suspended` report `subscribing`; `detached` and `failed` report `unsubscribed`.
 A channel demanded while the connection is `suspended` attaches once it is back,
-unless its options say `attachOnSubscribe: false`. A denied channel is asked for
-again by the next consumer.
+and a denied channel is asked for again by the next consumer. With
+`attachOnSubscribe: false` neither happens: the channel waits until you attach it.
 
 ## Supabase Realtime
 

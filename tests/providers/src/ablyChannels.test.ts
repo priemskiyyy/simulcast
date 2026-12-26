@@ -78,6 +78,35 @@ test("Ably: a denied channel can be subscribed again, and says so when it is den
   expect(room.status.get().error).toBeNull();
 });
 
+test("Ably: a denied channel that must not attach on its own waits for the application", async () => {
+  const provider = await ablyFixture({
+    getChannelOptions: () => ({ attachOnSubscribe: false }),
+  });
+  const room = provider.client.channel("room");
+  onTestFinished(provider.client.connect());
+  await expect.poll(() => provider.client.connection.get()).toBe("connected");
+  provider.allow(false);
+  const leave = room.subscribe(vi.fn());
+  await expect(room.native.get()?.attach()).rejects.toMatchObject({
+    code: 40_160,
+  });
+  leave();
+
+  provider.allow(true);
+  const handleMessage = vi.fn();
+  onTestFinished(room.subscribe(({ data }) => handleMessage(data)));
+  onTestFinished(provider.client.channel("other").subscribe(vi.fn()));
+  // The answer for another channel comes after anything that was sent for this one.
+  await provider.client.channel("other").native.get()?.attach();
+  expect(provider.attached).toEqual(["other"]);
+  expect(room.status.get().state).toBe("unsubscribed");
+
+  await room.native.get()?.attach();
+  await expect.poll(() => handleMessage.mock.calls).toEqual([["room"]]);
+  expect(room.status.get().state).toBe("subscribed");
+  expect(provider.attached).toEqual(["other", "room"]);
+});
+
 test("Ably: a channel demanded after the connection failed is unsubscribed", async () => {
   const client = new RealtimeClient({
     adapter: ably({

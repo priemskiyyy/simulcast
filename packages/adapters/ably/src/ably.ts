@@ -35,30 +35,15 @@ const createSubscription = (
   options: ChannelOptions | undefined,
 ): AdapterSubscription<RealtimeChannel> => {
   const channel = client.channels.get(name, options);
-  const handleStateChange = (change: ChannelStateChange) => {
-    // `update` notices repeat the current state.
-    if (change.current === change.previous) {
-      return;
-    }
+  const isAttachedByApplication = options?.attachOnSubscribe === false;
+  let isListening = false;
 
-    if (change.reason !== undefined) {
-      observer.error({ error: change.reason });
-    }
-
-    observer.state(SUBSCRIPTION_STATES[change.current]);
-  };
   const handleMessage = (message: InboundMessage) =>
     observer.publication(toPublication(message));
 
-  let isListening = false;
-
+  // Ably keeps a refused channel, and `subscribe` rejects on it until it attaches again.
   const listen = () => {
-    // Ably keeps a refused channel, and `subscribe` rejects on it until it attaches again.
-    if (channel.state === "failed") {
-      channel.attach().catch(ignoreRejection);
-    }
-
-    if (channel.state === "failed") {
+    if (isListening || channel.state === "failed") {
       return;
     }
 
@@ -66,9 +51,33 @@ const createSubscription = (
     channel.subscribe(handleMessage).catch(ignoreRejection);
   };
 
+  const handleStateChange = (change: ChannelStateChange) => {
+    // `update` notices repeat the current state.
+    if (change.current === change.previous) {
+      return;
+    }
+
+    // Before the observer, which may leave the channel.
+    listen();
+
+    if (change.reason !== undefined) {
+      observer.error({ error: change.reason });
+    }
+
+    observer.state(SUBSCRIPTION_STATES[change.current]);
+  };
+
+  const start = () => {
+    if (channel.state === "failed" && !isAttachedByApplication) {
+      channel.attach().catch(ignoreRejection);
+    }
+
+    listen();
+  };
+
   // Ably attaches nothing while the connection is suspended or over, and does not come back to a channel that never began.
   const isWaiting = () => {
-    if (options?.attachOnSubscribe === false) {
+    if (isAttachedByApplication) {
       return false;
     }
 
@@ -93,7 +102,7 @@ const createSubscription = (
     }
 
     if (!isListening) {
-      listen();
+      start();
       return;
     }
 
@@ -104,11 +113,15 @@ const createSubscription = (
   client.connection.on(handleConnectionChange);
 
   // A channel shared with native code may already be attaching; `subscribe` then emits no transition.
-  if (channel.state !== "initialized" && channel.state !== "failed") {
+  // A refused one is asked for again below, unless the application attaches it.
+  if (
+    channel.state !== "initialized" &&
+    (channel.state !== "failed" || isAttachedByApplication)
+  ) {
     observer.state(SUBSCRIPTION_STATES[channel.state]);
   }
 
-  listen();
+  start();
   reportWaiting();
 
   return {
