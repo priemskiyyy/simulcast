@@ -91,24 +91,24 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "8ed1798877082f7755517b55bf0c6386bae096b8706b4b6fed5a9ba44b40c72b",
+      "fingerprint": "f57f674b2057576bcb1bfdf7d23fda79983c9f026ec88229dbd8beedffe39d7c",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
-        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc"
+        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
-        "Changed: packages/core/src/utils/RealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "603130cefad443dbaacb9d209deeff719e4b9131d7b3688a1381f325236ef3c1",
+      "fingerprint": "7ce92e45d893a73f2ff3f7da6b99e3f59c27ddffb3abcc2d10d0bee3c5736f16",
       "snapshot": {
         "docs/adapters.md": "5e6c82ed748960e93730304aa6b92f99b0d46ae263ceaebae809b6931db2b379",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
@@ -120,18 +120,18 @@
         "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
-        "packages/core/src/utils/RealtimeChannels.ts": "3dfc123ddeb40dbc6c8c25c4c462935ff6f0c769772113b1ef1937f212f2d5cf",
-        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc"
+        "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
+        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
-        "Changed: packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/src/pusher.ts, packages/adapters/supabase/src/supabase.ts, packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
-      "fingerprint": "3d788a6431f7023ed44f46401d51e2668922bd34a7cfe9d511ff785a0e138887",
+      "fingerprint": "ac59dc7109b3ab951b35de475929cdad124d0ff55aa2972f57dc7ff0d5c889e7",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
@@ -139,14 +139,14 @@
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "packages/core/skills/realtime-client/SKILL.md": "6dfe99ab8c6c0387ae77ea3504eb18ecc42d0236790f00aa7e9c24fcb96e403d",
-        "packages/core/src/utils/RealtimeChannels.ts": "3dfc123ddeb40dbc6c8c25c4c462935ff6f0c769772113b1ef1937f212f2d5cf",
-        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc"
+        "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
+        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
-        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     },
     "skill:packages/core/skills/test-realtime/SKILL.md": {
@@ -310,7 +310,7 @@
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "cd04efdeaab794d2a3ce22ea53aba2582f037d0fcf035ca27bbdf707a620e60d",
+      "fingerprint": "db7a1e60e31be35fb8f3e76452dd3286a9e86f7a380d95caad756020c1995891",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
@@ -381,8 +381,8 @@
         "packages/core/src/types/EventDefinition.ts": "93909e6e71b793b4146b5f56c52273d69bfc816dbe4177542e6dda8a202d2ba8",
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
-        "packages/core/src/utils/RealtimeChannels.ts": "3dfc123ddeb40dbc6c8c25c4c462935ff6f0c769772113b1ef1937f212f2d5cf",
-        "packages/core/src/utils/RealtimeClient.ts": "c945c10cd266028ec416a8baf628eea2374473ba489d0f5a6650d41a39aa9dcc",
+        "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
+        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0",
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6",
@@ -425,11 +425,11 @@
         "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
-        "Changed: packages/adapters/centrifugo/src/centrifugo.ts, packages/adapters/centrifugo/src/utils/constants/connectionStates.ts, packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts, packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/src/pusher.ts, packages/adapters/supabase/src/supabase.ts, packages/codegen/src/generateHooks.ts, packages/codegen/src/utils/readEventMap.ts, packages/codegen/src/utils/writeGeneratedFiles.ts, packages/core/src/testing/testRealtimeAdapter.ts, packages/core/src/types/AdapterSubscriptionObserver.ts, packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts, packages/devtools/src/SimulcastDevtools.ts, packages/devtools/src/SimulcastDevtoolsPanel.ts, packages/devtools/src/react.ts, packages/devtools/src/svelte.ts, packages/react/src/hooks/internal/useObservableValue.ts, packages/react/src/hooks/useChannelStatus.ts, packages/solid/src/primitives/internal/useObservableValue.ts, packages/vue/src/components/RealtimeProvider.ts, packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannel.ts, packages/vue/src/composables/useChannelStatus.ts, packages/vue/src/composables/useRealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/core/src/utils/RealtimeChannels.ts, packages/core/src/utils/RealtimeClient.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     },
     "source:packages/adapters/pusher/README.md": {
@@ -2437,15 +2437,15 @@
       ]
     },
     "source:packages/core/src/utils/RealtimeClient.test.ts": {
-      "fingerprint": "8bdefcd65e94fad613594fc219991bfa37d02800c4fd754509e00c3fbd0d2055",
+      "fingerprint": "7f30b3a5a9e10cdb863d820e0cf19730e9625331390ec7206f4d45b2835fe450",
       "snapshot": {
-        "packages/core/src/utils/RealtimeClient.test.ts": "feae6f9e9e66023632f12409359b83cae3758d1e1cae6a259f3dd52f237b47da"
+        "packages/core/src/utils/RealtimeClient.test.ts": "446d3233de6402afa5591b6c8021badd1b265f4669afb8eb741f0fb811511fc2"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
-        "Changed: packages/core/src/utils/RealtimeClient.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/core/src/utils/RealtimeClient.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     },
     "source:packages/core/src/utils/createChannelEventMatcher.test.ts": {
@@ -2461,27 +2461,27 @@
       ]
     },
     "source:packages/core/src/utils/createRealtimeAdapter.test.ts": {
-      "fingerprint": "db2b8a1e5082f8b3c2aa3d1e721fad470d64b96240ff1f3a370291796aaaffb2",
+      "fingerprint": "a933264fe55deb512bcfcc2f4b14b0f9dea9c99d054d4111a821159726410324",
       "snapshot": {
-        "packages/core/src/utils/createRealtimeAdapter.test.ts": "4e50fe113c6bdfa224a0ed64a3af25976aa4f8ea6c90638e1f4be9522348114c"
+        "packages/core/src/utils/createRealtimeAdapter.test.ts": "90bfd1a30ef4bb6729f666542eea8780a426e70e67bc377a2073c6409416341d"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
-        "Changed: packages/core/src/utils/createRealtimeAdapter.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/core/src/utils/createRealtimeAdapter.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     },
     "source:packages/core/src/utils/diagnostics.test.ts": {
-      "fingerprint": "c494b22c788d5d32d74f7aca56f0f8ffff407c9c16411645c1b189173965f647",
+      "fingerprint": "569564637d8039a2cd4fc44b28dcaf752d2afa235c6ab4ac066a99ee6616926c",
       "snapshot": {
-        "packages/core/src/utils/diagnostics.test.ts": "555f10ff9531d1843e5136ea15ed85baf1798495c5e2f63b3223e1c5916394d1"
+        "packages/core/src/utils/diagnostics.test.ts": "2734429074c2351e2d864c87075e4a8e49f32e2faf25bd009f7447af1f49e31e"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
-      "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
       "evidence": [
-        "Changed: packages/core/src/utils/diagnostics.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/core/src/utils/diagnostics.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     },
     "source:packages/core/src/utils/internal/Diagnostics.test.ts": {
@@ -3346,6 +3346,90 @@
       "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
       "evidence": [
         "Changed: tests/services/src/webSocketTransport.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+      ]
+    },
+    "source:packages/core/src/laws/World.fixture.ts": {
+      "fingerprint": "c4a6f2359c504a0330f6fbaf8a414ab59d9b510bdbc38514642ccbbe449bec34",
+      "snapshot": {
+        "packages/core/src/laws/World.fixture.ts": "1ebe3b988968c7fc0a12e3641a967b945352b7444a39cf40e74ca6bd2e027ec9"
+      },
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "evidence": [
+        "Changed: packages/core/src/laws/World.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+      ]
+    },
+    "source:packages/core/src/laws/findBrokenLaw.fixture.ts": {
+      "fingerprint": "cba0f6ac17ab90f3d159a5982ad2c00f72256c8e0ccccd743c47c92c0f41a729",
+      "snapshot": {
+        "packages/core/src/laws/findBrokenLaw.fixture.ts": "02c6a3a28dd6e908617654112949bbd084fe1c4bc2e864ed3d4c0a259b351cdc"
+      },
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "evidence": [
+        "Changed: packages/core/src/laws/findBrokenLaw.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+      ]
+    },
+    "source:packages/core/src/laws/foldStory.fixture.ts": {
+      "fingerprint": "06bb9e27c4dccb8f547e563672ed2027a51f96f893421810d47a723c94e03903",
+      "snapshot": {
+        "packages/core/src/laws/foldStory.fixture.ts": "c181e84af80117119d5ce9973725649550edba95ee9d57b61ccf999ec5cbcd13"
+      },
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "evidence": [
+        "Changed: packages/core/src/laws/foldStory.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+      ]
+    },
+    "source:packages/core/src/laws/listStories.fixture.ts": {
+      "fingerprint": "e31fe4e35896fc17545c665382722e9cc164c2c1026a1fceb2628ab878ee4913",
+      "snapshot": {
+        "packages/core/src/laws/listStories.fixture.ts": "1619a99a91c19d67d40fc016e3e11a8f231c1f68ac7266f1bab797b10413ab92"
+      },
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "evidence": [
+        "Changed: packages/core/src/laws/listStories.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+      ]
+    },
+    "source:packages/core/src/laws/liveStory.fixture.ts": {
+      "fingerprint": "15365dbbffc8615a808881ef379429eef7fb1804d1bd87da0d7ce9a6c777a69a",
+      "snapshot": {
+        "packages/core/src/laws/liveStory.fixture.ts": "34a25316618826aba91ccb6c2a7ebea59177bb48d9b53d9e8cb992463247f03f"
+      },
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "evidence": [
+        "Changed: packages/core/src/laws/liveStory.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+      ]
+    },
+    "source:packages/core/src/laws/orders.test.ts": {
+      "fingerprint": "7ff464c64331bfc5f585539b44cd686edfa40c551e50e0a6d40356f9125a9f97",
+      "snapshot": {
+        "packages/core/src/laws/orders.test.ts": "9bf7c03ef54ded3efeaf04ba29cf4ca0d06f5d747546c5d437b1dac58c5b65e0"
+      },
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "evidence": [
+        "Changed: packages/core/src/laws/orders.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
+      ]
+    },
+    "source:packages/core/src/laws/stories.oracle.property.test.ts": {
+      "fingerprint": "c9a85ac46bc3e7b20085c6605d49615681c5a42bc3b1f93befe50c8ae7759264",
+      "snapshot": {
+        "packages/core/src/laws/stories.oracle.property.test.ts": "bd3980dbd1440d57d4feaf8c19a995e0d746549a9b563c493309035598833740"
+      },
+      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "outcome": "updated",
+      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
+      "evidence": [
+        "Changed: packages/core/src/laws/stories.oracle.property.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
       ]
     }
   }
