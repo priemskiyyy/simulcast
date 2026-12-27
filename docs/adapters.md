@@ -84,7 +84,8 @@ Publications carry the `PublicationContext` in `native` and no `event`.
 `useNativeConnection()` returns the `Centrifuge` client, or `null` while no session is active.
 
 States map one to one: Centrifugo's `connecting` and `subscribing` already cover
-its own retries.
+its own retries. A connection that the server ends for good, such as with an
+invalid token, is `disconnected`, and its channels are `unsubscribed`.
 
 ## Pusher Channels
 
@@ -110,7 +111,8 @@ and `pusher:subscription_error` become channel state and error; other `pusher:`
 events stay on the native channel.
 
 States: `unavailable` reports `connecting`, `failed` reports `disconnected`. A
-channel reports `subscribing` after subscribe and again while reconnecting.
+channel reports `subscribing` after subscribe and again while reconnecting, and
+`unsubscribed` when Pusher has given the connection up.
 
 ## Ably
 
@@ -208,8 +210,11 @@ not.
 
 States: a join `ok` reports `subscribed`. Rejected joins report their reason as an
 error and `subscribing`; timed out joins report `subscribing` without a separate
-error. Phoenix keeps rejoining. The socket reports `connecting` after every close
-until dispose.
+error. Phoenix keeps rejoining. The socket reports `connecting` after a close,
+because Phoenix comes back. Code 1000 is the exception: Phoenix takes it as the
+wish of the server, so the socket reports `disconnected` and its channels
+`unsubscribed`. In a browser it comes back when a hidden page is visible again,
+and otherwise with a new session.
 
 ## MQTT
 
@@ -231,11 +236,13 @@ A channel is a topic filter, including `+` and `#`. `data` is the raw payload
 buffer and `native` the publish packet. This also covers brokers such as AWS IoT
 Core.
 
-States: a granted subscription reports `subscribed`; an initial subscribe failure
-reports an error and `unsubscribed`. That failed filter stops receiving publications,
+States: a granted subscription reports `subscribed`; a filter that the broker
+refuses reports an error and `unsubscribed`. That filter stops receiving publications,
 including messages delivered through an overlapping granted filter, and reconnecting
 does not revive it. Release its consumers and subscribe again to retry. Publications
 may arrive before SUBACK while the outcome is still pending, as MQTT permits.
+A filter that is asked for while the broker cannot be reached, or whose connection
+breaks before the answer, stays `subscribing` and is asked for with the next one.
 Granted channels report `subscribing` during reconnects, or `unsubscribed` after
 close when `reconnectPeriod` is `0`.
 

@@ -1,5 +1,70 @@
 # Changelog
 
+## @priemskiyyy/simulcast Unreleased
+
+- A session that starts while the old one closes keeps its connection state. A subscription that was closed while it opened is never exposed, and a consumer that arrives while a channel closes gets the next subscription. The snapshot of the diagnostics drops a removed channel.
+
+## @priemskiyyy/simulcast-react Unreleased
+
+- A message of the previous channel does not reach the handler of the next one.
+
+## @priemskiyyy/simulcast-vue Unreleased
+
+- A component that hydrates after its provider has connected starts from the values that the server rendered. It started from the live ones, which Vue reports as a hydration mismatch.
+
+## @priemskiyyy/simulcast-solid Unreleased
+
+- What a listener reads while a channel or a session opens is not tracked.
+
+## @priemskiyyy/simulcast-svelte Unreleased
+
+- What a listener reads while a channel or a session opens is not tracked.
+
+## @priemskiyyy/simulcast-mqtt Unreleased
+
+- A filter that is asked for while the broker cannot be reached, or whose connection breaks before the answer, is asked for with the next connection. mqtt.js answers such a request with an error, and the channel stayed `unsubscribed` for ever.
+- With `resubscribe: false` in the options of mqtt.js, the adapter asks for its filters again after a reconnect. It said `subscribed`, and nothing arrived.
+
+## @priemskiyyy/simulcast-phoenix Unreleased
+
+- A connection that the server closes with code 1000 reports `disconnected`, and its channels `unsubscribed`, because Phoenix does not come back from it. Both waited for ever.
+- A connection that breaks while a join waits for its answer no longer throws a `TypeError` out of a timer ten seconds later.
+
+## @priemskiyyy/simulcast-pusher Unreleased
+
+- A refused channel is asked for again by the next consumer.
+- A channel reports `unsubscribed` when Pusher has given the connection up. It stayed `subscribing`.
+
+## @priemskiyyy/simulcast-centrifugo Unreleased
+
+- A channel reports `unsubscribed` when the server has ended the connection for good. It stayed `subscribing`.
+
+## @priemskiyyy/simulcast-ably Unreleased
+
+- A channel demanded while the connection is suspended attaches once it is back, and a refused one is asked for again. With `attachOnSubscribe: false` both wait for the application.
+
+## @priemskiyyy/simulcast-socketio Unreleased
+
+- A connection that Socket.IO has given up reports `disconnected` and `unsubscribed`.
+
+## @priemskiyyy/simulcast-websocket Unreleased
+
+- A connection that is not opened again reports `disconnected` and `unsubscribed`.
+- `WebSocketLike` takes any number for `OPEN` and `readyState`, so the socket class of another runtime or a test needs no literal types.
+
+## @priemskiyyy/simulcast-partykit Unreleased
+
+- A room that PartySocket has given up reports `unsubscribed`.
+
+## @priemskiyyy/simulcast-devtools Unreleased
+
+- Payloads stay hidden while capture is off, whichever way a provider hands them over. A render of a React application does not reset the inspector, a dragged size survives a reload, and the attribute alone opens it in Vue. Errors with a text as their code show their message.
+
+## @priemskiyyy/simulcast-codegen Unreleased
+
+- Takes TypeScript 6 as well as 5.8 and later.
+- Reads enum keys, files with CRLF and event maps in hidden folders. A hook may be named like its dispatcher, and a deleted configuration is noticed.
+
 ## @priemskiyyy/simulcast-codegen 0.4.2 - 2026-12-25
 
 - Uses `@effect/cli` 0.77.2, which brings `toml` 4 instead of 3, and with it fewer known holes. The generator never reads a TOML file, and its output does not change.

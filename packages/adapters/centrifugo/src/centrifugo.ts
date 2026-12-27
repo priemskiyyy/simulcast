@@ -21,6 +21,13 @@ const createSubscription = (
   options: SubscriptionOptions | undefined,
 ): AdapterSubscription<Subscription> => {
   const subscription = client.newSubscription(channel, options);
+
+  // Centrifugo leaves a subscription at `subscribing` when its connection is over for good.
+  const getWaitingState = () =>
+    CONNECTION_STATES[client.state] === "disconnected"
+      ? "unsubscribed"
+      : "subscribing";
+
   const handleState: SubscriptionEvents["state"] = ({ newState }) => {
     const state = SUBSCRIPTION_STATES[newState];
 
@@ -29,7 +36,19 @@ const createSubscription = (
       return;
     }
 
-    observer.state(state);
+    observer.state(state === "subscribing" ? getWaitingState() : state);
+  };
+  const handleConnectionState: ClientEvents["state"] = ({ newState }) => {
+    if (CONNECTION_STATES[newState] === "connected") {
+      return;
+    }
+
+    // A subscription that is subscribed yet says itself that it waits again.
+    if (SUBSCRIPTION_STATES[subscription.state] !== "subscribing") {
+      return;
+    }
+
+    observer.state(getWaitingState());
   };
   const handleSubscribed: SubscriptionEvents["subscribed"] = ({
     wasRecovering,
@@ -40,12 +59,14 @@ const createSubscription = (
   const handleError: SubscriptionEvents["error"] = (error) =>
     observer.error({ error });
 
+  client.on("state", handleConnectionState);
   subscription.on("state", handleState);
   subscription.on("subscribed", handleSubscribed);
   subscription.on("publication", handlePublication);
   subscription.on("error", handleError);
 
   const dispose = () => {
+    client.off("state", handleConnectionState);
     subscription.off("state", handleState);
     subscription.off("subscribed", handleSubscribed);
     subscription.off("publication", handlePublication);

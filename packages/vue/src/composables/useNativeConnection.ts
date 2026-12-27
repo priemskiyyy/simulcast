@@ -21,5 +21,5 @@ export const useNativeConnection = (): Readonly<
 > => {
   const client = useRealtimeClient();
 
-  return useObservableValue(() => client.value.native);
+  return useObservableValue(() => client.value.native, null);
 };

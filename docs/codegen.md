@@ -32,7 +32,8 @@ so edits to `Message` flow through without regenerating.
 pnpm add -D @priemskiyyy/simulcast-codegen typescript
 ```
 
-Node `>=22.18`, TypeScript `>=5.8 <6`.
+Node `>=22.18`, TypeScript `>=5.8 <7`. TypeScript 7 has no compiler API that the
+generator can use, so keep 6 installed for it, and check your code with 7 if you like.
 
 ## Configure
 

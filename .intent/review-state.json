@@ -3,78 +3,78 @@
   "baseline": "07c23cf97481a2c5b0f2583236c42462276fc57f",
   "items": {
     "skill:packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": {
-      "fingerprint": "ba50befd12de37bbe433b85dcc849cfef5d49ed23f5ee436ee0f2f52379a5a4b",
+      "fingerprint": "6200d09e5625024a01f9fe722459477aad637c5d25934f8a25cf7ded10d5947c",
       "snapshot": {
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "902e3e334851324ff756681664f0199c9cec5633a2860ed88fd2d66f00172051",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "reason": "Read against the diff: the sentences that changed are not in this skill",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": {
-      "fingerprint": "312063444b12a2b1b18a7467e54ff6748ddae1ef01c139ab55e412234a2d31aa",
+      "fingerprint": "3476bacaafc9eea8798d46873b78953bce124401ef638d619f674a9ae955ea63",
       "snapshot": {
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
-        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
-        "packages/adapters/centrifugo/src/centrifugo.ts": "b5f6f2147e3f347c1515da8e5e2fc65cd3d8c840e99e71c6df7f0a3b447aa160",
+        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "102b969acb5ca5ae3af1136a07bfe7fdbec52582bdf84fc6b254eb755da9f8d8",
+        "packages/adapters/centrifugo/src/centrifugo.ts": "898aeaae80b1adc268c8a74e05ea23bbc73868a5eec3084a93bbb4846b2561d1",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "4f4d85425faf9fd0e2fed1378ccf6398fdef457d45fa6a393434e58316ecc55c",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "ae16e723325c496208a9524feb33eb61e8619b540ddda3cf9b55a206b3cb37f6"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
-      "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "updated",
+      "reason": "The table says when a channel is unsubscribed without a subscription error",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md, packages/adapters/centrifugo/src/centrifugo.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/adapters/pusher/skills/pusher-adapter/SKILL.md": {
-      "fingerprint": "54068fa650f24a02a645324cf44f981f15ce78b7298519f17cb5dc24353f38c7",
+      "fingerprint": "28e82db8f2910e671adf09eb9ffa2b135538b71b718b118c872debef564ed1c2",
       "snapshot": {
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
-        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
-        "packages/adapters/pusher/src/pusher.ts": "b29858d05f895593482834c0ef03c95eea428f3db5e966574903593d04aa0075",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
+        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "f716209b1c728d86bb5edeff41115d21973c4d1ea122f827a6879390eb7b6a2f",
+        "packages/adapters/pusher/src/pusher.ts": "1e503dba0f5530adb3ab4c92701d2f6ee80a9f5269fcd1043426eeff562d9238",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
-      "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "updated",
+      "reason": "The table says what a channel reports once Pusher has given the connection up",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md, packages/adapters/pusher/skills/pusher-adapter/SKILL.md, packages/adapters/pusher/src/pusher.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/adapters/websocket/skills/websocket-adapter/SKILL.md": {
-      "fingerprint": "ef3f0c1c3a9a2f477b2dc82cde6aa81bfd1827fc4119ac0e3ac31da6f6d5b12b",
+      "fingerprint": "e9e9244d989f8156a56067e6928c2ca45b37d1cde73897407355550d025aa5b1",
       "snapshot": {
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "8b975a634826f686df979c8a8fc1c723a28137e85a2c232f9ec42542cd0e7639",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "2e806f69953eb366a068f03df65ba60acecc9133d7d7e53e8d63945c37435fe1"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "reason": "Read against the diff: the sentences that changed are not in this skill",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
-      "fingerprint": "51a2c730aa94776e8561fec80f69d241be1a57451a069b2412890205d8a372c0",
+      "fingerprint": "e8342b0fa152948a1e58520a5b84b9ba8b6b1e28ec31928d5a5f0bd2fed72a0d",
       "snapshot": {
-        "docs/codegen.md": "738e943fea4fd3132b88b45d571ee21f2fdba51534982e7d80d197a2c136a210",
+        "docs/codegen.md": "8719b26519d492cf0162c9d90a882a0fd5643c3a8835987d7d2f6b0f19c4724d",
         "docs/typed-events.md": "d1dab4e3984f424ea125face67bc06d5d1e7bdb2960e19279d476c6756be64de",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "5dae159a071f860b6b272c195606ad64133109bf9bcce7b76dd0f405477ac387",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "7f94e293f5311cccc4a2bb22ae17bd3f22b76dc7c2724e5477505c3adc77662c",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -83,39 +83,39 @@
         "packages/codegen/src/utils/renderHooks.ts": "88dc34b24b6733fa408eaec1dfe179495c7233ea87e313c6832ce1ff8d841b0f",
         "packages/codegen/src/utils/writeGeneratedFiles.ts": "d8b6f9f5f425c26b1c530096931788e3653ff742b362947ac4270a456452fa16"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
-      "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "updated",
+      "reason": "It names the range of TypeScript that the generator takes now",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "Changed: docs/codegen.md, packages/codegen/skills/generate-event-hooks/SKILL.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "2bdfbae7ac472b62641f81e0404c3ccec8d85f2142475fbca2e4bbd9cd79fb20",
+      "fingerprint": "e7f7cf2b7fb0caa41354a87e68c01491988810faa23e52ef3c84762fe6621a57",
       "snapshot": {
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "reason": "Read against the diff: the sentences that changed are not in this skill",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "48e7557f775bd7b676e8f4f0536f58dc40fc09c1dc2b5f28d513f8c5febee9a3",
+      "fingerprint": "720ff599b3b947e8e2218c2bd4e9a5e30a4d88d2252a870ff5992762931ded56",
       "snapshot": {
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
-        "packages/adapters/phoenix/src/phoenix.ts": "eb49d2ccda25a72e84aeeca604cef9b928a26d754ee012fd66bfa7dc7ba9c173",
-        "packages/adapters/pusher/src/pusher.ts": "b29858d05f895593482834c0ef03c95eea428f3db5e966574903593d04aa0075",
+        "packages/adapters/phoenix/src/phoenix.ts": "935c9f1729d7d62c24707b390405c92f3b535de2db0548f2918ff31cdd10d530",
+        "packages/adapters/pusher/src/pusher.ts": "1e503dba0f5530adb3ab4c92701d2f6ee80a9f5269fcd1043426eeff562d9238",
         "packages/adapters/supabase/src/supabase.ts": "0675c806cf00d691680bf374f183f05ac861fa3f7fb1b7a90dcbe1a8dfee813d",
         "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
@@ -123,11 +123,11 @@
         "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
         "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "reason": "Read against the diff: the sentences that changed are not in this skill",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md, packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/src/pusher.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
@@ -185,9 +185,9 @@
       ]
     },
     "skill:packages/core/skills/write-adapter/SKILL.md": {
-      "fingerprint": "e35de48c4bad8c3162c12e571c617bd26149140d247a2d174be1a1fb504d1fce",
+      "fingerprint": "85759c073701d2fda097cb50cd2e9f8c096d21b946f5e79c6ac5bef9f81ad94b",
       "snapshot": {
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "docs/writing-an-adapter.md": "94a3927f7ccfc9ee503b4b8506c39f142eed5dcbc303aaa8029a37470c795963",
         "packages/core/skills/write-adapter/SKILL.md": "84c05304a35ff556c4692f131f5174b7cdf8e6ba9de1fbee12b33edd0e465aa4",
         "packages/core/src/testing/testRealtimeAdapter.ts": "1cf76bb2fef0f8bfbad294012d3851d76b07a6d0a734c3d5fa04630e6df68db4",
@@ -197,11 +197,11 @@
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "reason": "It asks for exactly this already: once the provider gave up, a channel is unsubscribed",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "skill:packages/devtools/skills/realtime-devtools/SKILL.md": {
@@ -290,34 +290,34 @@
       ]
     },
     "skill:packages/vue/skills/vue-realtime/SKILL.md": {
-      "fingerprint": "66143e6c9de309c7aa5a79b91ab6e6c05485bc5df0eb49e5ac47f5881c808dd4",
+      "fingerprint": "096b078a5d5ded47aa6ead251e58b02e197baa50602b3e11c33d71e243eb43f1",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/vue.md": "80f5fcfc660ff357895ec66ced0d35de78d7c14d2c9e8289eed8c1e055056a6d",
         "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
         "packages/vue/src/components/RealtimeProvider.ts": "584980e40fbed7ce11cab23ffc174f79dedcfc9d16ed0c6c1588b080ecfa5a45",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "5c6809a503fc4115d5af22536d4e2c639b89a1d7465ca4313f5b62773062d2bb",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "aca4f97c92604464404fe6c758842106663ce0874800cc4ab3417c70d853eb1a",
         "packages/vue/src/composables/useChannel.ts": "9fa3614632aca748231e815bb26e844f7ae8349cd0a1a38e6ca11453c813613b",
-        "packages/vue/src/composables/useChannelStatus.ts": "36b4cb19d2c2a8b2a4b9353870abcabb60b4b839f9e2011107e0154e2318604e",
+        "packages/vue/src/composables/useChannelStatus.ts": "f6e7b5827969de767511a5aa9b5d8a9500c96e2b77431bcbcfaec54605aa7687",
         "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "It says that server rendering opens nothing, and that stays right. A late hydration needs nothing from an application",
       "evidence": [
-        "Changed: packages/vue/src/components/RealtimeProvider.ts, packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannel.ts, packages/vue/src/composables/useChannelStatus.ts, packages/vue/src/composables/useRealtimeClient.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannelStatus.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "planning:_artifacts": {
-      "fingerprint": "8b2e8cf0b54e6f3851ad8cdc47d9437d022466a39f459f913c8eb880e2b3963a",
+      "fingerprint": "027cb4a4481370cdd70ef2c0e01f784362673c6aebdd5cc0726e51146233fb2f",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
         "_artifacts/skill_tree.yaml": "33960c6f3cdcb915c402833a4dc9efc493b3e541dde2f92034cd3b7cdc4ca850",
-        "docs/adapters.md": "a83fb3675540ce34dbee211981e0d2baf012b5ff7cb7a6add2980199dc3f4d28",
+        "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
-        "docs/codegen.md": "738e943fea4fd3132b88b45d571ee21f2fdba51534982e7d80d197a2c136a210",
+        "docs/codegen.md": "8719b26519d492cf0162c9d90a882a0fd5643c3a8835987d7d2f6b0f19c4724d",
         "docs/devtools.md": "41707ab056050ffb535d986894b40b203c5bd093ff01fc39f0b33b7e3b7d7f2a",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
@@ -338,14 +338,14 @@
         "packages/adapters/broadcast-channel/skills/broadcast-channel-adapter/SKILL.md": "902e3e334851324ff756681664f0199c9cec5633a2860ed88fd2d66f00172051",
         "packages/adapters/broadcast-channel/src/broadcastChannel.ts": "460ef636a18b5cfd604d49b4d86a934543e7db97db7ce0c841b4db795150c5e1",
         "packages/adapters/broadcast-channel/src/types/BroadcastChannelAdapterOptions.ts": "508889445242ca1a6ccda761252527911503c37842cd65b69deb6659dbe21240",
-        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "58e96410480d582d5110d3b084fa1a6619331ad4f1af56158a5a5fc42ff0950a",
-        "packages/adapters/centrifugo/src/centrifugo.ts": "b5f6f2147e3f347c1515da8e5e2fc65cd3d8c840e99e71c6df7f0a3b447aa160",
+        "packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md": "102b969acb5ca5ae3af1136a07bfe7fdbec52582bdf84fc6b254eb755da9f8d8",
+        "packages/adapters/centrifugo/src/centrifugo.ts": "898aeaae80b1adc268c8a74e05ea23bbc73868a5eec3084a93bbb4846b2561d1",
         "packages/adapters/centrifugo/src/types/CentrifugoAdapterOptions.ts": "1ca2616f8d6b49b1e9fb9213f0dba269fa47ff0a0f992aba0e6f2a9345d02811",
         "packages/adapters/centrifugo/src/utils/constants/connectionStates.ts": "4f4d85425faf9fd0e2fed1378ccf6398fdef457d45fa6a393434e58316ecc55c",
         "packages/adapters/centrifugo/src/utils/constants/subscriptionStates.ts": "ae16e723325c496208a9524feb33eb61e8619b540ddda3cf9b55a206b3cb37f6",
-        "packages/adapters/phoenix/src/phoenix.ts": "eb49d2ccda25a72e84aeeca604cef9b928a26d754ee012fd66bfa7dc7ba9c173",
-        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "5bbe28e7c42e1812dc4621e2362fd880f0a75eee6b4349def66774b1b4838f6e",
-        "packages/adapters/pusher/src/pusher.ts": "b29858d05f895593482834c0ef03c95eea428f3db5e966574903593d04aa0075",
+        "packages/adapters/phoenix/src/phoenix.ts": "935c9f1729d7d62c24707b390405c92f3b535de2db0548f2918ff31cdd10d530",
+        "packages/adapters/pusher/skills/pusher-adapter/SKILL.md": "f716209b1c728d86bb5edeff41115d21973c4d1ea122f827a6879390eb7b6a2f",
+        "packages/adapters/pusher/src/pusher.ts": "1e503dba0f5530adb3ab4c92701d2f6ee80a9f5269fcd1043426eeff562d9238",
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf",
@@ -355,7 +355,7 @@
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
         "packages/adapters/websocket/src/websocket.ts": "2e806f69953eb366a068f03df65ba60acecc9133d7d7e53e8d63945c37435fe1",
-        "packages/codegen/skills/generate-event-hooks/SKILL.md": "01d97c24d2bb3ca91dd9974b68a7a2332de14c575cab5b7065681c97ccf7de97",
+        "packages/codegen/skills/generate-event-hooks/SKILL.md": "5dae159a071f860b6b272c195606ad64133109bf9bcce7b76dd0f405477ac387",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "7f94e293f5311cccc4a2bb22ae17bd3f22b76dc7c2724e5477505c3adc77662c",
         "packages/codegen/src/schemas/CodegenConfigurationSchema.ts": "bdf63ca7a81d867535cd8328b80b0c6827bc2865aeea875f73108a54eceb952a",
@@ -419,29 +419,29 @@
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6",
         "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
         "packages/vue/src/components/RealtimeProvider.ts": "584980e40fbed7ce11cab23ffc174f79dedcfc9d16ed0c6c1588b080ecfa5a45",
-        "packages/vue/src/composables/internal/useObservableValue.ts": "5c6809a503fc4115d5af22536d4e2c639b89a1d7465ca4313f5b62773062d2bb",
+        "packages/vue/src/composables/internal/useObservableValue.ts": "aca4f97c92604464404fe6c758842106663ce0874800cc4ab3417c70d853eb1a",
         "packages/vue/src/composables/useChannel.ts": "9fa3614632aca748231e815bb26e844f7ae8349cd0a1a38e6ca11453c813613b",
-        "packages/vue/src/composables/useChannelStatus.ts": "36b4cb19d2c2a8b2a4b9353870abcabb60b4b839f9e2011107e0154e2318604e",
+        "packages/vue/src/composables/useChannelStatus.ts": "f6e7b5827969de767511a5aa9b5d8a9500c96e2b77431bcbcfaec54605aa7687",
         "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Only the Ably section of docs/adapters.md changed: a refused channel with attachOnSubscribe false waits for the application. No skill describes that option.",
+      "reason": "The sources and the tasks of the skills are the same",
       "evidence": [
-        "Changed: docs/adapters.md at 6b4c52ea7125432c82cf4e81ebe4e5cbc0cd757c"
+        "Changed: docs/adapters.md, docs/codegen.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md, packages/adapters/centrifugo/src/centrifugo.ts, packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/skills/pusher-adapter/SKILL.md, packages/adapters/pusher/src/pusher.ts, packages/codegen/skills/generate-event-hooks/SKILL.md, packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannelStatus.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/adapters/pusher/README.md": {
-      "fingerprint": "cbfda1364eeaa74a46ff456310115d20a47e145658487d85aeebd1e6f54c271a",
+      "fingerprint": "d98596d321fb1b9f962343daddcdef79874721d3a41198c886d7a7f31e90a109",
       "snapshot": {
-        "packages/adapters/pusher/README.md": "e5cf3bffe0da135d881b7e4cdc45eae16e8d97e2cc9653db97a6aae15a245bc6"
+        "packages/adapters/pusher/README.md": "1c2b1497ce75f6a54b8a80ee8d998797305673bd78fdc90edc6b1e57f7fe040e"
       },
-      "head": "c6f3506ebb44c3e07ad85e63b699440f24318a4a",
-      "outcome": "updated",
-      "reason": "First batch: 16 skills authored and checked against the package sources",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "no-change",
+      "reason": "The same correction as in the skills, or a sentence that no skill repeats",
       "evidence": [
-        "Changed: packages/adapters/pusher/README.md at c6f3506ebb44c3e07ad85e63b699440f24318a4a"
+        "Changed: packages/adapters/pusher/README.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:CONTRIBUTING.md": {
@@ -647,15 +647,15 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "2e9d5fe7b318c1d4b64c1995a9252f989013937aa7a16e2acfd1103840b25fe7",
+      "fingerprint": "2312390fa0e8c5902bf40baaeb96604bfea9d30d55891a431c6938c31aa47477",
       "snapshot": {
-        "CHANGELOG.md": "fed861f39bff3ffc61d51b8f955f6e4b9e3aba992ed9f30cb30606649de4d76f"
+        "CHANGELOG.md": "9402f28e2ab849a4d358a7c498c4549be2b2ee97f4beb7902b282ff4ab6baead"
       },
-      "head": "df02c777076d40d0cc2adc21be296885a81a66b8",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "The skill of the generator only names its new version. The command and its output are the same.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: CHANGELOG.md at df02c777076d40d0cc2adc21be296885a81a66b8"
+        "Changed: CHANGELOG.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:scripts/verify-release.mjs": {
@@ -1163,15 +1163,15 @@
       ]
     },
     "source:scripts/verify-packages.mjs": {
-      "fingerprint": "b74ad11988c781e67608c626a075b02fab83bd7c2ed32904a3b572e9d4daa03c",
+      "fingerprint": "e7be2fc70bcc1e1b57e5bb24529bd2fabcb3c94fb57c3ec53f45c754985c8dce",
       "snapshot": {
-        "scripts/verify-packages.mjs": "ee182ed8399b148a936056f0316328116735955e19cc06055189570c57693b06"
+        "scripts/verify-packages.mjs": "9272b261e3a7695c8fbdb3323ba793273e9c8e4b1386b2dcb74243b41b800a79"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: scripts/verify-packages.mjs at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: scripts/verify-packages.mjs at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:tests/browser/apps/solid/tsconfig.json": {
@@ -1953,27 +1953,27 @@
       ]
     },
     "source:packages/adapters/centrifugo/src/centrifugo.test.ts": {
-      "fingerprint": "533b4e7cbdc1201fd308304c91cf49705e8bc2ef5bc1e4e6a6fc3323e0fbd271",
+      "fingerprint": "129bf0e17c6596ad70d741e37d0f949c246b3fdbf8154b2c84ec1784413e87da",
       "snapshot": {
-        "packages/adapters/centrifugo/src/centrifugo.test.ts": "de5f6fd9b6277b336018426115094f265420f318266094064db275094dd35f75"
+        "packages/adapters/centrifugo/src/centrifugo.test.ts": "21264070b6c2031a69a4bc4561195f842757f4191df501d7cf69c45683480a5d"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/adapters/centrifugo/src/centrifugo.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/adapters/centrifugo/src/centrifugo.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/adapters/centrifugo/src/conformance.test.ts": {
-      "fingerprint": "cb6457f0f0b5bbb0431ced2bbf0608af1012a653f9e09c675bdc11c0118295dd",
+      "fingerprint": "061853d79cec3eb6d40b7627a369d81df8b20f1838839f6ecf00a61d5fc0fe1d",
       "snapshot": {
-        "packages/adapters/centrifugo/src/conformance.test.ts": "e4e1a2abddcf33b3cde0576b2ac2699e8e2de08cefebcf437c78636d08253217"
+        "packages/adapters/centrifugo/src/conformance.test.ts": "9633a665b2ac9424d05212495f17bf3997656cf43b4144c119504de844c9d398"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/adapters/centrifugo/src/conformance.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/adapters/centrifugo/src/conformance.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/adapters/centrifugo/src/index.test.ts": {
@@ -2013,27 +2013,27 @@
       ]
     },
     "source:packages/adapters/mqtt/src/mqtt.test.ts": {
-      "fingerprint": "f303cce8da7bbdd5bad08093c3fcc36643e1ba0f39c5df7aee6c301da3fe8780",
+      "fingerprint": "3d221d5bd016b09f0c122883dd0477afef7ddfba1e5ea8050cfced1ca9a741ce",
       "snapshot": {
-        "packages/adapters/mqtt/src/mqtt.test.ts": "5d1136700a4965e9783b8504b354ba3cb8e4ab937a7853ed97dbd898e10f84dd"
+        "packages/adapters/mqtt/src/mqtt.test.ts": "5def06ba7fedb3f4c9395fa176169588e839eb5e78ed1b9ceadabb08160240f2"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/adapters/mqtt/src/mqtt.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/adapters/mqtt/src/mqtt.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/adapters/mqtt/src/mqtt.ts": {
-      "fingerprint": "a247022608ede8742d8ed4c1b29af467aeff3ee627609cabfc7ac1f15a1b298f",
+      "fingerprint": "cd7e1e87f84c100b762a8d37e6c51d0fe005bbc65033e15a93cb2fe44d5945d2",
       "snapshot": {
-        "packages/adapters/mqtt/src/mqtt.ts": "1295b2b65407345d5b94d5a4b6eb55dbe83b9a95e2bc4472ff8e740098f9d5e9"
+        "packages/adapters/mqtt/src/mqtt.ts": "486a79b8d740505657fcec677f639edd0bcec44bd1d6f3708948d12a4d6b1a49"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "a03468b549c7b5ffe37b9e7d04434712a3881cbc",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Inside an adapter or a binding; what can be seen of it is in the skills above",
       "evidence": [
-        "Changed: packages/adapters/mqtt/src/mqtt.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/adapters/mqtt/src/mqtt.ts at a03468b549c7b5ffe37b9e7d04434712a3881cbc"
       ]
     },
     "source:packages/adapters/mqtt/src/utils/matchesTopic.test.ts": {
@@ -2117,15 +2117,15 @@
       ]
     },
     "source:packages/adapters/phoenix/src/phoenix.test.ts": {
-      "fingerprint": "81944c06b5761229c9b437b133cccbdaa65d8b81a073133d487b9ee813ec9ddf",
+      "fingerprint": "130748316e53eee367a4e782140c2fd0c7149e0ec48dce2a7c2cd29ddd9eb40e",
       "snapshot": {
-        "packages/adapters/phoenix/src/phoenix.test.ts": "641ea5ab21627725a778bb6f3da7a89827de72b7418bb645f285b96983dbe300"
+        "packages/adapters/phoenix/src/phoenix.test.ts": "1402a76a244dfffcea877101776f62fab1cea3b9c1d57f0192ce4b814c9cfa4f"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/adapters/phoenix/src/phoenix.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/adapters/phoenix/src/phoenix.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/adapters/pusher/src/conformance.test.ts": {
@@ -2153,15 +2153,15 @@
       ]
     },
     "source:packages/adapters/pusher/src/pusher.test.ts": {
-      "fingerprint": "8e39f8ab21dcbad9b9cd5cd52199c0d17b445c8d395cafcaa09de07c9b501fbb",
+      "fingerprint": "aeeaa27d40a6995bf0e8cf65cb4f139827c1b531519c9c82d4686eb00e6a0f01",
       "snapshot": {
-        "packages/adapters/pusher/src/pusher.test.ts": "7b95b4ff177a95971ff68ba3c042b2702eec2cfece590c7a6a2d96685f2c2e17"
+        "packages/adapters/pusher/src/pusher.test.ts": "2b2871b9590e1dc23fd20e09e4644bbc9284c26580e242c0f3de78f2c1861660"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/adapters/pusher/src/pusher.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/adapters/pusher/src/pusher.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/adapters/socketio/src/conformance.test.ts": {
@@ -2295,15 +2295,15 @@
       ]
     },
     "source:packages/adapters/websocket/src/index.test.ts": {
-      "fingerprint": "dd7f56449aebb863d4bb03606f865058ff041c586107218eed7d65a01d595f75",
+      "fingerprint": "0a85087e5d5c710a73d10a071379b724fbe6b03621524bc7bdadf35abfb80746",
       "snapshot": {
-        "packages/adapters/websocket/src/index.test.ts": "088609170888d0d9bccae6dd7227d3a29505ca440e573aff891e346e083c4662"
+        "packages/adapters/websocket/src/index.test.ts": "c78303037602461e5e8554c22175747d4e1a6ebb0f312002f6681478c23326df"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: packages/adapters/websocket/src/index.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/adapters/websocket/src/index.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/codegen/src/generateHooks.test.ts": {
@@ -2911,14 +2911,16 @@
       ]
     },
     "source:packages/vue/src/composables/composables.test.ts": {
-      "fingerprint": "a9a0ea64b17bb9211146f717a001ec7125788a797fce420fb2d5972b57d7d0d0",
+      "fingerprint": "c81a8455bea34cac9f19261fc4a66cc57a530dad72bbfcf75ae8b4ab356de109",
       "snapshot": {
-        "packages/vue/src/composables/composables.test.ts": "a7e72f953d24fd67373c661cd151781898c9e68a636ebbe1b6e726653339b8de"
+        "packages/vue/src/composables/composables.test.ts": "6d76e194a549cd773a2f04365bff5c79dbe2b54e46a016257a5b28daf1ad45d3"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: packages/vue/src/composables/composables.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
     },
     "source:packages/vue/src/composables/createChannelEventHooks.ts": {
       "fingerprint": "f252c394f450ede17ba21dece801c6ad45a11061cc58b0a549fbda5d3d0b33f2",
@@ -2933,27 +2935,27 @@
       ]
     },
     "source:packages/vue/src/composables/useNativeChannel.ts": {
-      "fingerprint": "54aef06106f7deacc3b7367edca66796922bfa09b1af45e7829bc49bbbe917f5",
+      "fingerprint": "e275c7bac17306369e35d9853a3abe8a6b544c0f13a7562c62ffece5db8b5ec0",
       "snapshot": {
-        "packages/vue/src/composables/useNativeChannel.ts": "b5cf6b3e9e4c69550b628162f8ff1484b2eaa95a602f0a9f0b67c8688ba78160"
+        "packages/vue/src/composables/useNativeChannel.ts": "e9d291f0216954433258e5817a9c0f506e75b8bae9ac28d61e8438959d1ac936"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Inside an adapter or a binding; what can be seen of it is in the skills above",
       "evidence": [
-        "Changed: packages/vue/src/composables/useNativeChannel.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/vue/src/composables/useNativeChannel.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/vue/src/composables/useNativeConnection.ts": {
-      "fingerprint": "f66eccd83367dd17e173dd35fd1696f27f23340704a21c96f273ce2ae9d37491",
+      "fingerprint": "407a206d4d830d96536418f6f179f1c6d51df00e58e7bb0b4a804fa9536fbd0e",
       "snapshot": {
-        "packages/vue/src/composables/useNativeConnection.ts": "dbd9d8a6457d7f14c3226a1845d703af85b6c2cecb4910c678d8845ef6668423"
+        "packages/vue/src/composables/useNativeConnection.ts": "629458ce9dd7e2a857e21342dae6304965eefb7ed255327c5d02386acc3ccd06"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "Inside an adapter or a binding; what can be seen of it is in the skills above",
       "evidence": [
-        "Changed: packages/vue/src/composables/useNativeConnection.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: packages/vue/src/composables/useNativeConnection.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:packages/vue/src/context/realtimeClientKey.ts": {
@@ -3183,15 +3185,15 @@
       ]
     },
     "source:tests/providers/src/mqttFixture.ts": {
-      "fingerprint": "fdf63f9aab0bfde6605a5f235b3e42e72e3f79d27910cede1b54febafa1684f1",
+      "fingerprint": "09863cbdb90ca63bc7d820fd96a82aeac023c644be9a7a9055cc75cd482fd852",
       "snapshot": {
-        "tests/providers/src/mqttFixture.ts": "ac1b72d72cd1ec61c91fcafdfa1f50755bd8962daff78e28f6be9094c31ff680"
+        "tests/providers/src/mqttFixture.ts": "62a60a0f4c7703c60d1b4f0d26c520cf9cf3dc6072a01ee32511e2777e43683d"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "For the repository only, no skill speaks about it",
       "evidence": [
-        "Changed: tests/providers/src/mqttFixture.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "Changed: tests/providers/src/mqttFixture.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
       ]
     },
     "source:tests/providers/src/providers.test.ts": {
@@ -3419,14 +3421,16 @@
       "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "8cdb4137b64f0e1c7995eb6c6acf1604e15f9e722b43c63088db525269f68694",
+      "fingerprint": "9d05f6017e948ce85d6d4d7036d84058974cb5eb210f22f2431c3af4bf650e0a",
       "snapshot": {
-        "docs/verification.md": "44cd9184dc74b2d2ac2e643501a9ecf918f81dfb313921dc64e48bd23eaa8e42"
+        "docs/verification.md": "ea7f980bbb9f967976681521815bc7112e7100a361fbf319b4085a24362018c5"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "The same correction as in the skills, or a sentence that no skill repeats",
+      "evidence": [
+        "Changed: docs/verification.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
     },
     "source:evals/app/AGENTS.md": {
       "fingerprint": "0cf456c0e09e55504d06e5739d48633e0b34220ccd2a3623a824dbb449bbede1",
@@ -3639,14 +3643,16 @@
       "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "c4e455ccfa70915f4d936ee9303e97c2b0c3756861dab65657fb08675b43d134",
+      "fingerprint": "2af45b394ce97787f0855377e7decafe6980cefe408fb1bf74914e59516f773e",
       "snapshot": {
-        "scripts/mutants.mjs": "f0ca4b42fc1478b40c3f0ca6203e372a3921011e18cef5b375ecbf7f75827e00"
+        "scripts/mutants.mjs": "a0d794c2ebb78f3fe0d1a5830714145c40e3e82079fe315c50ed6b1cdb984067"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "a03468b549c7b5ffe37b9e7d04434712a3881cbc",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: scripts/mutants.mjs at a03468b549c7b5ffe37b9e7d04434712a3881cbc"
+      ]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "d7e612a878672b4621addefbaa746ea8de9838c17d14a07167ce63189e163a1d",
@@ -3739,6 +3745,78 @@
       "outcome": "no-change",
       "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
       "evidence": ["pnpm check passed, with every skill example compiled"]
+    },
+    "source:packages/adapters/mqtt/README.md": {
+      "fingerprint": "73cf6c6ff1a88113670ccdab2a4d0970525100712315b0a94571c66f0604050d",
+      "snapshot": {
+        "packages/adapters/mqtt/README.md": "9913576fa9e17ecd4385088009b147da9b987afeaacf65c18b8221982abe815c"
+      },
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "no-change",
+      "reason": "The same correction as in the skills, or a sentence that no skill repeats",
+      "evidence": [
+        "Changed: packages/adapters/mqtt/README.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
+    },
+    "source:packages/adapters/phoenix/README.md": {
+      "fingerprint": "b39870c0e6e7d056c8404f374d425c55a245ba5d8eb8c69535917f278bc2aba8",
+      "snapshot": {
+        "packages/adapters/phoenix/README.md": "4b892e2f13ad8b60477bcf1ff3301e8a6eeb628af3078f220bb9ecdc5f8a2380"
+      },
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "no-change",
+      "reason": "The same correction as in the skills, or a sentence that no skill repeats",
+      "evidence": [
+        "Changed: packages/adapters/phoenix/README.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
+    },
+    "source:packages/adapters/websocket/src/types/WebSocketLike.ts": {
+      "fingerprint": "51ea1d74653d747d3d9c7f4c9c8c5ef347af7afef8d39d9f5430a775f6de8e89",
+      "snapshot": {
+        "packages/adapters/websocket/src/types/WebSocketLike.ts": "dcc82f50b383ead3784a7fc784135a8536216af11428fce7ef56cab4b3de2e52"
+      },
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "no-change",
+      "reason": "Inside an adapter or a binding; what can be seen of it is in the skills above",
+      "evidence": [
+        "Changed: packages/adapters/websocket/src/types/WebSocketLike.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
+    },
+    "source:packages/vue/src/components/hydration.test.ts": {
+      "fingerprint": "17973c87bc21d3daf790f1589403afceb134365540c2c4ccfa2c1d79714d326f",
+      "snapshot": {
+        "packages/vue/src/components/hydration.test.ts": "3bb303542f1abe06d6d57d11d0d8579d4c9712b0774dbb92cb901c9ebe9129ee"
+      },
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: packages/vue/src/components/hydration.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
+    },
+    "source:packages/vue/src/composables/useConnectionState.ts": {
+      "fingerprint": "0e5efc337067acf1ea670f9c82c55a807ce6d5cd956510a13a5319c1e3c119b2",
+      "snapshot": {
+        "packages/vue/src/composables/useConnectionState.ts": "346903a4270ef8fc8ad57a3e2327c6d8ca04a4bd99842cd423ba227f54a43dbc"
+      },
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "no-change",
+      "reason": "Inside an adapter or a binding; what can be seen of it is in the skills above",
+      "evidence": [
+        "Changed: packages/vue/src/composables/useConnectionState.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
+    },
+    "source:tests/providers/src/mqtt.test.ts": {
+      "fingerprint": "095edd874bf558daac236318045db8048ed8133143c7ba36b4e9ea6cf7f24ce3",
+      "snapshot": {
+        "tests/providers/src/mqtt.test.ts": "547fedf85fe098724ca49f4a5bde4d2f0f36135a18b8ae3fdfdbd8858c3480dc"
+      },
+      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "outcome": "no-change",
+      "reason": "For the repository only, no skill speaks about it",
+      "evidence": [
+        "Changed: tests/providers/src/mqtt.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
     }
   }
 }

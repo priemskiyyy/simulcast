@@ -33,5 +33,6 @@ export const useNativeChannel = (
 
   return useObservableValue(
     () => client.value.channel(toValue(channel)).native,
+    null,
   );
 };

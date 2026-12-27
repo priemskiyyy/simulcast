@@ -25,11 +25,11 @@ const realtime = new RealtimeClient({
 
 ## Behavior
 
-A channel is a topic filter, so `rooms/+` and `rooms/#` work and each publication is routed to every filter its topic matches. `data` is the raw payload `Buffer`, and `native` is the publish packet with its QoS, retain flag, and properties. A granted subscription reports `subscribed`; a rejected one (QoS 128) reports the grant as an error and `unsubscribed`. Because mqtt.js resubscribes silently after a reconnect, channels report `subscribing` while the client is offline and `subscribed` once it reconnects. The connection reports `connecting` after every close unless `reconnectPeriod` is 0.
+A channel is a topic filter, so `rooms/+` and `rooms/#` work and each publication is routed to every filter its topic matches. `data` is the raw payload `Buffer`, and `native` is the publish packet with its QoS, retain flag, and properties. A granted subscription reports `subscribed`; one that the broker refuses (QoS 128) reports the error and `unsubscribed`. One that is asked for without a connection, or whose connection breaks before the answer, stays `subscribing` and is asked for with the next connection. Because mqtt.js resubscribes silently after a reconnect, channels report `subscribing` while the client is offline and `subscribed` once it reconnects. The connection reports `connecting` after every close unless `reconnectPeriod` is 0.
 
 Root wildcard filters (`#` or `+`) exclude topics starting with `$`; subscribe explicitly to `$SYS/#` for system topics. With `reconnectPeriod: 0`, a closed connection reports `disconnected` and its granted subscriptions report `unsubscribed`.
 
-Messages can arrive before the subscription acknowledgement. After a subscription fails, its handler stops receiving publications, including messages received through an overlapping accepted filter. A connection reconnect alone does not grant a rejected subscription; recreating the subscription starts a new attempt.
+Messages can arrive before the subscription acknowledgement. After the broker refused a subscription, its handler stops receiving publications, including messages received through an overlapping accepted filter. A connection reconnect alone does not grant a rejected subscription; recreating the subscription starts a new attempt.
 
 ## Guides
 

@@ -2,6 +2,7 @@ import { createRealtimeAdapter } from "@priemskiyyy/simulcast";
 import type {
   AdapterSubscribeRequest,
   AdapterSubscription,
+  AdapterSubscriptionState,
 } from "@priemskiyyy/simulcast";
 import Pusher from "pusher-js";
 import type { Channel } from "pusher-js";
@@ -10,26 +11,44 @@ import type { PusherPublication } from "src/types/PusherPublication";
 import { CONNECTION_STATES } from "src/utils/constants/connectionStates";
 import { isPusherConnectionState } from "src/utils/isPusherConnectionState";
 
+// What a channel is without its connection: a connection that is over sends nothing for it any more.
+const getWaitingState = (current: string): AdapterSubscriptionState =>
+  isPusherConnectionState(current) &&
+  CONNECTION_STATES[current] === "disconnected"
+    ? "unsubscribed"
+    : "subscribing";
+
 const createSubscription = (
   client: Pusher,
   { channel: name, observer }: AdapterSubscribeRequest<PusherPublication>,
 ): AdapterSubscription<Channel> => {
   // Pusher shares one channel object per name, so it may already be subscribed through the native client.
   const channel = client.subscribe(name);
-  let subscribed = channel.subscribed;
+  let reported: AdapterSubscriptionState | null = null;
+  let isRefused = false;
+
+  const report = (state: AdapterSubscriptionState) => {
+    if (state === reported) {
+      return;
+    }
+
+    reported = state;
+    observer.state(state);
+  };
 
   const handleEvent = (event: string, data: unknown) => {
     if (event === "pusher:subscription_succeeded") {
-      subscribed = true;
-      observer.state("subscribed");
+      isRefused = false;
+      report("subscribed");
       return;
     }
 
     if (event === "pusher:subscription_error") {
       // When the server refuses, pusher-js goes on waiting, and would send nothing for the next consumer.
       channel.subscriptionPending = false;
+      isRefused = true;
       observer.error({ error: data });
-      observer.state("unsubscribed");
+      report("unsubscribed");
       return;
     }
 
@@ -41,23 +60,22 @@ const createSubscription = (
     observer.publication({ event, data, native: { event, data } });
   };
 
-  // Pusher resubscribes silently after a reconnect; report the gap the way the channel experiences it.
+  // Pusher resubscribes silently after a reconnect, and never after an end; report both the way the channel experiences them.
   const handleConnectionChange = ({ current }: { current: string }) => {
-    if (current === "connected") {
+    if (isRefused || current === "connected") {
       return;
     }
 
-    if (!subscribed) {
-      return;
-    }
-
-    subscribed = false;
-    observer.state("subscribing");
+    report(getWaitingState(current));
   };
 
   channel.bind_global(handleEvent);
   client.connection.bind("state_change", handleConnectionChange);
-  observer.state(subscribed ? "subscribed" : "subscribing");
+  report(
+    channel.subscribed
+      ? "subscribed"
+      : getWaitingState(client.connection.state),
+  );
 
   return {
     native: channel,

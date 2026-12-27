@@ -90,6 +90,7 @@ What Simulcast receives from Centrifugo:
 | `publication.native`          | the `PublicationContext`, with its channel, offset, info and tags                       |
 | `publication.event`           | never set                                                                               |
 | connection and channel states | Centrifugo's own states, one to one; `connecting` and `subscribing` cover its retries   |
+| channel `unsubscribed`        | the server ended it, or it ended the connection for good, which is then `disconnected`  |
 | `status.recovered`            | `true` only when the `subscribed` event has both `wasRecovering` and `recovered` `true` |
 | `status.error`                | the subscription's `error` event                                                        |
 

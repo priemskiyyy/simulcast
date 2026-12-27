@@ -60,17 +60,17 @@ and whenever you call it.
 
 ## Known limits
 
-- Phoenix reports `connecting` after a close with code 1000, and does not come
-  back from that one.
-- Supabase closes a socket without channels after about 50 seconds. The
-  connection then says `connecting` until the next channel opens it again.
+- When Phoenix gives up on a heartbeat and the server still answers the close,
+  the connection says `disconnected` until Phoenix has it back, a moment later.
+  It closes with the same code as a server that ends a connection for good.
+- Supabase closes a socket without channels after about 50 seconds, and opens it
+  again with the next channel. The connection says `connecting` in between, so do
+  not show that one as a problem while no channel is used.
 - A Phoenix or Supabase session that is ended while its SDK is reconnecting can
   open one more socket, in a window of about a second, or for as long as an
   access token is pending.
 - Pusher subscribes a channel again after a reconnect if its last consumer left
   before the server had answered. Nobody hears it.
-- A Vue component that hydrates later than its provider starts from the live
-  value, not from the one that the server rendered.
 
 ## Ten minutes with a real phone
 

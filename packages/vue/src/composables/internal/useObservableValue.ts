@@ -1,5 +1,6 @@
 import type { ObservableValue } from "@priemskiyyy/simulcast";
 import {
+  getCurrentInstance,
   onMounted,
   onWatcherCleanup,
   shallowReadonly,
@@ -7,15 +8,24 @@ import {
   watch,
 } from "vue";
 
+// Vue gives the vnode of a component that it hydrates the element of the server, before its setup.
+const isHydrating = () => {
+  const el = getCurrentInstance()?.vnode.el;
+
+  return el !== null && el !== undefined;
+};
+
 /**
  * Mirrors an observable into a shallow ref. The getter is tracked, so a new
  * observable is followed when its inputs change. Subscribing waits for mount,
- * which keeps server rendering and hydration on the initial snapshot.
+ * and hydration starts from the server's value, also when the provider has
+ * connected by then.
  */
 export const useObservableValue = <TValue>(
   observable: () => ObservableValue<TValue>,
+  serverValue: TValue,
 ) => {
-  const value = shallowRef(observable().get());
+  const value = shallowRef(isHydrating() ? serverValue : observable().get());
 
   onMounted(() => {
     watch(

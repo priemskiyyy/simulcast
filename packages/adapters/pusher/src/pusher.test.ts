@@ -129,6 +129,51 @@ test("a subscribed channel reports subscribing across a reconnect exactly once",
   connection.dispose();
 });
 
+test.each(["disconnected", "failed"])(
+  "a connection that is %s for good ends its channels until somebody connects it again",
+  (over) => {
+    const connection = pusher(configuration).connect(connectionObserver());
+    const observer = subscriptionObserver();
+    const refused = subscriptionObserver();
+    const late = subscriptionObserver();
+    const { native: channel } = connection.subscribe({
+      channel: "rooms",
+      observer,
+    });
+    const { native: refusing } = connection.subscribe({
+      channel: "private-rooms",
+      observer: refused,
+    });
+
+    changeConnectionState(connection.native, "connected");
+    channel.emit("pusher:subscription_succeeded", {});
+    refusing.emit("pusher:subscription_error", { status: 403 });
+    changeConnectionState(connection.native, over);
+    expect(observer.state).toHaveBeenLastCalledWith("unsubscribed");
+
+    connection.subscribe({ channel: "late", observer: late });
+    expect(late.state.mock.calls).toEqual([["unsubscribed"]]);
+
+    changeConnectionState(connection.native, "connecting");
+    expect(late.state).toHaveBeenLastCalledWith("subscribing");
+    changeConnectionState(connection.native, "connected");
+    channel.emit("pusher:subscription_succeeded", {});
+
+    expect(observer.state.mock.calls).toEqual([
+      ["subscribing"],
+      ["subscribed"],
+      ["unsubscribed"],
+      ["subscribing"],
+      ["subscribed"],
+    ]);
+    expect(refused.state.mock.calls).toEqual([
+      ["subscribing"],
+      ["unsubscribed"],
+    ]);
+    connection.dispose();
+  },
+);
+
 test("a channel already subscribed through the native client reports subscribed immediately", () => {
   const adapter = pusher(configuration);
   const connection = adapter.connect(connectionObserver());

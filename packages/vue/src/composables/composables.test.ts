@@ -74,6 +74,33 @@ test("the provider connects after mount, exposes the client as a ref, and discon
   expect(client.native.get()).toBeNull();
 });
 
+test("a component that mounts after its provider has connected never shows a value from before", async () => {
+  const { client } = createHarness({
+    onConnect: (connection) => connection.observer.state("connected"),
+  });
+  const isShown = ref(false);
+  const rendered: string[] = [];
+  const Late = defineComponent(() => {
+    const connection = useConnectionState();
+
+    return () => {
+      rendered.push(connection.value);
+
+      return null;
+    };
+  });
+  const wrapper = mountInProvider(
+    { client },
+    () => () => (isShown.value ? h(Late) : null),
+  );
+
+  isShown.value = true;
+  await nextTick();
+
+  expect(rendered).toEqual(["connected"]);
+  wrapper.unmount();
+});
+
 test("composables require a provider", () => {
   const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
 
