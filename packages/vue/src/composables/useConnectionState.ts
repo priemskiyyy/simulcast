@@ -14,5 +14,5 @@ import { useRealtimeClient } from "src/composables/useRealtimeClient";
 export const useConnectionState = () => {
   const client = useRealtimeClient();
 
-  return useObservableValue(() => client.value.connection);
+  return useObservableValue(() => client.value.connection, "disconnected");
 };

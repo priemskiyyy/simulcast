@@ -7,6 +7,7 @@ beforeEach(() => {
   vi.spyOn(Centrifuge.prototype, "connect").mockImplementation(function (
     this: Centrifuge,
   ) {
+    this.state = State.Connecting;
     this.emit("state", {
       oldState: State.Disconnected,
       newState: State.Connecting,

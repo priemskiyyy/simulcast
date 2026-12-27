@@ -22,6 +22,7 @@ beforeEach(() => {
   vi.spyOn(Centrifuge.prototype, "connect").mockImplementation(function (
     this: Centrifuge,
   ) {
+    this.state = State.Connecting;
     this.emit("state", {
       oldState: State.Disconnected,
       newState: State.Connecting,
@@ -163,6 +164,83 @@ test("subscribe creates one native subscription that maps states, publications, 
   expect(observer.state).toHaveBeenCalledTimes(2);
   expect(observer.publication).toHaveBeenCalledTimes(1);
   expect(observer.error).toHaveBeenCalledTimes(1);
+  connection.dispose();
+});
+
+/** What a Centrifugo server answers, just enough for the real client. */
+class FakeSocket {
+  static latest: FakeSocket | null = null;
+  readyState = 0;
+  onopen: (() => void) | null = null;
+  onclose: ((event: object) => void) | null = null;
+  onerror: ((event: object) => void) | null = null;
+  onmessage: ((event: { data: string }) => void) | null = null;
+
+  constructor() {
+    FakeSocket.latest = this;
+    queueMicrotask(() => {
+      this.readyState = 1;
+      this.onopen?.();
+    });
+  }
+
+  send(data: string) {
+    for (const line of data.split("\n")) {
+      const { id, connect }: { id?: number; connect?: object } =
+        JSON.parse(line);
+
+      if (id === undefined) {
+        continue;
+      }
+
+      this.receive(
+        connect === undefined
+          ? { id, subscribe: {} }
+          : { id, connect: { client: "one", version: "6" } },
+      );
+    }
+  }
+
+  receive(reply: object) {
+    queueMicrotask(() => this.onmessage?.({ data: JSON.stringify(reply) }));
+  }
+
+  close() {
+    this.readyState = 3;
+  }
+}
+
+test("a connection that the server ends for good ends its channels until somebody connects it again", async () => {
+  vi.mocked(Centrifuge.prototype.connect).mockRestore();
+
+  const connecting = connectionObserver();
+  const connection = centrifugo({
+    transport,
+    options: { websocket: FakeSocket },
+  }).connect(connecting);
+  const observer = subscriptionObserver();
+  const late = subscriptionObserver();
+
+  connection.subscribe({ channel: "rooms:one", observer });
+  await expect.poll(() => observer.state.mock.lastCall?.[0]).toBe("subscribed");
+
+  // Codes from 3500 to 3999 tell the client not to come back.
+  FakeSocket.latest?.receive({
+    push: { disconnect: { code: 3500, reason: "invalid token" } },
+  });
+  await expect
+    .poll(() => connecting.state.mock.lastCall?.[0])
+    .toBe("disconnected");
+  expect(observer.state.mock.lastCall?.[0]).toBe("unsubscribed");
+
+  connection.subscribe({ channel: "rooms:late", observer: late });
+  expect(late.state.mock.calls).toEqual([["unsubscribed"]]);
+
+  connection.native.connect();
+  expect(observer.state.mock.lastCall?.[0]).toBe("subscribing");
+  expect(late.state.mock.lastCall?.[0]).toBe("subscribing");
+  await expect.poll(() => observer.state.mock.lastCall?.[0]).toBe("subscribed");
+  await expect.poll(() => late.state.mock.lastCall?.[0]).toBe("subscribed");
   connection.dispose();
 });
 

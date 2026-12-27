@@ -272,6 +272,18 @@ const bindings = [
   },
   {
     file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    describes: "a late hydration starts from the live value",
+    find: "isHydrating() ? serverValue : observable().get()",
+    replace: "observable().get()",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
+    describes: "a component that mounts starts from the server's value",
+    find: "isHydrating() ? serverValue : observable().get()",
+    replace: "serverValue",
+  },
+  {
+    file: "packages/vue/src/composables/internal/useObservableValue.ts",
     describes: "Vue shows the value of the old client",
     find: "        value.value = current.get();\n        onWatcherCleanup(",
     replace: "        onWatcherCleanup(",
@@ -382,6 +394,88 @@ const adapters = [
     replace: "",
   },
   {
+    file: adapter("centrifugo"),
+    describes: "a channel waits for a connection that is over",
+    find: `    CONNECTION_STATES[client.state] === "disconnected"
+      ? "unsubscribed"`,
+    replace: `    CONNECTION_STATES[client.state] === "disconnected"
+      ? "subscribing"`,
+  },
+  {
+    file: adapter("centrifugo"),
+    describes: "a channel does not say that its connection is back",
+    find: '  client.on("state", handleConnectionState);\n',
+    replace: "",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "a filter that is asked for without a connection is lost",
+    find: 'if (outcome === "waiting") {',
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "a channel is said to be subscribed that nobody asked for again",
+    find: "if (client.options.resubscribe === false) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "a connection that breaks is taken for the answer of the broker",
+    find: "if (error !== null && !client.connected && isReconnecting(client)) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "without retries a lost connection is waited for",
+    find: "if (error !== null && !client.connected && isReconnecting(client)) {",
+    replace: "if (error !== null && !client.connected) {",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "a filter that mqtt.js still remembers is not asked for again",
+    find: "    filters.resubscribe = true;\n",
+    replace: "",
+  },
+  {
+    file: adapter("phoenix"),
+    describes: "a connection that the server ended is waited for",
+    find: "isOver = code === NORMAL_CLOSE;",
+    replace: "isOver = false;",
+  },
+  {
+    file: adapter("phoenix"),
+    describes:
+      "a channel that the server closed comes back with the connection",
+    find: 'if (!isOver() || channel.state === "closed") {',
+    replace: "if (!isOver()) {",
+  },
+  {
+    file: adapter("phoenix"),
+    describes: "a channel does not say that its connection is back",
+    find: "      isEnded = false;\n      reportWaiting();",
+    replace: "      isEnded = false;",
+  },
+  {
+    file: adapter("phoenix"),
+    describes: "the timeout of a join without a name throws",
+    find: "if (event === null || isProtocolEvent(event)) {",
+    replace: "if (isProtocolEvent(event!)) {",
+  },
+  {
+    file: adapter("pusher"),
+    describes: "a channel waits for a connection that is over",
+    find: 'CONNECTION_STATES[current] === "disconnected"\n    ? "unsubscribed"',
+    replace:
+      'CONNECTION_STATES[current] === "disconnected"\n    ? "subscribing"',
+  },
+  {
+    file: adapter("pusher"),
+    describes: "a refused channel waits again when the connection breaks",
+    find: 'if (isRefused || current === "connected") {',
+    replace: 'if (current === "connected") {',
+  },
+  {
     file: adapter("mqtt"),
     describes: "MQTT hears a filter that the broker rejected",
     find: 'if (outcome === "rejected") {',
@@ -408,8 +502,8 @@ const adapters = [
   {
     file: adapter("phoenix"),
     describes: "Phoenix protocol frames arrive as publications",
-    find: "if (isProtocolEvent(event)) {",
-    replace: "if (false) {",
+    find: "if (event === null || isProtocolEvent(event)) {",
+    replace: "if (event === null) {",
   },
   {
     file: adapter("phoenix"),
@@ -426,8 +520,7 @@ const adapters = [
   {
     file: adapter("pusher"),
     describes: "nobody hears that Pusher lost the connection",
-    find: `    subscribed = false;
-    observer.state("subscribing");`,
+    find: "    report(getWaitingState(current));",
     replace: "",
   },
   {

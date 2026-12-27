@@ -12,16 +12,25 @@ import type { PhoenixPublication } from "src/types/PhoenixPublication";
 const isProtocolEvent = (event: string) =>
   event.startsWith("phx_") || event.startsWith("chan_reply_");
 
+// Phoenix takes this as the server's wish to end the connection, and opens it again only when a hidden page is visible.
+const NORMAL_CLOSE = 1000;
+
 const createSubscription = (
   socket: Socket,
   { channel: topic, observer }: AdapterSubscribeRequest<PhoenixPublication>,
   params: object | undefined,
+  isOver: () => boolean,
 ): AdapterSubscription<Channel> => {
   const channel = socket.channel(topic, params);
 
   // `onMessage` is Phoenix's hook for every incoming event; it must hand the payload back.
-  channel.onMessage = (event: string, payload: unknown, ref: unknown) => {
-    if (isProtocolEvent(event)) {
+  channel.onMessage = (
+    event: string | null,
+    payload: unknown,
+    ref: unknown,
+  ) => {
+    // The timeout of a join that broke with its connection has lost its name.
+    if (event === null || isProtocolEvent(event)) {
       return payload;
     }
 
@@ -33,24 +42,48 @@ const createSubscription = (
     return payload;
   };
 
-  // Phoenix rejoins after errors and timeouts until the channel leaves.
+  // Phoenix rejoins after errors and timeouts until the channel leaves, while its socket comes back.
+  const reportWaiting = () =>
+    observer.state(isOver() ? "unsubscribed" : "subscribing");
   const reportRetry = (reason: unknown) => {
     observer.error({ error: reason });
-    observer.state("subscribing");
+    reportWaiting();
   };
+
+  let isEnded = isOver();
+
+  const refs = [
+    socket.onClose(() => {
+      if (!isOver() || channel.state === "closed") {
+        return;
+      }
+
+      isEnded = true;
+      reportWaiting();
+    }),
+    socket.onOpen(() => {
+      if (!isEnded) {
+        return;
+      }
+
+      isEnded = false;
+      reportWaiting();
+    }),
+  ];
 
   channel.onError(reportRetry);
   channel.onClose(() => observer.state("unsubscribed"));
-  observer.state("subscribing");
+  reportWaiting();
   channel
     .join()
     .receive("ok", () => observer.state("subscribed"))
     .receive("error", reportRetry)
-    .receive("timeout", () => observer.state("subscribing"));
+    .receive("timeout", reportWaiting);
 
   return {
     native: channel,
     dispose: () => {
+      socket.off(refs);
       channel.leave();
     },
   };
@@ -79,10 +112,16 @@ export const phoenix = ({
     name: "phoenix",
     connect: (observer) => {
       const socket = new Socket(url, options);
+      let isOver = false;
       const refs = [
-        socket.onOpen(() => observer.state("connected")),
-        // Phoenix reconnects after every close until `disconnect()`, which only dispose calls.
-        socket.onClose(() => observer.state("connecting")),
+        socket.onOpen(() => {
+          isOver = false;
+          observer.state("connected");
+        }),
+        socket.onClose(({ code }) => {
+          isOver = code === NORMAL_CLOSE;
+          observer.state(isOver ? "disconnected" : "connecting");
+        }),
         socket.onError((error: unknown) => observer.error({ error })),
       ];
 
@@ -98,6 +137,7 @@ export const phoenix = ({
             typeof getChannelParams === "function"
               ? getChannelParams(request.channel)
               : undefined,
+            () => isOver,
           ),
         dispose: () => {
           socket.off(refs);

@@ -1,6 +1,6 @@
 import { Socket } from "phoenix";
 import { phoenix } from "src/phoenix";
-import { expect, test, vi } from "vitest";
+import { expect, onTestFinished, test, vi } from "vitest";
 
 type Frame = [unknown, unknown, string, string, unknown];
 
@@ -40,8 +40,10 @@ class FakeTransport {
     this.onmessage?.({ data: JSON.stringify(frame) });
   }
 
-  reply(event: string, status: string, response: object) {
-    const join = this.sent.find((frame) => frame[3] === event);
+  reply(event: string, status: string, response: object, topic = "room:1") {
+    const join = this.sent.find(
+      (frame) => frame[2] === topic && frame[3] === event,
+    );
 
     if (join === undefined) {
       throw new Error(`Expected a ${event} frame`);
@@ -168,6 +170,64 @@ test("a rejected join reports the reason and keeps retrying", () => {
     error: { reason: "unauthorized" },
   });
   expect(observer.state.mock.calls).toEqual([["subscribing"], ["subscribing"]]);
+  connection.dispose();
+});
+
+test("a connection that the server ends with 1000 is over, and its channels with it, until somebody opens it again", () => {
+  const connecting = connectionObserver();
+  const connection = phoenix(configuration()).connect(connecting);
+  const transport = latestTransport();
+  const joined = subscriptionObserver();
+  const refused = subscriptionObserver();
+  const late = subscriptionObserver();
+
+  transport.open();
+  connection.subscribe({ channel: "room:1", observer: joined });
+  transport.reply("phx_join", "ok", {});
+
+  connection.subscribe({ channel: "room:2", observer: refused });
+  transport.reply("phx_join", "ok", {}, "room:2");
+  transport.receive([null, null, "room:2", "phx_close", {}]);
+  expect(refused.state).toHaveBeenLastCalledWith("unsubscribed");
+
+  transport.drop(1000);
+  expect(connecting.state).toHaveBeenLastCalledWith("disconnected");
+  expect(joined.state).toHaveBeenLastCalledWith("unsubscribed");
+
+  connection.subscribe({ channel: "room:3", observer: late });
+  expect(late.state.mock.calls).toEqual([["unsubscribed"]]);
+
+  // As Phoenix does itself when a hidden page is visible again.
+  connection.native.disconnect(() => connection.native.connect());
+
+  const next = latestTransport();
+
+  next.open();
+  expect(connecting.state).toHaveBeenLastCalledWith("connected");
+  expect(joined.state).toHaveBeenLastCalledWith("subscribing");
+  expect(late.state).toHaveBeenLastCalledWith("subscribing");
+  expect(refused.state).toHaveBeenLastCalledWith("unsubscribed");
+  next.reply("phx_join", "ok", {});
+  expect(joined.state).toHaveBeenLastCalledWith("subscribed");
+  connection.dispose();
+});
+
+test("a join that is not answered does not wake a channel of a connection that is over", () => {
+  vi.useFakeTimers();
+  onTestFinished(() => {
+    vi.useRealTimers();
+  });
+
+  const connection = phoenix(configuration()).connect(connectionObserver());
+  const transport = latestTransport();
+  const observer = subscriptionObserver();
+
+  transport.open();
+  connection.subscribe({ channel: "room:1", observer });
+  transport.drop(1000);
+  vi.advanceTimersByTime(30_000);
+
+  expect(observer.state).toHaveBeenLastCalledWith("unsubscribed");
   connection.dispose();
 });
 

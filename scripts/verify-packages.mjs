@@ -27,7 +27,7 @@ const secondCompiler = JSON.parse(
   readFileSync(path.join(workspace, "tools/typescript-7/package.json"), "utf8"),
 );
 // Whoever uses Simulcast may still have the last TypeScript 5, or already 7.
-// simulcast-codegen takes TypeScript 5 only, so that one is the consumer's own.
+// simulcast-codegen takes 5 and 6. The oldest is the consumer's own.
 const COMPILERS = {
   typescript: "5.8.3",
   "typescript-6": `npm:typescript@${rootPackage.devDependencies.typescript}`,
@@ -461,6 +461,18 @@ assert.deepEqual(connections, []);\n`,
   assert.equal(invalidArguments.stdout, "");
   run(process.execPath, [cli, "generate"]);
   run(process.execPath, [cli, "check"]);
+  writeFileSync(
+    path.join(consumer, "typescript-6.mjs"),
+    `import { registerHooks } from "node:module";
+registerHooks({
+  resolve: (name, context, next) =>
+    name === "typescript"
+      ? next("typescript-6", { ...context, parentURL: import.meta.url })
+      : next(name, context),
+});\n`,
+  );
+  // Both compilers have to write the same hooks, or a team with both would see them change.
+  run(process.execPath, ["--import", "./typescript-6.mjs", cli, "check"]);
   // Most applications leave exactOptionalPropertyTypes off, and it changes what a type accepts.
   await Promise.all(
     Object.keys(COMPILERS).flatMap((compiler) =>

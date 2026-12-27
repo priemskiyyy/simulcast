@@ -63,9 +63,10 @@ What Simulcast receives from Pusher:
 | `publication.native`                 | `{ event, data }`                                                        |
 | channel `subscribed`                 | `pusher:subscription_succeeded`                                          |
 | channel `error`, then `unsubscribed` | `pusher:subscription_error`, with Pusher's error in `status.error.error` |
-| channel `subscribing`                | after subscribe, and again whenever the connection leaves `connected`    |
+| channel `subscribing`                | after subscribe, and again while the connection comes back               |
 | connection `connecting`              | Pusher's `unavailable`, while pusher-js keeps retrying                   |
-| connection `disconnected`            | Pusher's `failed` and `initialized`                                      |
+| connection `disconnected`            | Pusher's `failed`, `disconnected` and `initialized`                      |
+| channel `unsubscribed`, no `error`   | the connection is `disconnected`, so pusher-js sends nothing any more    |
 | `status.recovered`                   | always `false`, because Pusher does not replay missed events             |
 
 Other `pusher:` events never become publications. Examples are `pusher:member_added`, `pusher:member_removed` and `pusher:subscription_count`; listen for them on the native channel.

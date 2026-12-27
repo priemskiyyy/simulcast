@@ -47,7 +47,7 @@ This skill builds on `@priemskiyyy/simulcast#typed-events`, which defines the ev
 pnpm add -D @priemskiyyy/simulcast-codegen typescript
 ```
 
-It needs Node 22.18 or later, and TypeScript 5.8 or later but below 6.
+It needs Node 22.18 or later, and TypeScript 5.8 or later but below 7.
 
 ```ts
 // src/realtime/Events.ts

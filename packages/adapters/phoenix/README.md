@@ -25,7 +25,7 @@ const realtime = new RealtimeClient({
 
 ## Behavior
 
-A channel is a Phoenix topic. Every event the server pushes on it becomes a publication whose `event` is the event name and whose `native` holds the event, payload, and ref; `phx_` and reply frames are not publications. A successful join reports `subscribed`; rejected joins report the reason as an error and `subscribing`. A timed out join reports `subscribing` without a separate error. Phoenix keeps rejoining until the channel leaves. The socket reports `connecting` after every close for the same reason.
+A channel is a Phoenix topic. Every event the server pushes on it becomes a publication whose `event` is the event name and whose `native` holds the event, payload, and ref; `phx_` and reply frames are not publications. A successful join reports `subscribed`; rejected joins report the reason as an error and `subscribing`. A timed out join reports `subscribing` without a separate error. Phoenix keeps rejoining until the channel leaves. The socket reports `connecting` after a close for the same reason. Code 1000 is the exception: Phoenix takes it as the wish of the server and stays away, so the socket reports `disconnected` and its channels `unsubscribed`. In a browser Phoenix comes back when a hidden page is visible again; otherwise replace the session.
 
 ## Guides
 

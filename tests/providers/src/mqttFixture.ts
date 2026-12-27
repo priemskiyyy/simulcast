@@ -7,7 +7,19 @@ import { expect, onTestFinished } from "vitest";
 import { listen } from "./listen";
 import type { NetworkProviderFixture } from "./ProviderFixture";
 
-export const mqttFixture = async () => {
+type MqttFixtureOptions = {
+  /** The first connections are cut before the broker hears of them, as when it is down. */
+  refusals?: number;
+  /** The first SUBSCRIBE cuts the connection instead of being answered. */
+  cutsFirstSubscribe?: boolean;
+};
+
+export const mqttFixture = async ({
+  refusals = 0,
+  cutsFirstSubscribe = false,
+}: MqttFixtureOptions = {}) => {
+  let refused = 0;
+  let isCut = !cutsFirstSubscribe;
   const broker = await Aedes.createBroker({
     authenticate: (_client, username, password, done) => {
       done(
@@ -15,7 +27,14 @@ export const mqttFixture = async () => {
         username === "test-user" && password?.toString() === "test-token",
       );
     },
-    authorizeSubscribe: (_client, subscription, done) => {
+    authorizeSubscribe: (client, subscription, done) => {
+      if (client !== null && !isCut) {
+        isCut = true;
+        client.conn.destroy();
+
+        return;
+      }
+
       done(null, subscription.topic === "denied" ? null : subscription);
     },
   });
@@ -45,7 +64,16 @@ export const mqttFixture = async () => {
       subscriptions.get(client)?.delete(topic);
     }
   });
-  const server = createServer(broker.handle);
+  const server = createServer((socket) => {
+    if (refused < refusals) {
+      refused++;
+      socket.destroy();
+
+      return;
+    }
+
+    broker.handle(socket);
+  });
   onTestFinished(async () => {
     await new Promise<void>((resolve) => broker.close(() => resolve()));
     await new Promise<void>((resolve, reject) =>
@@ -88,6 +116,7 @@ export const mqttFixture = async () => {
     },
     connections: () => clients.size,
     accepted: () => accepted,
+    refused: () => refused,
     drop: () => {
       for (const client of clients) {
         client.conn.destroy();
@@ -96,5 +125,6 @@ export const mqttFixture = async () => {
   } satisfies NetworkProviderFixture & {
     url: string;
     count: (channel: string) => number;
+    refused: () => number;
   };
 };

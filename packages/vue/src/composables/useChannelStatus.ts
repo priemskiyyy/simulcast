@@ -1,3 +1,4 @@
+import { DETACHED_CHANNEL_STATUS } from "@priemskiyyy/simulcast";
 import { useObservableValue } from "src/composables/internal/useObservableValue";
 import { useRealtimeClient } from "src/composables/useRealtimeClient";
 import type { ChannelInput } from "src/types/ChannelInput";
@@ -17,5 +18,6 @@ export const useChannelStatus = (channel: ChannelInput) => {
 
   return useObservableValue(
     () => client.value.channel(toValue(channel)).status,
+    DETACHED_CHANNEL_STATUS,
   );
 };

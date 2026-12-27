@@ -38,6 +38,17 @@ const grantSubscription = (
   callback(null, [{ topic: String(filter), qos }]);
 };
 
+// As mqtt.js does: the state first, then the event.
+const open = (client: MqttClient) => {
+  client.connected = true;
+  client.emit("connect", { cmd: "connack", sessionPresent: false });
+};
+
+const close = (client: MqttClient) => {
+  client.connected = false;
+  client.emit("close");
+};
+
 // Never connected, the real `end` reaches for a stream that does not exist.
 beforeEach(() => {
   vi.spyOn(MqttClient.prototype, "connect").mockImplementation(function (
@@ -50,6 +61,9 @@ beforeEach(() => {
   ) {
     return this;
   });
+  // With a connection they would write to its stream.
+  vi.spyOn(MqttClient.prototype, "subscribe").mockReturnThis();
+  vi.spyOn(MqttClient.prototype, "unsubscribe").mockReturnThis();
 });
 
 test("creating the adapter opens nothing", () => {
@@ -114,6 +128,7 @@ test("subscribe grants one filter that routes matching topics until disposed", (
   });
   const connection = adapter.connect(connectionObserver());
   const client = connection.native;
+  open(client);
   vi.spyOn(client, "subscribe");
   const unsubscribe = vi.spyOn(client, "unsubscribe");
   const observer = subscriptionObserver();
@@ -141,9 +156,9 @@ test("subscribe grants one filter that routes matching topics until disposed", (
     native: packet,
   });
   client.emit("offline");
-  client.emit("close");
+  close(client);
   expect(observer.state).toHaveBeenLastCalledWith("subscribing");
-  client.emit("connect", { cmd: "connack", sessionPresent: false });
+  open(client);
   expect(observer.state).toHaveBeenLastCalledWith("subscribed");
 
   subscription.dispose();
@@ -160,6 +175,7 @@ test("a rejected or failed subscription reports the reason and stops", () => {
   const adapter = mqtt(configuration);
   const connection = adapter.connect(connectionObserver());
   const client = connection.native;
+  open(client);
   vi.spyOn(client, "subscribe");
   const rejected = subscriptionObserver();
   const failed = subscriptionObserver();
@@ -183,6 +199,7 @@ test("a rejected or failed subscription reports the reason and stops", () => {
 test("matching messages arrive while acknowledgement is pending and after it succeeds", () => {
   const connection = mqtt(configuration).connect(connectionObserver());
   const client = connection.native;
+  open(client);
   vi.spyOn(client, "subscribe");
   const observer = subscriptionObserver();
   connection.subscribe({ channel: "rooms/+", observer });
@@ -216,6 +233,7 @@ test.each(["rejected grant", "callback error"])(
   (failure) => {
     const connection = mqtt(configuration).connect(connectionObserver());
     const client = connection.native;
+    open(client);
     const subscribe = vi.spyOn(client, "subscribe");
     const observer = subscriptionObserver();
     const payload = Buffer.from("received through another filter");
@@ -238,8 +256,8 @@ test.each(["rejected grant", "callback error"])(
       }
       callback(new Error("subscription failed"));
     }
-    client.emit("close");
-    client.emit("connect", { cmd: "connack", sessionPresent: false });
+    close(client);
+    open(client);
     client.emit(
       "message",
       "rooms/one",
@@ -256,6 +274,75 @@ test.each(["rejected grant", "callback error"])(
     connection.dispose();
   },
 );
+
+test("a filter that is asked for without a connection waits for it, and is asked for again when it breaks before the answer", () => {
+  const connection = mqtt(configuration).connect(connectionObserver());
+  const client = connection.native;
+  const subscribe = vi.spyOn(client, "subscribe");
+  const observer = subscriptionObserver();
+
+  connection.subscribe({ channel: "rooms/one", observer });
+  close(client);
+  expect(subscribe).not.toHaveBeenCalled();
+
+  open(client);
+  expect(subscribe).toHaveBeenCalledTimes(1);
+
+  const callback = subscribe.mock.calls.at(-1)?.[2];
+
+  close(client);
+  callback?.(new Error("Connection closed"));
+  expect(observer.state.mock.calls).toEqual([["subscribing"]]);
+
+  open(client);
+  expect(subscribe).toHaveBeenCalledTimes(2);
+  // Without it mqtt.js answers for the broker, because it remembers the filter.
+  expect(subscribe.mock.lastCall?.[0]).toEqual({
+    "rooms/one": { qos: 0 },
+    resubscribe: true,
+  });
+  grantSubscription(client, 0);
+  expect(observer.state).toHaveBeenLastCalledWith("subscribed");
+  expect(observer.error).not.toHaveBeenCalled();
+  connection.dispose();
+});
+
+test("a filter is asked for again when the application keeps mqtt.js from doing it", () => {
+  const adapter = mqtt({ ...configuration, options: { resubscribe: false } });
+  const connection = adapter.connect(connectionObserver());
+  const observer = subscriptionObserver();
+  const client = connection.native;
+  const { subscribe } = client;
+
+  open(client);
+  connection.subscribe({ channel: "rooms/one", observer });
+  grantSubscription(client, 0);
+  close(client);
+  open(client);
+
+  expect(subscribe).toHaveBeenCalledTimes(2);
+  expect(observer.state).toHaveBeenLastCalledWith("subscribing");
+  grantSubscription(client, 0);
+  expect(observer.state).toHaveBeenLastCalledWith("subscribed");
+  connection.dispose();
+});
+
+test("without retries a connection that is lost before the answer ends the subscription", () => {
+  const adapter = mqtt({ ...configuration, options: { reconnectPeriod: 0 } });
+  const connection = adapter.connect(connectionObserver());
+  const client = connection.native;
+  const subscribe = vi.spyOn(client, "subscribe");
+  const observer = subscriptionObserver();
+  const error = new Error("Connection closed");
+
+  connection.subscribe({ channel: "rooms/one", observer });
+  close(client);
+  subscribe.mock.calls.at(-1)?.[2]?.(error);
+
+  expect(observer.error).toHaveBeenCalledExactlyOnceWith({ error });
+  expect(observer.state).toHaveBeenLastCalledWith("unsubscribed");
+  connection.dispose();
+});
 
 test("native types flow from the adapter into the client", () => {
   const client = new RealtimeClient({ adapter: mqtt(configuration) });
