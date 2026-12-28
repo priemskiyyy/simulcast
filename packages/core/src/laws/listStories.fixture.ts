@@ -21,6 +21,10 @@ const MOMENTS: Moment[] = [
   "status",
   "connection",
   "native",
+  "native subscription",
+  "diagnostic of the connection",
+  "diagnostic of the channel",
+  "diagnostic of the runtime",
   "opening connection",
   "closing connection",
   "opening subscription",
@@ -29,7 +33,7 @@ const MOMENTS: Moment[] = [
 
 /** Here a provider can throw. */
 const PROVIDER_MOMENTS = MOMENTS.filter((moment) =>
-  / (?:sub|conn)/.test(moment),
+  /^(?:opening|closing) /.test(moment),
 );
 
 const FAILURES: Inside[] = PROVIDER_MOMENTS.map((moment) => ({

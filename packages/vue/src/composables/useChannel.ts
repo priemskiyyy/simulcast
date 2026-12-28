@@ -39,19 +39,26 @@ export const useChannel = <TData = unknown>(
     return onEvent(options.parse(publication.data), publication);
   };
 
+  const isEnabled = () => toValue(options.enabled) ?? true;
+
   onMounted(() => {
     watch(
-      [
-        () => client.value,
-        () => toValue(channel),
-        () => toValue(options.enabled) ?? true,
-      ],
+      [() => client.value, () => toValue(channel), isEnabled],
       ([current, name, enabled]) => {
         if (!enabled) {
           return;
         }
 
-        onWatcherCleanup(current.channel(name).subscribe(handlePublication));
+        onWatcherCleanup(
+          current.channel(name).subscribe((publication) => {
+            // The application has moved on already, and Vue follows at the end of the tick.
+            if (!isEnabled() || toValue(channel) !== name) {
+              return;
+            }
+
+            return handlePublication(publication);
+          }),
+        );
       },
       { immediate: true },
     );

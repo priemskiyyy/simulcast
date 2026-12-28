@@ -53,21 +53,19 @@
       ]
     },
     "skill:packages/adapters/websocket/skills/websocket-adapter/SKILL.md": {
-      "fingerprint": "e9e9244d989f8156a56067e6928c2ca45b37d1cde73897407355550d025aa5b1",
+      "fingerprint": "bb33e6a23dadb7fbd03a4b3299c80f416eae35b25963b4dfd31b22606bb794b4",
       "snapshot": {
         "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "8b975a634826f686df979c8a8fc1c723a28137e85a2c232f9ec42542cd0e7639",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
-        "packages/adapters/websocket/src/websocket.ts": "2e806f69953eb366a068f03df65ba60acecc9133d7d7e53e8d63945c37435fe1"
+        "packages/adapters/websocket/src/websocket.ts": "e24052dee53d15500939a81b55afc866ae5eaad155884b8e23a8034a80d4efc9"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Read against the diff: the sentences that changed are not in this skill",
-      "evidence": [
-        "Changed: docs/adapters.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
-      ]
+      "reason": "`url` is asked before every open and `reconnectDelay` after a close, as the skill says. Only a connection that ends inside of one of them is affected, and it stays closed.",
+      "evidence": ["The skill read against websocket.ts and its tests"]
     },
     "skill:packages/codegen/skills/generate-event-hooks/SKILL.md": {
       "fingerprint": "e8342b0fa152948a1e58520a5b84b9ba8b6b1e28ec31928d5a5f0bd2fed72a0d",
@@ -91,24 +89,22 @@
       ]
     },
     "skill:packages/core/skills/migrate-to-simulcast/SKILL.md": {
-      "fingerprint": "e7f7cf2b7fb0caa41354a87e68c01491988810faa23e52ef3c84762fe6621a57",
+      "fingerprint": "6d326854646b6538568126cec923f88006d8a5fef4acd57dd49dad237939b951",
       "snapshot": {
         "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/core/skills/migrate-to-simulcast/SKILL.md": "db040283773694a5a32478ff072239b987a5866b870313e611be27d6d5795355",
-        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
+        "packages/core/src/utils/RealtimeClient.ts": "b4f41f7c7ab86cd2d3596aae1526c1be8e60a7806811769130ded6c1d7adaddf"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Read against the diff: the sentences that changed are not in this skill",
-      "evidence": [
-        "Changed: docs/adapters.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
-      ]
+      "reason": "The skill replaces connection listeners with the status hooks, and what those show is as it was.",
+      "evidence": ["The skill read against the diff of RealtimeClient.ts"]
     },
     "skill:packages/core/skills/presence-and-native-apis/SKILL.md": {
-      "fingerprint": "720ff599b3b947e8e2218c2bd4e9a5e30a4d88d2252a870ff5992762931ded56",
+      "fingerprint": "a0eab3849f0df281a8177962bd43e12240830e3ef273f2ac04ece67deae27f15",
       "snapshot": {
         "docs/adapters.md": "096a22a75c7d1a4c737670b95ebe4584730080a983dcb0136c4254271508fe4d",
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
@@ -116,37 +112,37 @@
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
         "packages/adapters/phoenix/src/phoenix.ts": "935c9f1729d7d62c24707b390405c92f3b535de2db0548f2918ff31cdd10d530",
         "packages/adapters/pusher/src/pusher.ts": "1e503dba0f5530adb3ab4c92701d2f6ee80a9f5269fcd1043426eeff562d9238",
-        "packages/adapters/supabase/src/supabase.ts": "0675c806cf00d691680bf374f183f05ac861fa3f7fb1b7a90dcbe1a8dfee813d",
+        "packages/adapters/supabase/src/supabase.ts": "3cc8a1286f165ed254b15c8f1be89c934864c84af6a7d1fa033bdc90797523f8",
         "packages/core/skills/presence-and-native-apis/SKILL.md": "a0bc03e121c687d671ef003fd27f6d751e44bcec8bc7409ea8db0ca381fe6442",
         "packages/core/skills/presence-and-native-apis/references/supabase-presence.md": "718f0cc18c2b7cb44f15b00203782e2e24824a407a42a49d8327594e276d400c",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
-        "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
-        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
+        "packages/core/src/utils/RealtimeChannels.ts": "1337cc803a032faf0d829d0ceffc8b557d3960c54595f7c1cecbb915feb811ee",
+        "packages/core/src/utils/RealtimeClient.ts": "b4f41f7c7ab86cd2d3596aae1526c1be8e60a7806811769130ded6c1d7adaddf"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Read against the diff: the sentences that changed are not in this skill",
+      "reason": "The native subscription still exists as long as a consumer does, and Supabase presence is still enabled before the channel joins.",
       "evidence": [
-        "Changed: docs/adapters.md, packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/src/pusher.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+        "The skill read against the diffs of RealtimeChannels.ts and supabase.ts"
       ]
     },
     "skill:packages/core/skills/realtime-client/SKILL.md": {
-      "fingerprint": "7d516b761f544d42c5a85601dc867749ab145d23ccbf79c4a7745c7655fdbb76",
+      "fingerprint": "7c32ec18d908db55963909d54eef3c0e6dc906cddbe1c83205ed1fa582f6a598",
       "snapshot": {
         "docs/client.md": "cc6719e0340dce01cb75abff6344186c6581ca2f6c0383bf82ccccc6486821b6",
         "docs/error-handling.md": "7724d3146710f217e1a46a2104497c7f1924c628e609a125da73e6eaf706246d",
-        "docs/internals/architecture.md": "b43dba61fb5cc0847eb9e836b3d295d3ee2b8c813c742122672f5c73d9dc1edd",
+        "docs/internals/architecture.md": "ff60fe8b62b16e01a808f8d4136447f4e2230791dbd5b7e9fd877ba026c6d1e8",
         "docs/server-rendering.md": "5127dabc309042c3ea03667dd8291dbca02bcb58d116d29e5aa96ee2f531c108",
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "packages/core/skills/realtime-client/SKILL.md": "6dfe99ab8c6c0387ae77ea3504eb18ecc42d0236790f00aa7e9c24fcb96e403d",
-        "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
-        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0"
+        "packages/core/src/utils/RealtimeChannels.ts": "1337cc803a032faf0d829d0ceffc8b557d3960c54595f7c1cecbb915feb811ee",
+        "packages/core/src/utils/RealtimeClient.ts": "b4f41f7c7ab86cd2d3596aae1526c1be8e60a7806811769130ded6c1d7adaddf"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "reason": "It sends errors of the connection to `diagnostics.events`, and the fields of an event are as they were. A state is in place when its event is told, which the skill never told otherwise.",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "The skill read against diagnostics.test.ts and the diff of RealtimeChannels.ts"
       ]
     },
     "skill:packages/core/skills/test-realtime/SKILL.md": {
@@ -225,7 +221,7 @@
       ]
     },
     "skill:packages/react/skills/react-realtime/SKILL.md": {
-      "fingerprint": "3e544fce2ae4d9f471cd0a1dabd210130a548f58d654a7e1b03aa9a2ae7a830e",
+      "fingerprint": "36f39433f8fd11d4778ffc8dd263c29a40bcac83f37c89384767d9d4b1d6c72f",
       "snapshot": {
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
@@ -233,20 +229,20 @@
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "packages/react/skills/react-realtime/SKILL.md": "d5eaf32315feeedff66f30370cd4794faf0f89865c85b61ff0a9ea0c304a9836",
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
-        "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
+        "packages/react/src/context/RealtimeProvider.tsx": "19067a973b9bd8bf5d7fd83e2dff9276785c7502d7904a70648495ebf36fec5f",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6f144d75624730927e28b272092c9d14c4f8598d01018f2ab65f24865daf092c",
-        "packages/react/src/hooks/useChannel.ts": "0222c48e2e0abb2d856f838dc4066d238a3e998771b9307d12d903007678f545",
+        "packages/react/src/hooks/useChannel.ts": "b5b9070f48d096f1b2fdf6bc3da35eb965997e5a5ce816e1567322000ea9e071",
         "packages/react/src/hooks/useChannelDemand.ts": "07d0c2ba9dba8fd46966169c4e19549967321018fbca59a7d5a5ff5ee49346ce",
         "packages/react/src/hooks/useChannelStatus.ts": "6fdde5a024e6721f196d237b5dd9c8dd30c6da8c415d065bc23103002910d68f",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
         "packages/react/src/types/Register.ts": "cd521cacaeef250f35c6a102eda1f31f17638cf3e2da2f128dbcef99e21ed342"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
+      "reason": "The setup, `session.id` and `session.enabled` are as the skill shows them. A handler hears less than before in one moment, which the skill never told.",
       "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
+        "The skill read against useChannel.ts, RealtimeProvider.tsx and betweenRooms.test.tsx"
       ]
     },
     "skill:packages/solid/skills/solid-realtime/SKILL.md": {
@@ -270,7 +266,7 @@
       ]
     },
     "skill:packages/svelte/skills/svelte-realtime/SKILL.md": {
-      "fingerprint": "5c8eb3aaa6291b9f9ecc9939e31c573bfa172fc00802e0f63bef32eb5905f950",
+      "fingerprint": "4f05e72e14ac57c55ff7e6afa6af4f7e966fc48eb1f64390ab49f9bcf7f0547b",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/svelte.md": "6a86c3b1c6019f39085e258aae3afdf5cad0ba2e28425d19335eb6f068795bc0",
@@ -278,39 +274,35 @@
         "packages/svelte/src/components/RealtimeProvider.svelte": "05aea3b87e3aec2dba80bef27847cefaba66fa208502e73a33dd6c87c924f15f",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
-        "packages/svelte/src/utilities/useChannel.svelte.ts": "32d97c97d4720a1b691129b7df62b6e3a92584dad8805ec9f41282a065b9d223",
+        "packages/svelte/src/utilities/useChannel.svelte.ts": "93e3462715d615175b23cf79c73c6d0a0d0ba4cbe4dfb56cc8a7b5e70e40f0e3",
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Read beside the fixes. What it says about states, capture, watching and handlers holds, and now also in the cases that were broken.",
-      "evidence": [
-        "CHANGELOG is written at a release; the pull request lists each fix"
-      ]
+      "reason": "A getter channel still resubscribes when its value changes. Only the next message of the same batch is affected.",
+      "evidence": ["The skill read against useChannel.svelte.ts and its tests"]
     },
     "skill:packages/vue/skills/vue-realtime/SKILL.md": {
-      "fingerprint": "096b078a5d5ded47aa6ead251e58b02e197baa50602b3e11c33d71e243eb43f1",
+      "fingerprint": "42bb9571f3dabf326483f65a54f4388625db630681756aa8591d862784f9bc2c",
       "snapshot": {
         "docs/sessions.md": "6ce9cf54bffcad9c1d0c315faf457f6de6e8b2d108a7ad104a656325efab7272",
         "docs/vue.md": "80f5fcfc660ff357895ec66ced0d35de78d7c14d2c9e8289eed8c1e055056a6d",
         "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
         "packages/vue/src/components/RealtimeProvider.ts": "584980e40fbed7ce11cab23ffc174f79dedcfc9d16ed0c6c1588b080ecfa5a45",
         "packages/vue/src/composables/internal/useObservableValue.ts": "aca4f97c92604464404fe6c758842106663ce0874800cc4ab3417c70d853eb1a",
-        "packages/vue/src/composables/useChannel.ts": "9fa3614632aca748231e815bb26e844f7ae8349cd0a1a38e6ca11453c813613b",
+        "packages/vue/src/composables/useChannel.ts": "ed1c56c9454d2f2068cd5c9214732deaaadaae89a0baabe9a8af96443909e08a",
         "packages/vue/src/composables/useChannelStatus.ts": "f6e7b5827969de767511a5aa9b5d8a9500c96e2b77431bcbcfaec54605aa7687",
         "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "It says that server rendering opens nothing, and that stays right. A late hydration needs nothing from an application",
-      "evidence": [
-        "Changed: packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannelStatus.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
-      ]
+      "reason": "A ref or getter channel still resubscribes when its value changes. Only the next message of the same batch is affected.",
+      "evidence": ["The skill read against useChannel.ts and its tests"]
     },
     "planning:_artifacts": {
-      "fingerprint": "027cb4a4481370cdd70ef2c0e01f784362673c6aebdd5cc0726e51146233fb2f",
+      "fingerprint": "852a07ec3cab173f66004e556f4088f1c2f73a1552029c634351ba244c2a3517",
       "snapshot": {
         "_artifacts/domain_map.yaml": "b592f5fc0b710e79d35cf0699655cee734eec802b2330aea074b9d6ac3a3fc6d",
         "_artifacts/skill_spec.md": "fd8be3c27363b554bbf9eca9d57cb84bcc6d4919aac73a97b77e1f1867647f7d",
@@ -323,7 +315,7 @@
         "docs/hooks.md": "fec88c21a975fd4df58bd34bcbbabb66e6f02a4c2a747e127a2508f22a10a80a",
         "docs/installation.md": "618de8ffd2d676f3319417ea1779c62ab49b267f1bea8f547b3b4cb2c8a9be78",
         "docs/integration-testing.md": "a56a07e970ef1114bf730594bcc365f0cffae4c4948c6a3dd4159906f3026c64",
-        "docs/internals/architecture.md": "b43dba61fb5cc0847eb9e836b3d295d3ee2b8c813c742122672f5c73d9dc1edd",
+        "docs/internals/architecture.md": "ff60fe8b62b16e01a808f8d4136447f4e2230791dbd5b7e9fd877ba026c6d1e8",
         "docs/parsing.md": "8400152443388630bfc7b158684af8b322ec25801a9bf61e75bfc1bc2ea67e7f",
         "docs/react-native.md": "cc64dec71dd03f097ef3cdc11da838dbb7938a457e2e53354873578d8932411d",
         "docs/recipes.md": "b4a63362f6a13d45660d86064ee0d6b272248366902027e6214fd7f5f5a34f3f",
@@ -349,12 +341,12 @@
         "packages/adapters/pusher/src/types/PusherAdapterOptions.ts": "2fe22b17c6ec003e203aef654be81bc99d094ad15b9da97b40df6432ccd68212",
         "packages/adapters/pusher/src/types/PusherPublication.ts": "860d0bf8a87ba584bc49ce24b7ee3a0362e024f221496cd26d7711cfb7691ac1",
         "packages/adapters/pusher/src/utils/constants/connectionStates.ts": "89637734bb5ca00ec8234e7be58396acff6dbb9212c8016d62af951cdb289cdf",
-        "packages/adapters/supabase/src/supabase.ts": "0675c806cf00d691680bf374f183f05ac861fa3f7fb1b7a90dcbe1a8dfee813d",
+        "packages/adapters/supabase/src/supabase.ts": "3cc8a1286f165ed254b15c8f1be89c934864c84af6a7d1fa033bdc90797523f8",
         "packages/adapters/websocket/skills/websocket-adapter/SKILL.md": "8b975a634826f686df979c8a8fc1c723a28137e85a2c232f9ec42542cd0e7639",
         "packages/adapters/websocket/src/types/WebSocketAdapterOptions.ts": "46d231460e0ebda01be744696baa5068994749c462fa6f20b3d1f8b6a65479b4",
         "packages/adapters/websocket/src/types/WebSocketConnection.ts": "d1011060813a8403ddcbb6bf006f5611d5d4192c241feb551e3995bc127ece57",
         "packages/adapters/websocket/src/types/WebSocketProtocol.ts": "34058f2e86da46e04789bcd633622cc2a7e94513d931691ba988136f43b08763",
-        "packages/adapters/websocket/src/websocket.ts": "2e806f69953eb366a068f03df65ba60acecc9133d7d7e53e8d63945c37435fe1",
+        "packages/adapters/websocket/src/websocket.ts": "e24052dee53d15500939a81b55afc866ae5eaad155884b8e23a8034a80d4efc9",
         "packages/codegen/skills/generate-event-hooks/SKILL.md": "5dae159a071f860b6b272c195606ad64133109bf9bcce7b76dd0f405477ac387",
         "packages/codegen/src/commands/codegenCommand.ts": "90e30dd3d471cb99a4854dfe79a18e107b7ccdca8acb5d1f6a76072b8953241e",
         "packages/codegen/src/generateHooks.ts": "7f94e293f5311cccc4a2bb22ae17bd3f22b76dc7c2724e5477505c3adc77662c",
@@ -381,8 +373,8 @@
         "packages/core/src/types/EventDefinition.ts": "93909e6e71b793b4146b5f56c52273d69bfc816dbe4177542e6dda8a202d2ba8",
         "packages/core/src/types/RealtimeAdapter.ts": "e1a57edfabe6e93aefd2c0669c028c9f60fd7e038abb1bd0cecc7078ab7412e3",
         "packages/core/src/types/RealtimeChannel.ts": "41282b87f8fbdf2df0340d9f4ad142c27b7f9522745d9c57db78cfc07ffc890d",
-        "packages/core/src/utils/RealtimeChannels.ts": "0e1d7d7fa30cb20b74674eb2d8dd280408feeb3b89a2628e147ae90ba5490e9e",
-        "packages/core/src/utils/RealtimeClient.ts": "787c16fadca81cc29b0b9a47656e4789878fa6d75e490124a7a8c86c12f8c3f0",
+        "packages/core/src/utils/RealtimeChannels.ts": "1337cc803a032faf0d829d0ceffc8b557d3960c54595f7c1cecbb915feb811ee",
+        "packages/core/src/utils/RealtimeClient.ts": "b4f41f7c7ab86cd2d3596aae1526c1be8e60a7806811769130ded6c1d7adaddf",
         "packages/core/src/utils/createChannelEventMatcher.ts": "924eacc0c4f76cccb6952cb5bf72187cffd16b4f96d8c14913632fc5b1dab205",
         "packages/core/src/utils/createRealtimeAdapter.ts": "f8cf1336c118d2eaf30dc9c7e9a5d8f766e12981963a809854d366d2203dffd0",
         "packages/core/src/utils/internal/decodeProviderEvent.ts": "e7c28cb9096d480ffe7bf96d9e7c6a84532e164907f4c673c3d434b72997a6b6",
@@ -395,10 +387,10 @@
         "packages/devtools/src/utils/inspectContext.ts": "d87103e05aac236fd2821b3484b746ca037bef55a45d3ed1717b78ae9e0bbbca",
         "packages/react/skills/react-realtime/SKILL.md": "d5eaf32315feeedff66f30370cd4794faf0f89865c85b61ff0a9ea0c304a9836",
         "packages/react/skills/react-realtime/references/server-rendering-and-react-native.md": "76bd5a6f2ad3ee2d64de951e445120ae2e07c93e3952fdf1b53b9156bc51ae8a",
-        "packages/react/src/context/RealtimeProvider.tsx": "2c2feb1098f13c88cc11286d3b691f6e93804ed5c3c1cb8163f66094c43ed0ba",
+        "packages/react/src/context/RealtimeProvider.tsx": "19067a973b9bd8bf5d7fd83e2dff9276785c7502d7904a70648495ebf36fec5f",
         "packages/react/src/hooks/createChannelEventHooks.ts": "242c0907df3bd6dda7bbd69528ab0f4681284690f142f627ebbe5f4e594ace6a",
         "packages/react/src/hooks/internal/useObservableValue.ts": "6f144d75624730927e28b272092c9d14c4f8598d01018f2ab65f24865daf092c",
-        "packages/react/src/hooks/useChannel.ts": "0222c48e2e0abb2d856f838dc4066d238a3e998771b9307d12d903007678f545",
+        "packages/react/src/hooks/useChannel.ts": "b5b9070f48d096f1b2fdf6bc3da35eb965997e5a5ce816e1567322000ea9e071",
         "packages/react/src/hooks/useChannelDemand.ts": "07d0c2ba9dba8fd46966169c4e19549967321018fbca59a7d5a5ff5ee49346ce",
         "packages/react/src/hooks/useChannelStatus.ts": "6fdde5a024e6721f196d237b5dd9c8dd30c6da8c415d065bc23103002910d68f",
         "packages/react/src/hooks/useConnectionState.ts": "5d7e4308159affc8f929f30fb5cf90f42174b7bcb2c5dfa10f6a5d155023b48d",
@@ -414,23 +406,21 @@
         "packages/svelte/src/components/RealtimeProvider.svelte": "05aea3b87e3aec2dba80bef27847cefaba66fa208502e73a33dd6c87c924f15f",
         "packages/svelte/src/types/ChannelInput.ts": "61f7cf50cdc7e93dc24b7877fed1041a8c7e0663583a500c50df78c482d581bf",
         "packages/svelte/src/utilities/internal/useObservableValue.svelte.ts": "246819b4bc6efe06f7aff6f2d1b3346de67be4aef683456527efbb76e3b697fd",
-        "packages/svelte/src/utilities/useChannel.svelte.ts": "32d97c97d4720a1b691129b7df62b6e3a92584dad8805ec9f41282a065b9d223",
+        "packages/svelte/src/utilities/useChannel.svelte.ts": "93e3462715d615175b23cf79c73c6d0a0d0ba4cbe4dfb56cc8a7b5e70e40f0e3",
         "packages/svelte/src/utilities/useChannelStatus.svelte.ts": "45e02aed810860971e166f364765a55629791678742b8f9342f990286a148410",
         "packages/svelte/src/utilities/useRealtimeClient.ts": "778952ede058622a895133d4b061ad7daba07cfbc0ae0fb7ca3ed63f9f371bc6",
         "packages/vue/skills/vue-realtime/SKILL.md": "092daf02510d0dad8d4a1a75fe8e7583f7bde1743482f343653c46635ce08dd0",
         "packages/vue/src/components/RealtimeProvider.ts": "584980e40fbed7ce11cab23ffc174f79dedcfc9d16ed0c6c1588b080ecfa5a45",
         "packages/vue/src/composables/internal/useObservableValue.ts": "aca4f97c92604464404fe6c758842106663ce0874800cc4ab3417c70d853eb1a",
-        "packages/vue/src/composables/useChannel.ts": "9fa3614632aca748231e815bb26e844f7ae8349cd0a1a38e6ca11453c813613b",
+        "packages/vue/src/composables/useChannel.ts": "ed1c56c9454d2f2068cd5c9214732deaaadaae89a0baabe9a8af96443909e08a",
         "packages/vue/src/composables/useChannelStatus.ts": "f6e7b5827969de767511a5aa9b5d8a9500c96e2b77431bcbcfaec54605aa7687",
         "packages/vue/src/composables/useRealtimeClient.ts": "bd40128e9d9837e4fa979586dc10e9f863220783c60eda1feea7a8f1d86f043b",
         "packages/vue/src/types/ChannelInput.ts": "0d207a198e3cbb2000a47538ad85480822212ea84d6c4754acf20f105bdb5582"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "The sources and the tasks of the skills are the same",
-      "evidence": [
-        "Changed: docs/adapters.md, docs/codegen.md, packages/adapters/centrifugo/skills/centrifugo-adapter/SKILL.md, packages/adapters/centrifugo/src/centrifugo.ts, packages/adapters/phoenix/src/phoenix.ts, packages/adapters/pusher/skills/pusher-adapter/SKILL.md, packages/adapters/pusher/src/pusher.ts, packages/codegen/skills/generate-event-hooks/SKILL.md, packages/vue/src/composables/internal/useObservableValue.ts, packages/vue/src/composables/useChannelStatus.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
-      ]
+      "reason": "The records name nothing that changed.",
+      "evidence": ["_artifacts read against the diff of the sources"]
     },
     "source:packages/adapters/pusher/README.md": {
       "fingerprint": "d98596d321fb1b9f962343daddcdef79874721d3a41198c886d7a7f31e90a109",
@@ -647,16 +637,14 @@
       ]
     },
     "source:CHANGELOG.md": {
-      "fingerprint": "2312390fa0e8c5902bf40baaeb96604bfea9d30d55891a431c6938c31aa47477",
+      "fingerprint": "7d7cca11eebeb54dc24414714bf3ec6c1023b5749f6c6e74ccb1dd795bc9e4dc",
       "snapshot": {
-        "CHANGELOG.md": "9402f28e2ab849a4d358a7c498c4549be2b2ee97f4beb7902b282ff4ab6baead"
+        "CHANGELOG.md": "9f753fbd4d3f4724d4fe3ee9b32bde229ec3140a7a12a19abfa1374b932e38a4"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
-      "evidence": [
-        "Changed: CHANGELOG.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of CHANGELOG.md"]
     },
     "source:scripts/verify-release.mjs": {
       "fingerprint": "3488c092ce6ad2ba7784c2114705b85b95f7277e43cc6de4eb197a344f3c16e7",
@@ -971,15 +959,15 @@
       ]
     },
     "source:packages/adapters/websocket/src/websocket.test.ts": {
-      "fingerprint": "ecf4aa4176857a7f004862a3d8073e239996906c935a93522a275afde2508e60",
+      "fingerprint": "22a96091f82b5be64218ce970278ed261fe2d508d93b640a58bb042fc31dc0d9",
       "snapshot": {
-        "packages/adapters/websocket/src/websocket.test.ts": "20bb0acc4e4e191e735498167936989ec5f7204f57e8a5ded151c2205c021789"
+        "packages/adapters/websocket/src/websocket.test.ts": "b201e976ef46f3fe64c04bb678eef47980be12740f1749a6e6d4527ec8b71010"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
       "evidence": [
-        "Changed: packages/adapters/websocket/src/websocket.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "The diff of packages/adapters/websocket/src/websocket.test.ts"
       ]
     },
     "source:packages/adapters/websocket/tsconfig.json": {
@@ -2271,15 +2259,15 @@
       ]
     },
     "source:packages/adapters/supabase/src/supabase.test.ts": {
-      "fingerprint": "63a0c74235e42c18eed565fbc0b6e52d7a3db4f4927ef8a1eb979c3b1aebec5b",
+      "fingerprint": "707d122902c54026415f5a79d0850b5586be0e7b81b1eaf9349e4e81db47a79b",
       "snapshot": {
-        "packages/adapters/supabase/src/supabase.test.ts": "cc2aa78e2465d79f0cf5c68522267ae963b4464868b3bb9b07727506071ab14a"
+        "packages/adapters/supabase/src/supabase.test.ts": "e1cc13bfa67c4ed3f38538abceefde583b0c18a270350583c8970b0c7ef6870a"
       },
-      "head": "6c74b6ad209e7b02e39a9007d783badc98d74f19",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Layout only: import order, array notation and braces. The packed code has the same lines in another order, and no API or behavior a skill describes changed.",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
       "evidence": [
-        "Changed: packages/adapters/supabase/src/supabase.test.ts at 6c74b6ad209e7b02e39a9007d783badc98d74f19"
+        "The diff of packages/adapters/supabase/src/supabase.test.ts"
       ]
     },
     "source:packages/adapters/supabase/src/utils/constants/subscriptionStates.ts": {
@@ -2421,16 +2409,14 @@
       ]
     },
     "source:packages/core/src/utils/RealtimeClient.test.ts": {
-      "fingerprint": "7f30b3a5a9e10cdb863d820e0cf19730e9625331390ec7206f4d45b2835fe450",
+      "fingerprint": "e43215bf63d4bef97c2cbb4983d904987cf6e1cfd4dea898292ccc322e9b2711",
       "snapshot": {
-        "packages/core/src/utils/RealtimeClient.test.ts": "446d3233de6402afa5591b6c8021badd1b265f4669afb8eb741f0fb811511fc2"
+        "packages/core/src/utils/RealtimeClient.test.ts": "5db2226574e7988106397ecd418e1f12fe4432895251b361430f99cc6d4713f4"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
-      "evidence": [
-        "Changed: packages/core/src/utils/RealtimeClient.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/utils/RealtimeClient.test.ts"]
     },
     "source:packages/core/src/utils/createChannelEventMatcher.test.ts": {
       "fingerprint": "b7dd96b5d092ec33040403b87be8addd4df158b8a47c40208d65fd0d674be092",
@@ -2457,16 +2443,14 @@
       ]
     },
     "source:packages/core/src/utils/diagnostics.test.ts": {
-      "fingerprint": "569564637d8039a2cd4fc44b28dcaf752d2afa235c6ab4ac066a99ee6616926c",
+      "fingerprint": "369a70bddc16b4e2d0ccba5a5f8d96e4bb5ad2ec4dde3eb4e0bc0c88a7831024",
       "snapshot": {
-        "packages/core/src/utils/diagnostics.test.ts": "2734429074c2351e2d864c87075e4a8e49f32e2faf25bd009f7447af1f49e31e"
+        "packages/core/src/utils/diagnostics.test.ts": "3d6141665f5527bfe1a34fb51a5cb67f83aaae016bc2ef3864614732e8994dd6"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
-      "evidence": [
-        "Changed: packages/core/src/utils/diagnostics.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/utils/diagnostics.test.ts"]
     },
     "source:packages/core/src/utils/internal/Diagnostics.test.ts": {
       "fingerprint": "edfac2d19f35750d183923a7a6d7e9ee7403f35f202b98d4efb87f0411ba0829",
@@ -2889,14 +2873,16 @@
       "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/svelte/src/utilities/utilities.test.ts": {
-      "fingerprint": "190a36e754138f95a91fa3a3c1004b6f5d57d8016552c4cec7c5ad48186193ed",
+      "fingerprint": "600f4b41e264d8ab80b32240a9e42cb4bd2ae2b1e65c16083f3919765927503f",
       "snapshot": {
-        "packages/svelte/src/utilities/utilities.test.ts": "00011a9f74442db2ac40bda052b936f4371551867fcb37070ba07f58e38c6254"
+        "packages/svelte/src/utilities/utilities.test.ts": "ee546bd49fe997a87be878d0b2ac048c8d18db106c657c05599cbb34bfcc87d3"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": [
+        "The diff of packages/svelte/src/utilities/utilities.test.ts"
+      ]
     },
     "source:packages/vue/src/components/ssr.test.ts": {
       "fingerprint": "3a8a7fb3c6a95fab7b3f6c20435bc2f9b7d584237a44399d30529ec8aa2ee3d3",
@@ -2911,15 +2897,15 @@
       ]
     },
     "source:packages/vue/src/composables/composables.test.ts": {
-      "fingerprint": "c81a8455bea34cac9f19261fc4a66cc57a530dad72bbfcf75ae8b4ab356de109",
+      "fingerprint": "63c7386918434376c9f4f2b2ab8d2aa35ce1a88f460c4eed3d718b186a13f114",
       "snapshot": {
-        "packages/vue/src/composables/composables.test.ts": "6d76e194a549cd773a2f04365bff5c79dbe2b54e46a016257a5b28daf1ad45d3"
+        "packages/vue/src/composables/composables.test.ts": "97e67e7d033d919cb2d59b0777a2a0d7ddf163247fbd283b06be2cf26fcbfb84"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
       "evidence": [
-        "Changed: packages/vue/src/composables/composables.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+        "The diff of packages/vue/src/composables/composables.test.ts"
       ]
     },
     "source:packages/vue/src/composables/createChannelEventHooks.ts": {
@@ -3317,16 +3303,14 @@
       ]
     },
     "source:packages/core/src/laws/World.fixture.ts": {
-      "fingerprint": "c4a6f2359c504a0330f6fbaf8a414ab59d9b510bdbc38514642ccbbe449bec34",
+      "fingerprint": "9ade4bae6b2911fcc0c4248f438770cae91d90889379f7da6baf7615a5c19b2b",
       "snapshot": {
-        "packages/core/src/laws/World.fixture.ts": "1ebe3b988968c7fc0a12e3641a967b945352b7444a39cf40e74ca6bd2e027ec9"
+        "packages/core/src/laws/World.fixture.ts": "1c21ba7c499b1040b8a21c4bc881185a15764bb0ec9a30e48f1304aa43d7873d"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
-      "evidence": [
-        "Changed: packages/core/src/laws/World.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/laws/World.fixture.ts"]
     },
     "source:packages/core/src/laws/findBrokenLaw.fixture.ts": {
       "fingerprint": "cba0f6ac17ab90f3d159a5982ad2c00f72256c8e0ccccd743c47c92c0f41a729",
@@ -3353,16 +3337,14 @@
       ]
     },
     "source:packages/core/src/laws/listStories.fixture.ts": {
-      "fingerprint": "e31fe4e35896fc17545c665382722e9cc164c2c1026a1fceb2628ab878ee4913",
+      "fingerprint": "c0ed466a17497dfcbd55742e0642dc44900ed68836a909239d182524ba44f2c6",
       "snapshot": {
-        "packages/core/src/laws/listStories.fixture.ts": "1619a99a91c19d67d40fc016e3e11a8f231c1f68ac7266f1bab797b10413ab92"
+        "packages/core/src/laws/listStories.fixture.ts": "e44006f636ab4b427b9c7a813419d540460953d43d2e25972ee9463096aee95c"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
-      "evidence": [
-        "Changed: packages/core/src/laws/listStories.fixture.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/laws/listStories.fixture.ts"]
     },
     "source:packages/core/src/laws/liveStory.fixture.ts": {
       "fingerprint": "15365dbbffc8615a808881ef379429eef7fb1804d1bd87da0d7ce9a6c777a69a",
@@ -3377,16 +3359,14 @@
       ]
     },
     "source:packages/core/src/laws/orders.test.ts": {
-      "fingerprint": "7ff464c64331bfc5f585539b44cd686edfa40c551e50e0a6d40356f9125a9f97",
+      "fingerprint": "56078a9be98785eb126896c9a6ab5728dfd534873f2ec2194066b73f292a3c4e",
       "snapshot": {
-        "packages/core/src/laws/orders.test.ts": "9bf7c03ef54ded3efeaf04ba29cf4ca0d06f5d747546c5d437b1dac58c5b65e0"
+        "packages/core/src/laws/orders.test.ts": "314f6b7042e8d90443e7eb131ce802ed6335dcbe42ae82a25c23dee4499be3de"
       },
-      "head": "b58e6eda14420ce4545ff60727733ad64d1e2cfe",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Reviewed realtime-client, presence-and-native-apis and migrate-to-simulcast beside the changed core. What they say about native, detached and connection states holds, and now also while a session or a channel closes. No sentence had to change.",
-      "evidence": [
-        "Changed: packages/core/src/laws/orders.test.ts at b58e6eda14420ce4545ff60727733ad64d1e2cfe"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/laws/orders.test.ts"]
     },
     "source:packages/core/src/laws/stories.oracle.property.test.ts": {
       "fingerprint": "c9a85ac46bc3e7b20085c6605d49615681c5a42bc3b1f93befe50c8ae7759264",
@@ -3421,16 +3401,14 @@
       "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:docs/verification.md": {
-      "fingerprint": "9d05f6017e948ce85d6d4d7036d84058974cb5eb210f22f2431c3af4bf650e0a",
+      "fingerprint": "4918340e2551111556f8b2d89550ebb283a612a7e3221dce74b097fa6edf721e",
       "snapshot": {
-        "docs/verification.md": "ea7f980bbb9f967976681521815bc7112e7100a361fbf319b4085a24362018c5"
+        "docs/verification.md": "44dc927f13a000b665f45d61b256eb4da7edf455b9050cb59274340c82d63496"
       },
-      "head": "48d9a28ac3545ddb17aa4258899522778267a3b7",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "The same correction as in the skills, or a sentence that no skill repeats",
-      "evidence": [
-        "Changed: docs/verification.md at 48d9a28ac3545ddb17aa4258899522778267a3b7"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of docs/verification.md"]
     },
     "source:evals/app/AGENTS.md": {
       "fingerprint": "0cf456c0e09e55504d06e5739d48633e0b34220ccd2a3623a824dbb449bbede1",
@@ -3603,24 +3581,26 @@
       "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:packages/react/src/hooks/betweenRooms.test.tsx": {
-      "fingerprint": "bc09cda5fd17ac3fcdfccb2e44733bb27de342816f18452aa13461b85016bc22",
+      "fingerprint": "5246bcd2b334e913bad01153b4b80a45168ed8ef33edcd05ec3f909c5467628d",
       "snapshot": {
-        "packages/react/src/hooks/betweenRooms.test.tsx": "a1ade2088b3f04693a29ba9ff27670c9291ecef475b059fdeaddd54511fd3183"
+        "packages/react/src/hooks/betweenRooms.test.tsx": "6bdaa2de11cacf49ac751c72238e6b48c4156570d4e214f6fbf9ff0da5d4b025"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/react/src/hooks/betweenRooms.test.tsx"]
     },
     "source:packages/svelte/src/utilities/Harness.fixture.svelte": {
-      "fingerprint": "22977ff40f09435946a5b02ac9a8d9d7fafbc4060dd8aa7f236048c1f8573098",
+      "fingerprint": "fee695cc8ba70f91f727337a650c185364ad0112ccbdd4d99889e92da79138bd",
       "snapshot": {
-        "packages/svelte/src/utilities/Harness.fixture.svelte": "e077e47b0917200d5a3aeb42dd71d7feea1259f060dc06374bffc64ded1ec45d"
+        "packages/svelte/src/utilities/Harness.fixture.svelte": "c2086c1311851a51372436e8b8756729ea42c39d25f8868173b5732b8666b9d7"
       },
-      "head": "5296ee8fcba81a21d07da01cf4018df8b8c01ec4",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "Fixes, tests, gates and docs. No guidance is written from this file.",
-      "evidence": ["pnpm check passed, with every skill example compiled"]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": [
+        "The diff of packages/svelte/src/utilities/Harness.fixture.svelte"
+      ]
     },
     "source:packages/svelte/src/utilities/StatusLog.fixture.svelte": {
       "fingerprint": "4cb93535ffb4ab7e2ea44b03378fa801d91d1c13a96d217ee2dbaa2e72c3d8c8",
@@ -3643,16 +3623,14 @@
       "evidence": ["pnpm check passed, with every skill example compiled"]
     },
     "source:scripts/mutants.mjs": {
-      "fingerprint": "2af45b394ce97787f0855377e7decafe6980cefe408fb1bf74914e59516f773e",
+      "fingerprint": "9b4bc3031fbddfc3e4e4a2089f1fcea060773006a7710d50a189942c9f7c69ad",
       "snapshot": {
-        "scripts/mutants.mjs": "a0d794c2ebb78f3fe0d1a5830714145c40e3e82079fe315c50ed6b1cdb984067"
+        "scripts/mutants.mjs": "ba9dd4af183abe4df0af17de1957e35841fa3e8cca276dcd2d13d28b1aff95ee"
       },
-      "head": "a03468b549c7b5ffe37b9e7d04434712a3881cbc",
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
       "outcome": "no-change",
-      "reason": "For the repository only, no skill speaks about it",
-      "evidence": [
-        "Changed: scripts/mutants.mjs at a03468b549c7b5ffe37b9e7d04434712a3881cbc"
-      ]
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of scripts/mutants.mjs"]
     },
     "source:scripts/mutate.config.mjs": {
       "fingerprint": "d7e612a878672b4621addefbaa746ea8de9838c17d14a07167ce63189e163a1d",
@@ -3816,6 +3794,40 @@
       "reason": "For the repository only, no skill speaks about it",
       "evidence": [
         "Changed: tests/providers/src/mqtt.test.ts at 48d9a28ac3545ddb17aa4258899522778267a3b7"
+      ]
+    },
+    "source:packages/core/src/utils/internal/ValueStore.ts": {
+      "fingerprint": "fd5207f58e1a6f32f5960eae98081c58e6cb274ef67e1c7dbf4d57bfe67520bc",
+      "snapshot": {
+        "packages/core/src/utils/internal/ValueStore.ts": "cf8a5bc2a4454d861df10593bfd38b28ac10e633361150d1ffa185f653f1dfb7"
+      },
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
+      "outcome": "no-change",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": ["The diff of packages/core/src/utils/internal/ValueStore.ts"]
+    },
+    "source:packages/react/src/context/RealtimeSessionContext.ts": {
+      "fingerprint": "f3613689fbd93c485a6efb9bf04e35bd4604b69e2f219f86ba8e8569ca7026df",
+      "snapshot": {
+        "packages/react/src/context/RealtimeSessionContext.ts": "55ed78d59f6b37dc47e4a88899bb648bba9a558bffb049e6d941b33fa260aa12"
+      },
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
+      "outcome": "no-change",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": [
+        "The diff of packages/react/src/context/RealtimeSessionContext.ts"
+      ]
+    },
+    "source:packages/svelte/src/utilities/Moving.fixture.svelte": {
+      "fingerprint": "146cdf2e63260c36835d2855a9bdaef51e87dd66474a0bd2d462459f73ed5c66",
+      "snapshot": {
+        "packages/svelte/src/utilities/Moving.fixture.svelte": "0eb5b704c6fc917e1711493eb25ffae7bbf7d50470bb84b010e12799d6a51175"
+      },
+      "head": "03730a5b186dc55d2dbd06dcf7a107021ffcb3ec",
+      "outcome": "no-change",
+      "reason": "No skill takes this file as a source, and the skills of the same behavior were reviewed one by one.",
+      "evidence": [
+        "The diff of packages/svelte/src/utilities/Moving.fixture.svelte"
       ]
     }
   }

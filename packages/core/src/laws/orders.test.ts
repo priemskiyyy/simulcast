@@ -31,13 +31,13 @@ test("whatever is done inside of a callback, every law holds", PATIENCE, () => {
   const count = play({ length: 3 + DEPTH, inside: 1 });
 
   // A story that gets lost is lost in silence.
-  expect(count).toBe(13 ** (3 + DEPTH) * (1 + 8 * 13 + 4));
+  expect(count).toBe(13 ** (3 + DEPTH) * (1 + 12 * 13 + 4));
 });
 
 test("two things done inside of one callback keep every law", PATIENCE, () => {
   const count = play({ length: 2 + DEPTH, inside: 2 });
 
-  expect(count).toBe(13 ** (2 + DEPTH) * (1 + 8 * 13 ** 2 + 4));
+  expect(count).toBe(13 ** (2 + DEPTH) * (1 + 12 * 13 ** 2 + 4));
 });
 
 test("a channel that is in use keeps every law", PATIENCE, () => {
@@ -47,5 +47,5 @@ test("a channel that is in use keeps every law", PATIENCE, () => {
     inside: 1,
   });
 
-  expect(count).toBe(13 ** (2 + DEPTH) * (1 + 8 * 13 + 4));
+  expect(count).toBe(13 ** (2 + DEPTH) * (1 + 12 * 13 + 4));
 });

@@ -235,6 +235,51 @@ test("useChannel shares a subscription, follows a reactive channel, and honours 
   expect(activeChannels(connections[0])).toEqual([]);
 });
 
+test("a handler that switches the room does not hear the message that came along", async () => {
+  const { client, connections } = createHarness();
+  const channel = ref("rooms:one");
+  const received: string[] = [];
+  mountInProvider({ client }, () => {
+    useChannel<string>(channel, (text) => {
+      received.push(`${channel.value}: ${text}`);
+      channel.value = "rooms:two";
+    });
+    return () => null;
+  });
+  const { observer } = subscriptionFor(connections, "rooms:one");
+  observer.publication({ data: "first", native: null });
+  observer.publication({ data: "second", native: null });
+  await nextTick();
+  subscriptionFor(connections, "rooms:two").observer.publication({
+    data: "third",
+    native: null,
+  });
+
+  expect(received).toEqual(["rooms:one: first", "rooms:two: third"]);
+});
+
+test("a handler that stops listening does not hear the message that came along", () => {
+  const { client, connections } = createHarness();
+  const enabled = ref(true);
+  const received: string[] = [];
+  mountInProvider({ client }, () => {
+    useChannel<string>(
+      "rooms:one",
+      (text) => {
+        received.push(text);
+        enabled.value = false;
+      },
+      { enabled },
+    );
+    return () => null;
+  });
+  const { observer } = subscriptionFor(connections, "rooms:one");
+  observer.publication({ data: "first", native: null });
+  observer.publication({ data: "second", native: null });
+
+  expect(received).toEqual(["first"]);
+});
+
 test("equal channel values from a changed source do not resubscribe", async () => {
   const { client, connections } = createHarness();
   const room = ref({ channel: "rooms:one", enabled: true });

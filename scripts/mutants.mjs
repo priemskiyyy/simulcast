@@ -37,16 +37,15 @@ const core = [
   {
     file: CHANNELS,
     describes: "a closed channel keeps its old error",
-    find: "channel.status.set(DETACHED_CHANNEL_STATUS);",
+    find: "channel.status.install(DETACHED_CHANNEL_STATUS);",
     replace:
-      "channel.status.set({ ...DETACHED_CHANNEL_STATUS, error: channel.status.get().error });",
+      "channel.status.install({ ...DETACHED_CHANNEL_STATUS, error: channel.status.get().error });",
   },
   {
     file: CHANNELS,
     describes: "a closed channel keeps its native subscription",
-    find: `channel.attachment = null;
-      channel.native.set(null);`,
-    replace: "channel.attachment = null;",
+    find: "const notifyNative = channel.native.install(null);",
+    replace: "const notifyNative = () => {};",
   },
   {
     file: CHANNELS,
@@ -79,14 +78,53 @@ const core = [
   {
     file: CHANNELS,
     describes: "subscribing forgets the error",
-    find: "error: channel.status.get().error,",
-    replace: "error: null,",
+    find: "return { state, error, recovered: false };",
+    replace: "return { state, error: null, recovered: false };",
   },
   {
     file: CHANNELS,
     describes: "nobody hears that the provider replayed the gap",
-    find: "recovered: detail.recovered,",
-    replace: "recovered: false,",
+    find: "return { state, error: null, recovered };",
+    replace: "return { state, error: null, recovered: false };",
+  },
+  {
+    file: CHANNELS,
+    describes:
+      "a listener of the diagnostics hears of a channel before it changed",
+    find: `            this.#diagnostics.record("channel", "state", state, channel.name);
+            notify();`,
+    replace: `            this.#diagnostics.record("channel", "state", state, channel.name);
+            channel.status.set(getReportedStatus(state, detail, channel.status.get()));`,
+  },
+  {
+    file: CHANNELS,
+    describes:
+      "an error of the last session reaches the channel of the next one",
+    find: `            this.#diagnostics.record("channel", "error", error, channel.name);
+            notify();`,
+    replace: `            this.#diagnostics.record("channel", "error", error, channel.name);
+            channel.status.set({ ...channel.status.get(), error });`,
+  },
+  {
+    file: CHANNELS,
+    describes:
+      "a channel that is used again while it closes says that it is detached",
+    find: `      notifyNative();
+      notifyStatus();`,
+    replace: `      notifyNative();
+      notifyStatus();
+      channel.status.set(DETACHED_CHANNEL_STATUS);`,
+  },
+  {
+    file: CHANNELS,
+    describes: "a channel is told as added before anybody holds it",
+    find: `    const channel = this.#getOrCreateChannel(name);
+    const consumer = new ResourceScope();`,
+    replace: `    const channel = this.#getOrCreateChannel(name);
+    if (isAdded) {
+      this.#diagnostics.record("runtime", "channel.added", {}, name);
+    }
+    const consumer = new ResourceScope();`,
   },
   {
     file: CHANNELS,
@@ -141,6 +179,14 @@ const core = [
     describes: "the old session writes its end over the state of the new one",
     find: "if (this.#sessions !== id) {",
     replace: "if (false) {",
+  },
+  {
+    file: CLIENT,
+    describes: "a listener that ends the session is left with its last state",
+    find: `          this.#diagnostics.record("connection", "state", state);
+          notify();`,
+    replace: `          this.#diagnostics.record("connection", "state", state);
+          this.#connection.set(state);`,
   },
   {
     file: CLIENT,
@@ -267,8 +313,20 @@ const bindings = [
   {
     file: "packages/vue/src/composables/useChannel.ts",
     describes: "Vue never leaves a channel",
-    find: "onWatcherCleanup(current.channel(name).subscribe(handlePublication));",
-    replace: "current.channel(name).subscribe(handlePublication);",
+    find: "onWatcherCleanup(\n          current.channel(name)",
+    replace: "((leave) => leave)(\n          current.channel(name)",
+  },
+  {
+    file: "packages/vue/src/composables/useChannel.ts",
+    describes: "Vue hands a message of the last room to the next one",
+    find: "if (!isEnabled() || toValue(channel) !== name) {",
+    replace: "if (!isEnabled()) {",
+  },
+  {
+    file: "packages/vue/src/composables/useChannel.ts",
+    describes: "Vue hands a message to a handler that has just stopped",
+    find: "if (!isEnabled() || toValue(channel) !== name) {",
+    replace: "if (toValue(channel) !== name) {",
   },
   {
     file: "packages/vue/src/composables/internal/useObservableValue.ts",
@@ -336,8 +394,51 @@ const reentrant = [
   {
     file: "packages/react/src/hooks/useChannel.ts",
     describes: "React hands a message of the last room to the next one",
-    find: "if (source !== channel) {",
-    replace: "if (false) {",
+    find: "source.channel !== channel ||",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/hooks/useChannel.ts",
+    describes: "React hands a message for the last account to the next one",
+    find: "!isSessionShown()",
+    replace: "false",
+  },
+  {
+    file: "packages/react/src/hooks/useChannel.ts",
+    describes: "React hands a message of the last client to the next one",
+    find: "source.client !== client ||",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/hooks/useChannel.ts",
+    describes:
+      "React hands a message to a handler that is not enabled any more",
+    find: "!enabled ||",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/context/RealtimeProvider.tsx",
+    describes: "React tells the next account nothing",
+    find: "running.current = { id, enabled };",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/context/RealtimeProvider.tsx",
+    describes: "React hands a message to somebody who has signed out",
+    find: "running.current.id === id && running.current.enabled === enabled",
+    replace: "running.current.id === id",
+  },
+  {
+    file: "packages/svelte/src/utilities/useChannel.svelte.ts",
+    describes: "Svelte hands a message of the last room to the next one",
+    find: "if (!enabled || source !== name) {",
+    replace: "if (!enabled) {",
+  },
+  {
+    file: "packages/svelte/src/utilities/useChannel.svelte.ts",
+    describes: "Svelte hands a message to a handler that has just stopped",
+    find: "if (!enabled || source !== name) {",
+    replace: "if (source !== name) {",
   },
   {
     file: "packages/solid/src/primitives/useChannel.ts",
@@ -555,6 +656,13 @@ const adapters = [
   },
   {
     file: adapter("supabase"),
+    describes: "a closed Supabase connection is opened again by a channel",
+    find: "  channel.subscribe((status, error) => {",
+    replace: `  observer.state("subscribing");
+  channel.subscribe((status, error) => {`,
+  },
+  {
+    file: adapter("supabase"),
     describes: "nobody hears why a Supabase channel failed",
     find: "if (error !== undefined) {",
     replace: "if (false) {",
@@ -565,6 +673,33 @@ const adapters = [
     find: `            send(protocol.subscribe(channel));
             channelObserver.state("subscribed");`,
     replace: 'channelObserver.state("subscribed");',
+  },
+  {
+    file: adapter("websocket"),
+    describes: "a WebSocket channel is asked for twice",
+    find: "const waiting = [...channels];",
+    replace: "const waiting = channels;",
+  },
+  {
+    file: adapter("websocket"),
+    describes: "a WebSocket channel that was left is asked for",
+    find: "if (channels.get(channel) !== channelObserver) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("websocket"),
+    describes:
+      "a WebSocket session that ended with its delay asks for an address",
+    find: `          // The application can end the connection while it is asked for the delay.
+          if (disposed) {`,
+    replace: "          if (false) {",
+  },
+  {
+    file: adapter("websocket"),
+    describes: "a WebSocket session that ended with its address connects again",
+    find: `        // The application can end the connection while it is asked for the address.
+        if (disposed) {`,
+    replace: "        if (false) {",
   },
   {
     file: adapter("websocket"),

@@ -49,9 +49,19 @@ export const useChannel = <TData = unknown>(
       return;
     }
 
-    const current = client.current.channel(name);
+    const source = name;
+    const current = client.current.channel(source);
+
+    const handleSourcePublication = (publication: RegisteredPublication) => {
+      // The application has moved on already, and Svelte follows at the end of the tick.
+      if (!enabled || source !== name) {
+        return;
+      }
+
+      return handlePublication(publication);
+    };
 
     // What an adapter or a listener reads while this runs is not ours to follow.
-    return untrack(() => current.subscribe(handlePublication));
+    return untrack(() => current.subscribe(handleSourcePublication));
   });
 };

@@ -164,8 +164,9 @@ export class RealtimeClient<
             return;
           }
 
+          const notify = this.#connection.install(state);
           this.#diagnostics.record("connection", "state", state);
-          this.#connection.set(state);
+          notify();
         },
         error: (error) => {
           if (!scope.isActive()) {

@@ -3,14 +3,18 @@
 ## @priemskiyyy/simulcast Unreleased
 
 - A session that starts while the old one closes keeps its connection state. A subscription that was closed while it opened is never exposed, and a consumer that arrives while a channel closes gets the next subscription. The snapshot of the diagnostics drops a removed channel.
+- A listener of `diagnostics.events` that ends or replaces the session stays right about it. The state that it had heard of was written afterwards, so `connection` said `connected` for ever without a session, and a channel of the next session carried an error of the last one. When the listener runs, the state is in place already.
+- A channel that a `native` observer uses again while it closes keeps the status of its new subscription. It said `detached`.
 
 ## @priemskiyyy/simulcast-react Unreleased
 
 - A message of the previous channel does not reach the handler of the next one.
+- A message for the previous account does not either. React shows a new `session.id` or a new client first and runs the effects a moment later. A message that arrived in between was handed to the handler of the next account, and to one that had been given `enabled: false`.
 
 ## @priemskiyyy/simulcast-vue Unreleased
 
 - A component that hydrates after its provider has connected starts from the values that the server rendered. It started from the live ones, which Vue reports as a hydration mismatch.
+- A handler that changes the channel or stops listening does not hear the next message of the same batch. It was called with a message of the last channel when its ref said the next one already.
 
 ## @priemskiyyy/simulcast-solid Unreleased
 
@@ -19,6 +23,7 @@
 ## @priemskiyyy/simulcast-svelte Unreleased
 
 - What a listener reads while a channel or a session opens is not tracked.
+- A handler that changes the channel or stops listening does not hear the next message of the same batch. It was called with a message of the last channel when its state said the next one already.
 
 ## @priemskiyyy/simulcast-mqtt Unreleased
 
@@ -39,6 +44,10 @@
 
 - A channel reports `unsubscribed` when the server has ended the connection for good. It stayed `subscribing`.
 
+## @priemskiyyy/simulcast-supabase Unreleased
+
+- A session that ends when a channel says `subscribing` stays closed. Supabase opened its socket again to subscribe, and nobody closed it.
+
 ## @priemskiyyy/simulcast-ably Unreleased
 
 - A channel demanded while the connection is suspended attaches once it is back, and a refused one is asked for again. With `attachOnSubscribe: false` both wait for the application.
@@ -50,6 +59,8 @@
 ## @priemskiyyy/simulcast-websocket Unreleased
 
 - A connection that is not opened again reports `disconnected` and `unsubscribed`.
+- A channel that is subscribed as soon as the connection says `connected` is asked for once. The server got the subscribe frame twice.
+- A session that ends inside of `reconnectDelay` or `url` opens no other socket. One was opened after the end and never closed.
 - `WebSocketLike` takes any number for `OPEN` and `readyState`, so the socket class of another runtime or a test needs no literal types.
 
 ## @priemskiyyy/simulcast-partykit Unreleased

@@ -32,7 +32,6 @@ const createSubscription = (
       native: message,
     }),
   );
-  observer.state("subscribing");
   channel.subscribe((status, error) => {
     if (error !== undefined) {
       observer.error({ error });
@@ -40,6 +39,8 @@ const createSubscription = (
 
     observer.state(SUBSCRIPTION_STATES[status]);
   });
+  // Afterwards, because Supabase opens a closed connection again to subscribe, and the observer may just have closed it.
+  observer.state("subscribing");
 
   return {
     native: channel,

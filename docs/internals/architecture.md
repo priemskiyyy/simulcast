@@ -75,7 +75,9 @@ Disposing the attachment during dispatch stops the remaining delivery.
 Synchronous exceptions and rejected promises are reported outside the adapter's
 callback so other consumers continue.
 
-Status updates happen before application handlers run. Repeated equal states are
+A status or a connection state is in place before anybody hears of it: first the
+listeners of the diagnostics, then the observers. What one of them does about it,
+such as ending the session, is newer and stands. Repeated equal states are
 ignored, since providers may report the same state while retrying. Events are
 not replayed; hooks read current values from snapshots instead.
 
@@ -86,7 +88,9 @@ runs in reverse order, and attempts every cleanup even if one fails. `setup`
 rolls back acquired resources on failure. `adopt` connects a child lifetime to
 its parent.
 
-`ValueStore` exposes `get`, `set`, and `subscribe`. Observation contracts expose
+`ValueStore` exposes `get`, `set`, `install`, and `subscribe`. `install` changes
+the value and answers how to tell the listeners, for a change that has more than
+one part. Observation contracts expose
 only `get` and `subscribe`. A nested update supersedes the older notification
 pass, so later listeners see the latest snapshot once.
 
@@ -112,6 +116,7 @@ that fails when the invariant breaks.
 | Failed setup rolls back                              | subscription setup failure rolls back ownership so the channel can be retried                                  |
 | Reentrant replacement keeps only the latest session  | replacing the session from a channel state callback keeps only the latest connection and subscriptions         |
 | A closing session leaves the state of the next one   | a session that starts while the old one closes keeps its own connection state                                  |
+| What a listener does about a change stands           | a listener of the events that ends the session is not left with the state that it heard of                     |
 | One subscription at a time while it opens and closes | a consumer that arrives while the subscription closes gets the next one                                        |
 | All of these together, in every short order          | `src/laws/orders.test.ts`                                                                                      |
 | Startup handles channel churn once                   | channel changes during session startup skip evicted channels and subscribe newly retained ones once            |
