@@ -52,6 +52,8 @@
 ## @priemskiyyy/simulcast-websocket Unreleased
 
 - A connection that is not opened again reports `disconnected` and `unsubscribed`.
+- A channel that is subscribed as soon as the connection says `connected` is asked for once. The server got the subscribe frame twice.
+- A session that ends inside of `reconnectDelay` or `url` opens no other socket. One was opened after the end and never closed.
 - `WebSocketLike` takes any number for `OPEN` and `readyState`, so the socket class of another runtime or a test needs no literal types.
 
 ## @priemskiyyy/simulcast-partykit Unreleased

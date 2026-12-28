@@ -614,6 +614,33 @@ const adapters = [
   },
   {
     file: adapter("websocket"),
+    describes: "a WebSocket channel is asked for twice",
+    find: "const waiting = [...channels];",
+    replace: "const waiting = channels;",
+  },
+  {
+    file: adapter("websocket"),
+    describes: "a WebSocket channel that was left is asked for",
+    find: "if (channels.get(channel) !== channelObserver) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("websocket"),
+    describes:
+      "a WebSocket session that ended with its delay asks for an address",
+    find: `          // The application can end the connection while it is asked for the delay.
+          if (disposed) {`,
+    replace: "          if (false) {",
+  },
+  {
+    file: adapter("websocket"),
+    describes: "a WebSocket session that ended with its address connects again",
+    find: `        // The application can end the connection while it is asked for the address.
+        if (disposed) {`,
+    replace: "        if (false) {",
+  },
+  {
+    file: adapter("websocket"),
     describes: "a closed WebSocket session connects again",
     find: "clearTimeout(timer);",
     replace: "",

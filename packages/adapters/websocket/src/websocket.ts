@@ -86,14 +86,25 @@ export const websocket = ({
           : reconnectDelay;
 
       const open = () => {
-        const current = new Implementation(
-          typeof url === "function" ? url() : url,
-        );
+        const address = typeof url === "function" ? url() : url;
+
+        // The application can end the connection while it is asked for the address.
+        if (disposed) {
+          return;
+        }
+
+        const current = new Implementation(address);
         const handleOpen = () => {
           attempt = 0;
+          // Whoever subscribes from now on asks for the channel itself.
+          const waiting = [...channels];
           observer.state("connected");
 
-          for (const [channel, channelObserver] of channels) {
+          for (const [channel, channelObserver] of waiting) {
+            if (channels.get(channel) !== channelObserver) {
+              continue;
+            }
+
             send(protocol.subscribe(channel));
             channelObserver.state("subscribed");
           }
@@ -131,6 +142,11 @@ export const websocket = ({
 
           socket = null;
           const delay = delayAfter(event);
+
+          // The application can end the connection while it is asked for the delay.
+          if (disposed) {
+            return;
+          }
 
           if (delay <= 0) {
             hasStopped = true;

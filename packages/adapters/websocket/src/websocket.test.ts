@@ -231,7 +231,8 @@ test("a zero delay stops reconnecting and releases every channel", () => {
 });
 
 test("disposing inside a reconnect notification cancels the scheduled socket", () => {
-  const adapter = websocket(configuration());
+  const url = vi.fn(() => "ws://localhost/realtime");
+  const adapter = websocket({ ...configuration(), url });
   const connection = adapter.connect(connectionObserver());
   const socket = latestSocket();
   socket.open();
@@ -251,7 +252,107 @@ test("disposing inside a reconnect notification cancels the scheduled socket", (
   vi.advanceTimersByTime(5_000);
 
   expect(FakeWebSocket.instances).toHaveLength(1);
+  expect(url).toHaveBeenCalledTimes(1);
   expect(connection.native.socket).toBeNull();
+});
+
+test("a channel that is subscribed while the socket reports itself open is asked for once", () => {
+  const adapter = websocket(configuration());
+  const subscribe = (channel: string) =>
+    connection.subscribe({ channel, observer: subscriptionObserver() });
+  const connection = adapter.connect({
+    state: (state) => {
+      if (state === "connected") {
+        subscribe("rooms:connected");
+      }
+    },
+    error: vi.fn(),
+  });
+  const socket = latestSocket();
+
+  connection.subscribe({
+    channel: "rooms:one",
+    observer: {
+      ...subscriptionObserver(),
+      state: (state) => {
+        if (state === "subscribed") {
+          subscribe("rooms:next");
+        }
+      },
+    },
+  });
+  socket.open();
+
+  expect(socket.sent).toEqual([
+    protocol.subscribe("rooms:connected"),
+    protocol.subscribe("rooms:one"),
+    protocol.subscribe("rooms:next"),
+  ]);
+  connection.dispose();
+});
+
+test("a channel that is left while the socket reports itself open is not asked for", () => {
+  const adapter = websocket(configuration());
+  const connection = adapter.connect({
+    state: (state) => {
+      if (state === "connected") {
+        early.dispose();
+      }
+    },
+    error: vi.fn(),
+  });
+  const socket = latestSocket();
+  const observer = subscriptionObserver();
+  const early = connection.subscribe({ channel: "rooms:one", observer });
+
+  socket.open();
+
+  expect(socket.sent).toEqual([protocol.unsubscribe("rooms:one")]);
+  expect(observer.state).toHaveBeenCalledExactlyOnceWith("subscribing");
+  connection.dispose();
+});
+
+test("a connection that ends while its next delay is asked for opens nothing more", () => {
+  const url = vi.fn(() => "ws://localhost/realtime");
+  const adapter = websocket({
+    ...configuration(),
+    url,
+    reconnectDelay: () => {
+      connection.dispose();
+
+      return 100;
+    },
+  });
+  const connection = adapter.connect(connectionObserver());
+
+  latestSocket().open();
+  latestSocket().drop(4401);
+  vi.advanceTimersByTime(1000);
+
+  expect(FakeWebSocket.instances).toHaveLength(1);
+  expect(url).toHaveBeenCalledTimes(1);
+});
+
+test("a connection that ends while its next address is asked for opens nothing more", () => {
+  let isOver = false;
+  const adapter = websocket({
+    ...configuration(),
+    url: () => {
+      if (isOver) {
+        connection.dispose();
+      }
+
+      return "ws://localhost/realtime";
+    },
+  });
+  const connection = adapter.connect(connectionObserver());
+
+  latestSocket().open();
+  isOver = true;
+  latestSocket().drop(1006);
+  vi.advanceTimersByTime(1000);
+
+  expect(FakeWebSocket.instances).toHaveLength(1);
 });
 
 test("a missing WebSocket implementation fails at connect with a clear message", () => {
