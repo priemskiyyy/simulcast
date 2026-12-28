@@ -1,8 +1,12 @@
-import { useEffect, useEffectEvent } from "react";
+import { useContext, useEffect, useEffectEvent } from "react";
+import { RealtimeSessionContext } from "src/context/RealtimeSessionContext";
 import { useRealtimeClient } from "src/hooks/useRealtimeClient";
 import type { ChannelInput } from "src/types/ChannelInput";
 import type { PublicationHandler } from "src/types/PublicationHandler";
-import type { RegisteredPublication } from "src/types/Register";
+import type {
+  RegisteredClient,
+  RegisteredPublication,
+} from "src/types/Register";
 
 export type UseChannelOptions<TData = unknown> = {
   /** Whether this listener is active. Defaults to true. */
@@ -29,12 +33,22 @@ export const useChannel = <TData = unknown>(
 ) => {
   const client = useRealtimeClient();
 
+  const isSessionShown = useContext(RealtimeSessionContext);
+
   const enabled = options.enabled ?? true;
 
   const handlePublication = useEffectEvent(
-    (publication: RegisteredPublication, source: string) => {
-      // React has shown the next channel already, and leaves the previous one a moment later.
-      if (source !== channel) {
+    (
+      publication: RegisteredPublication,
+      source: { client: RegisteredClient; channel: string },
+    ) => {
+      // React has shown the next channel or session already, and leaves the previous one a moment later.
+      if (
+        !enabled ||
+        source.channel !== channel ||
+        source.client !== client ||
+        !isSessionShown()
+      ) {
         return;
       }
 
@@ -53,6 +67,8 @@ export const useChannel = <TData = unknown>(
 
     return client
       .channel(channel)
-      .subscribe((publication) => handlePublication(publication, channel));
+      .subscribe((publication) =>
+        handlePublication(publication, { client, channel }),
+      );
   }, [client, channel, enabled]);
 };

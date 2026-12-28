@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { PropsWithChildren } from "react";
 import { RealtimeClientContext } from "src/context/RealtimeClientContext";
+import { RealtimeSessionContext } from "src/context/RealtimeSessionContext";
 import type { RegisteredClient } from "src/types/Register";
 
 export type RealtimeProviderProps = PropsWithChildren<{
@@ -32,8 +33,16 @@ export const RealtimeProvider = ({
   children,
 }: RealtimeProviderProps) => {
   const { id, enabled = true } = session;
+  const running = useRef({ id, enabled });
+
+  const isSessionShown = useCallback(
+    () => running.current.id === id && running.current.enabled === enabled,
+    [id, enabled],
+  );
 
   useEffect(() => {
+    running.current = { id, enabled };
+
     if (!enabled) {
       return;
     }
@@ -43,7 +52,9 @@ export const RealtimeProvider = ({
 
   return (
     <RealtimeClientContext.Provider value={client}>
-      {children}
+      <RealtimeSessionContext.Provider value={isSessionShown}>
+        {children}
+      </RealtimeSessionContext.Provider>
     </RealtimeClientContext.Provider>
   );
 };

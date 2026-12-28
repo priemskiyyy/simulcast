@@ -9,10 +9,12 @@
 ## @priemskiyyy/simulcast-react Unreleased
 
 - A message of the previous channel does not reach the handler of the next one.
+- A message for the previous account does not either. React shows a new `session.id` or a new client first and runs the effects a moment later. A message that arrived in between was handed to the handler of the next account, and to one that had been given `enabled: false`.
 
 ## @priemskiyyy/simulcast-vue Unreleased
 
 - A component that hydrates after its provider has connected starts from the values that the server rendered. It started from the live ones, which Vue reports as a hydration mismatch.
+- A handler that changes the channel or stops listening does not hear the next message of the same batch. It was called with a message of the last channel when its ref said the next one already.
 
 ## @priemskiyyy/simulcast-solid Unreleased
 
@@ -21,6 +23,7 @@
 ## @priemskiyyy/simulcast-svelte Unreleased
 
 - What a listener reads while a channel or a session opens is not tracked.
+- A handler that changes the channel or stops listening does not hear the next message of the same batch. It was called with a message of the last channel when its state said the next one already.
 
 ## @priemskiyyy/simulcast-mqtt Unreleased
 

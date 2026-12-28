@@ -313,8 +313,20 @@ const bindings = [
   {
     file: "packages/vue/src/composables/useChannel.ts",
     describes: "Vue never leaves a channel",
-    find: "onWatcherCleanup(current.channel(name).subscribe(handlePublication));",
-    replace: "current.channel(name).subscribe(handlePublication);",
+    find: "onWatcherCleanup(\n          current.channel(name)",
+    replace: "((leave) => leave)(\n          current.channel(name)",
+  },
+  {
+    file: "packages/vue/src/composables/useChannel.ts",
+    describes: "Vue hands a message of the last room to the next one",
+    find: "if (!isEnabled() || toValue(channel) !== name) {",
+    replace: "if (!isEnabled()) {",
+  },
+  {
+    file: "packages/vue/src/composables/useChannel.ts",
+    describes: "Vue hands a message to a handler that has just stopped",
+    find: "if (!isEnabled() || toValue(channel) !== name) {",
+    replace: "if (toValue(channel) !== name) {",
   },
   {
     file: "packages/vue/src/composables/internal/useObservableValue.ts",
@@ -382,8 +394,51 @@ const reentrant = [
   {
     file: "packages/react/src/hooks/useChannel.ts",
     describes: "React hands a message of the last room to the next one",
-    find: "if (source !== channel) {",
-    replace: "if (false) {",
+    find: "source.channel !== channel ||",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/hooks/useChannel.ts",
+    describes: "React hands a message for the last account to the next one",
+    find: "!isSessionShown()",
+    replace: "false",
+  },
+  {
+    file: "packages/react/src/hooks/useChannel.ts",
+    describes: "React hands a message of the last client to the next one",
+    find: "source.client !== client ||",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/hooks/useChannel.ts",
+    describes:
+      "React hands a message to a handler that is not enabled any more",
+    find: "!enabled ||",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/context/RealtimeProvider.tsx",
+    describes: "React tells the next account nothing",
+    find: "running.current = { id, enabled };",
+    replace: "",
+  },
+  {
+    file: "packages/react/src/context/RealtimeProvider.tsx",
+    describes: "React hands a message to somebody who has signed out",
+    find: "running.current.id === id && running.current.enabled === enabled",
+    replace: "running.current.id === id",
+  },
+  {
+    file: "packages/svelte/src/utilities/useChannel.svelte.ts",
+    describes: "Svelte hands a message of the last room to the next one",
+    find: "if (!enabled || source !== name) {",
+    replace: "if (!enabled) {",
+  },
+  {
+    file: "packages/svelte/src/utilities/useChannel.svelte.ts",
+    describes: "Svelte hands a message to a handler that has just stopped",
+    find: "if (!enabled || source !== name) {",
+    replace: "if (source !== name) {",
   },
   {
     file: "packages/solid/src/primitives/useChannel.ts",

@@ -146,6 +146,29 @@ test("useChannel shares a subscription, follows a getter channel, and honours en
   expect(activeChannels(connections[0])).toEqual([]);
 });
 
+test("a handler that switches the room or stops listening does not hear the message that came along", () => {
+  const { client, connections } = createHarness();
+  const received: string[] = [];
+  render(Harness, {
+    client,
+    moving: { onMessage: (text: string) => received.push(text) },
+  });
+  const { observer } = subscriptionFor(connections, "rooms:one");
+  observer.publication({ data: "first", native: null });
+  observer.publication({ data: "second", native: null });
+  flushSync();
+  subscriptionFor(connections, "rooms:two").observer.publication({
+    data: "third",
+    native: null,
+  });
+
+  expect(received).toEqual([
+    "rooms:one: first",
+    "once: first",
+    "rooms:two: third",
+  ]);
+});
+
 test("replacing the client releases its connection and subscribes on the new one", async () => {
   const first = createHarness();
   const second = createHarness();
