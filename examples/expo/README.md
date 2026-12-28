@@ -19,6 +19,11 @@ A simulator/emulator must already be available for the native shortcuts.
 - For Centrifugo on a physical phone, use the computer's reachable LAN address
   instead of `localhost`. Android emulators usually reach the host at `10.0.2.2`.
   Remote deployments should use `wss://`.
+- On an iPhone, Centrifugo refuses the connection until you allow its origin.
+  React Native on iOS sends the address of the server itself as the `Origin`, so
+  add it to `client.allowed_origins` in Centrifugo's configuration, for example
+  `http://192.168.1.20:8000`. Without it the app stays at "Connecting". Android
+  needs nothing. Seen with Centrifugo 6.9.5 on an iPhone 12 Pro.
 
 The startup initializer loads English Intl plural and relative-time polyfills
 before shared formatters run on Hermes. React and native dependencies are pinned
