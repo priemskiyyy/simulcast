@@ -739,6 +739,31 @@ test("the native subscription follows session replacement and clears with the se
   unsubscribe();
 });
 
+test("a native observer that uses the channel again while it closes keeps the status of the new subscription", () => {
+  const { adapter, connections } = createMockAdapter();
+  const client = new RealtimeClient({ adapter });
+  const channel = client.channel("rooms:one");
+  const end = client.connect();
+  const stop = channel.subscribe(() => {});
+  let isAgain = false;
+
+  channel.native.subscribe(() => {
+    if (isAgain) {
+      return;
+    }
+
+    isAgain = true;
+    channel.subscribe(() => {});
+    connections[0]?.subscriptions[1]?.observer.state("subscribed");
+  });
+  stop();
+
+  expect(connections[0]?.subscriptions).toHaveLength(2);
+  expect(channel.native.get()).toBe(connections[0]?.subscriptions[1]);
+  expect(channel.status.get().state).toBe("subscribed");
+  end();
+});
+
 test("a session that starts while the old one closes keeps its own connection state", () => {
   const { adapter, connections } = createMockAdapter({
     onConnect: ({ observer }) => observer.state("connected"),

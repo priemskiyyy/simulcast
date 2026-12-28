@@ -37,16 +37,15 @@ const core = [
   {
     file: CHANNELS,
     describes: "a closed channel keeps its old error",
-    find: "channel.status.set(DETACHED_CHANNEL_STATUS);",
+    find: "channel.status.install(DETACHED_CHANNEL_STATUS);",
     replace:
-      "channel.status.set({ ...DETACHED_CHANNEL_STATUS, error: channel.status.get().error });",
+      "channel.status.install({ ...DETACHED_CHANNEL_STATUS, error: channel.status.get().error });",
   },
   {
     file: CHANNELS,
     describes: "a closed channel keeps its native subscription",
-    find: `channel.attachment = null;
-      channel.native.set(null);`,
-    replace: "channel.attachment = null;",
+    find: "const notifyNative = channel.native.install(null);",
+    replace: "const notifyNative = () => {};",
   },
   {
     file: CHANNELS,
@@ -79,14 +78,53 @@ const core = [
   {
     file: CHANNELS,
     describes: "subscribing forgets the error",
-    find: "error: channel.status.get().error,",
-    replace: "error: null,",
+    find: "return { state, error, recovered: false };",
+    replace: "return { state, error: null, recovered: false };",
   },
   {
     file: CHANNELS,
     describes: "nobody hears that the provider replayed the gap",
-    find: "recovered: detail.recovered,",
-    replace: "recovered: false,",
+    find: "return { state, error: null, recovered };",
+    replace: "return { state, error: null, recovered: false };",
+  },
+  {
+    file: CHANNELS,
+    describes:
+      "a listener of the diagnostics hears of a channel before it changed",
+    find: `            this.#diagnostics.record("channel", "state", state, channel.name);
+            notify();`,
+    replace: `            this.#diagnostics.record("channel", "state", state, channel.name);
+            channel.status.set(getReportedStatus(state, detail, channel.status.get()));`,
+  },
+  {
+    file: CHANNELS,
+    describes:
+      "an error of the last session reaches the channel of the next one",
+    find: `            this.#diagnostics.record("channel", "error", error, channel.name);
+            notify();`,
+    replace: `            this.#diagnostics.record("channel", "error", error, channel.name);
+            channel.status.set({ ...channel.status.get(), error });`,
+  },
+  {
+    file: CHANNELS,
+    describes:
+      "a channel that is used again while it closes says that it is detached",
+    find: `      notifyNative();
+      notifyStatus();`,
+    replace: `      notifyNative();
+      notifyStatus();
+      channel.status.set(DETACHED_CHANNEL_STATUS);`,
+  },
+  {
+    file: CHANNELS,
+    describes: "a channel is told as added before anybody holds it",
+    find: `    const channel = this.#getOrCreateChannel(name);
+    const consumer = new ResourceScope();`,
+    replace: `    const channel = this.#getOrCreateChannel(name);
+    if (isAdded) {
+      this.#diagnostics.record("runtime", "channel.added", {}, name);
+    }
+    const consumer = new ResourceScope();`,
   },
   {
     file: CHANNELS,
@@ -141,6 +179,14 @@ const core = [
     describes: "the old session writes its end over the state of the new one",
     find: "if (this.#sessions !== id) {",
     replace: "if (false) {",
+  },
+  {
+    file: CLIENT,
+    describes: "a listener that ends the session is left with its last state",
+    find: `          this.#diagnostics.record("connection", "state", state);
+          notify();`,
+    replace: `          this.#diagnostics.record("connection", "state", state);
+          this.#connection.set(state);`,
   },
   {
     file: CLIENT,

@@ -1,7 +1,7 @@
 import { createMockAdapter } from "src/mock/createMockAdapter";
 import type { RealtimeDiagnosticEvent } from "src/types/RealtimeDiagnostics";
 import { RealtimeClient } from "src/utils/RealtimeClient";
-import { expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "vitest";
 
 const createClient = () => {
   const { adapter, connections } = createMockAdapter();
@@ -122,6 +122,95 @@ test("snapshot edits do not mutate channel ownership", () => {
   stop();
   expect(connections[0]?.subscriptions[0]?.disposeCount).toBe(1);
   end();
+});
+
+describe("a listener of the events", () => {
+  test("that ends the session is not left with the state that it heard of", () => {
+    const { client, connections } = createClient();
+    const end = client.connect();
+    const states: string[] = [];
+
+    client.connection.subscribe(() => {
+      states.push(client.connection.get());
+    });
+    client.diagnostics.events.subscribe(({ source, type }) => {
+      if (source === "connection" && type === "state") {
+        end();
+      }
+    });
+    connections[0]?.observer.state("connected");
+
+    expect(client.connection.get()).toBe("disconnected");
+    expect(states).toEqual(["disconnected"]);
+    expect(client.diagnostics.get()).toMatchObject({
+      session: null,
+      connection: "disconnected",
+    });
+  });
+
+  test("finds what it hears of already in place", () => {
+    const { client, connections } = createClient();
+    const end = client.connect();
+    const channel = client.channel("rooms:one");
+    const stop = channel.subscribe(() => {});
+    const seen: unknown[] = [];
+
+    client.diagnostics.events.subscribe(({ source }) => {
+      seen.push(
+        source === "connection"
+          ? client.connection.get()
+          : channel.status.get().state,
+      );
+    });
+    connections[0]?.observer.state("connected");
+    connections[0]?.subscriptions[0]?.observer.state("subscribed");
+
+    expect(seen).toEqual(["connected", "subscribed"]);
+    stop();
+    end();
+  });
+
+  test("that starts the next session at an error leaves that error behind", () => {
+    const { client, connections } = createClient();
+    const channel = client.channel("rooms:one");
+
+    client.connect();
+    channel.subscribe(() => {});
+
+    const stop = client.diagnostics.events.subscribe(({ source, type }) => {
+      if (source !== "channel" || type !== "error") {
+        return;
+      }
+
+      stop();
+      client.connect();
+      connections[1]?.subscriptions[0]?.observer.state("subscribed");
+    });
+    connections[0]?.subscriptions[0]?.observer.error({ error: "refused" });
+
+    expect(channel.status.get()).toEqual({
+      state: "subscribed",
+      error: null,
+      recovered: false,
+    });
+  });
+
+  test("that looks at a new channel and leaves it does not take it away from its first consumer", () => {
+    const { client, connections } = createClient();
+    const channel = client.channel("rooms:one");
+
+    client.connect();
+    client.diagnostics.events.subscribe(({ type }) => {
+      if (type === "channel.added") {
+        channel.status.subscribe(() => {})();
+      }
+    });
+    channel.subscribe(() => {});
+    channel.subscribe(() => {});
+
+    expect(connections[0]?.subscriptions).toHaveLength(1);
+    expect(client.diagnostics.get().channels).toHaveLength(1);
+  });
 });
 
 test("a snapshot read while a channel closes does not keep the channel", () => {

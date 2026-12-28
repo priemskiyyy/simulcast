@@ -3,6 +3,8 @@
 ## @priemskiyyy/simulcast Unreleased
 
 - A session that starts while the old one closes keeps its connection state. A subscription that was closed while it opened is never exposed, and a consumer that arrives while a channel closes gets the next subscription. The snapshot of the diagnostics drops a removed channel.
+- A listener of `diagnostics.events` that ends or replaces the session stays right about it. The state that it had heard of was written afterwards, so `connection` said `connected` for ever without a session, and a channel of the next session carried an error of the last one. When the listener runs, the state is in place already.
+- A channel that a `native` observer uses again while it closes keeps the status of its new subscription. It said `detached`.
 
 ## @priemskiyyy/simulcast-react Unreleased
 

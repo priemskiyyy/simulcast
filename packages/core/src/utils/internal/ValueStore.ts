@@ -11,26 +11,32 @@ export class ValueStore<TValue> implements ObservableValue<TValue> {
 
   get = () => this.#snapshot.value;
 
-  set = (nextValue: TValue) => {
+  set = (nextValue: TValue) => this.install(nextValue)();
+
+  /** Changes the value and answers how to tell the listeners, so that everything that belongs to one change is there before anybody hears of it. */
+  install = (nextValue: TValue) => {
     if (Object.is(nextValue, this.#snapshot.value)) {
-      return;
+      return () => {};
     }
 
     const snapshot = { value: nextValue };
+    const listeners = [...this.#listeners];
     this.#snapshot = snapshot;
 
-    for (const listener of [...this.#listeners]) {
-      // A nested update has already notified listeners of the latest snapshot.
-      if (snapshot !== this.#snapshot) {
-        return;
-      }
+    return () => {
+      for (const listener of listeners) {
+        // A nested update has already notified listeners of the latest snapshot.
+        if (snapshot !== this.#snapshot) {
+          return;
+        }
 
-      if (!this.#listeners.has(listener)) {
-        continue;
-      }
+        if (!this.#listeners.has(listener)) {
+          continue;
+        }
 
-      invokeIsolated(listener.notify);
-    }
+        invokeIsolated(listener.notify);
+      }
+    };
   };
 
   subscribe = (notify: () => void) => {

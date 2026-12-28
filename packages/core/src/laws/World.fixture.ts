@@ -33,6 +33,10 @@ export type Moment =
   | "status"
   | "connection"
   | "native"
+  | "native subscription"
+  | "diagnostic of the connection"
+  | "diagnostic of the channel"
+  | "diagnostic of the runtime"
   | "opening connection"
   | "closing connection"
   | "opening subscription"
@@ -111,6 +115,14 @@ export class World {
     this.#inside = inside;
     this.client.connection.subscribe(() => this.#pass("connection"));
     this.client.native.subscribe(() => this.#pass("native"));
+    this.client.diagnostics.events.subscribe(({ source, type }) => {
+      // Who joins here still hears the publication, which is nobody's loss.
+      if (type === "publication") {
+        return;
+      }
+
+      this.#pass(`diagnostic of the ${source}`);
+    });
   }
 
   play = (action: Action) => {
@@ -443,11 +455,14 @@ export class World {
     }
 
     if (action === "watch") {
-      this.watchers.push(
-        this.client
-          .channel(CHANNEL)
-          .status.subscribe(() => this.#pass("status")),
-      );
+      const channel = this.client.channel(CHANNEL);
+      const stops = [
+        channel.status.subscribe(() => this.#pass("status")),
+        channel.native.subscribe(() => this.#pass("native subscription")),
+      ];
+      this.watchers.push(() => {
+        stops.forEach((stop) => stop());
+      });
       return;
     }
 

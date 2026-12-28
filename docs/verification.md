@@ -24,8 +24,8 @@ They come from [Client](client.md), [Sessions](sessions.md) and the
 | A provider that refuses leaves nothing behind                                                    | long random stories, `RealtimeClient.test.ts` |
 
 A short story is up to three things that an application or a provider does with
-one channel, with one or two more done inside of a callback, or a provider that
-throws there. `pnpm test:orders` plays all of them. A long story is up to forty
+one channel, with one or two more done inside of a callback, the listeners of the
+diagnostics included, or a provider that throws there. `pnpm test:orders` plays all of them. A long story is up to forty
 steps with three channels, compared with a list of who listens.
 
 `pnpm test:mutation` plants one mistake at a time and expects a fixed test to

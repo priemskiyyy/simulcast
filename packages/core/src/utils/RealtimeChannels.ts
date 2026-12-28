@@ -1,4 +1,6 @@
 import type { AdapterConnection } from "src/types/AdapterConnection";
+import type { AdapterSubscriptionDetail } from "src/types/AdapterSubscriptionDetail";
+import type { AdapterSubscriptionState } from "src/types/AdapterSubscriptionState";
 import type { ChannelStatus } from "src/types/ChannelStatus";
 import type { RealtimeChannel } from "src/types/RealtimeChannel";
 import type { RealtimeSnapshot } from "src/types/RealtimeDiagnostics";
@@ -39,7 +41,7 @@ type Channel<TNativePublication, TNativeSubscription> = {
 };
 
 // Adapters may repeat a state, for example while a provider retries; equal snapshots stay put.
-const updateStatus = (
+const installStatus = (
   status: ValueStore<ChannelStatus>,
   next: ChannelStatus,
 ) => {
@@ -50,10 +52,26 @@ const updateStatus = (
     current.error === next.error &&
     current.recovered === next.recovered
   ) {
-    return;
+    return () => {};
   }
 
-  status.set(next);
+  return status.install(next);
+};
+
+const getReportedStatus = (
+  state: AdapterSubscriptionState,
+  { recovered }: AdapterSubscriptionDetail,
+  { error }: ChannelStatus,
+): ChannelStatus => {
+  if (state === "subscribed") {
+    return { state, error: null, recovered };
+  }
+
+  if (state === "subscribing" || state === "unsubscribed") {
+    return { state, error, recovered: false };
+  }
+
+  return assertUnreachable(state);
 };
 
 export class RealtimeChannels<TNativePublication, TNativeSubscription> {
@@ -156,6 +174,7 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
       channel: Channel<TNativePublication, TNativeSubscription>,
     ) => () => void,
   ) => {
+    const isAdded = !this.#channels.has(name);
     const channel = this.#getOrCreateChannel(name);
     const consumer = new ResourceScope();
 
@@ -177,6 +196,11 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
     return consumer.setup(() => {
       consumer.addCleanup(register(channel));
       this.#diagnostics.changed();
+
+      if (isAdded) {
+        this.#diagnostics.record("runtime", "channel.added", {}, name);
+      }
+
       this.#subscribe(channel);
       return consumer.dispose;
     });
@@ -225,7 +249,6 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
     };
     this.#channels.set(name, channel);
     channel.status.subscribe(this.#diagnostics.changed);
-    this.#diagnostics.record("runtime", "channel.added", {}, name);
     return channel;
   };
 
@@ -292,8 +315,10 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
       }
 
       channel.attachment = null;
-      channel.native.set(null);
-      channel.status.set(DETACHED_CHANNEL_STATUS);
+      const notifyNative = channel.native.install(null);
+      const notifyStatus = channel.status.install(DETACHED_CHANNEL_STATUS);
+      notifyNative();
+      notifyStatus();
       this.#diagnostics.record(
         "runtime",
         "subscription.detached",
@@ -332,35 +357,24 @@ export class RealtimeChannels<TNativePublication, TNativeSubscription> {
               return;
             }
 
+            const notify = installStatus(
+              channel.status,
+              getReportedStatus(state, detail, channel.status.get()),
+            );
             this.#diagnostics.record("channel", "state", state, channel.name);
-
-            if (state === "subscribed") {
-              updateStatus(channel.status, {
-                state,
-                error: null,
-                recovered: detail.recovered,
-              });
-              return;
-            }
-
-            if (state === "subscribing" || state === "unsubscribed") {
-              updateStatus(channel.status, {
-                state,
-                error: channel.status.get().error,
-                recovered: false,
-              });
-              return;
-            }
-
-            assertUnreachable(state);
+            notify();
           },
           error: (error) => {
             if (!scope.isActive()) {
               return;
             }
 
+            const notify = installStatus(channel.status, {
+              ...channel.status.get(),
+              error,
+            });
             this.#diagnostics.record("channel", "error", error, channel.name);
-            updateStatus(channel.status, { ...channel.status.get(), error });
+            notify();
           },
           publication: (publication) => {
             if (!scope.isActive()) {
