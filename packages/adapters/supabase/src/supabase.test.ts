@@ -214,3 +214,23 @@ test("disposing the connection removes its channels without observer calls", asy
 
   expect(observer.state.mock.calls).toEqual([["subscribing"], ["subscribed"]]);
 });
+
+test("a connection that ends while a channel reports that it subscribes opens no other socket", async () => {
+  const adapter = supabase(configuration());
+  const connection = adapter.connect(connectionObserver());
+  const socket = await latestSocket();
+  const count = FakeSocket.instances.length;
+
+  socket.open();
+  connection.subscribe({
+    channel: "rooms:one",
+    observer: {
+      ...subscriptionObserver(),
+      state: () => connection.dispose(),
+    },
+  });
+  await new Promise((resolve) => setTimeout(resolve, 50));
+
+  expect(socket.readyState).toBe(3);
+  expect(FakeSocket.instances).toHaveLength(count);
+});

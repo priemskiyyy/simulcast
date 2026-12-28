@@ -41,6 +41,10 @@
 
 - A channel reports `unsubscribed` when the server has ended the connection for good. It stayed `subscribing`.
 
+## @priemskiyyy/simulcast-supabase Unreleased
+
+- A session that ends when a channel says `subscribing` stays closed. Supabase opened its socket again to subscribe, and nobody closed it.
+
 ## @priemskiyyy/simulcast-ably Unreleased
 
 - A channel demanded while the connection is suspended attaches once it is back, and a refused one is asked for again. With `attachOnSubscribe: false` both wait for the application.

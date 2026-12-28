@@ -601,6 +601,13 @@ const adapters = [
   },
   {
     file: adapter("supabase"),
+    describes: "a closed Supabase connection is opened again by a channel",
+    find: "  channel.subscribe((status, error) => {",
+    replace: `  observer.state("subscribing");
+  channel.subscribe((status, error) => {`,
+  },
+  {
+    file: adapter("supabase"),
     describes: "nobody hears why a Supabase channel failed",
     find: "if (error !== undefined) {",
     replace: "if (false) {",
