@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/simulcast-websocket",
-  "version": "0.4.1",
+  "version": "0.4.3",
   "description": "Generic WebSocket adapter for simulcast: bring your own subscribe, unsubscribe, and decode protocol, with reconnection.",
   "type": "module",
   "license": "MIT",

@@ -1,80 +1,88 @@
 # Changelog
 
-## @priemskiyyy/simulcast Unreleased
+## @priemskiyyy/simulcast 0.4.3 - 2026-12-29
 
 - A session that starts while the old one closes keeps its connection state. A subscription that was closed while it opened is never exposed, and a consumer that arrives while a channel closes gets the next subscription. The snapshot of the diagnostics drops a removed channel.
 - A listener of `diagnostics.events` that ends or replaces the session stays right about it. The state that it had heard of was written afterwards, so `connection` said `connected` for ever without a session, and a channel of the next session carried an error of the last one. When the listener runs, the state is in place already.
 - A channel that a `native` observer uses again while it closes keeps the status of its new subscription. It said `detached`.
 
-## @priemskiyyy/simulcast-react Unreleased
+## @priemskiyyy/simulcast-react 0.4.3 - 2026-12-29
 
 - A message of the previous channel does not reach the handler of the next one.
 - A message for the previous account does not either. React shows a new `session.id` or a new client first and runs the effects a moment later. A message that arrived in between was handed to the handler of the next account, and to one that had been given `enabled: false`.
 
-## @priemskiyyy/simulcast-vue Unreleased
+## @priemskiyyy/simulcast-vue 0.4.3 - 2026-12-29
 
 - A component that hydrates after its provider has connected starts from the values that the server rendered. It started from the live ones, which Vue reports as a hydration mismatch.
 - A handler that changes the channel or stops listening does not hear the next message of the same batch. It was called with a message of the last channel when its ref said the next one already.
 
-## @priemskiyyy/simulcast-solid Unreleased
+## @priemskiyyy/simulcast-solid 0.4.3 - 2026-12-29
 
 - What a listener reads while a channel or a session opens is not tracked.
 
-## @priemskiyyy/simulcast-svelte Unreleased
+## @priemskiyyy/simulcast-svelte 0.4.3 - 2026-12-29
 
 - What a listener reads while a channel or a session opens is not tracked.
 - A handler that changes the channel or stops listening does not hear the next message of the same batch. It was called with a message of the last channel when its state said the next one already.
 
-## @priemskiyyy/simulcast-mqtt Unreleased
+## @priemskiyyy/simulcast-mqtt 0.4.3 - 2026-12-29
 
 - A filter that is asked for while the broker cannot be reached, or whose connection breaks before the answer, is asked for with the next connection. mqtt.js answers such a request with an error, and the channel stayed `unsubscribed` for ever.
 - With `resubscribe: false` in the options of mqtt.js, the adapter asks for its filters again after a reconnect. It said `subscribed`, and nothing arrived.
 
-## @priemskiyyy/simulcast-phoenix Unreleased
+## @priemskiyyy/simulcast-phoenix 0.4.3 - 2026-12-29
 
 - A connection that the server closes with code 1000 reports `disconnected`, and its channels `unsubscribed`, because Phoenix does not come back from it. Both waited for ever.
 - A connection that breaks while a join waits for its answer no longer throws a `TypeError` out of a timer ten seconds later.
 
-## @priemskiyyy/simulcast-pusher Unreleased
+## @priemskiyyy/simulcast-pusher 0.4.3 - 2026-12-29
 
 - A refused channel is asked for again by the next consumer.
 - A channel reports `unsubscribed` when Pusher has given the connection up. It stayed `subscribing`.
 
-## @priemskiyyy/simulcast-centrifugo Unreleased
+## @priemskiyyy/simulcast-centrifugo 0.4.3 - 2026-12-29
 
 - A channel reports `unsubscribed` when the server has ended the connection for good. It stayed `subscribing`.
 
-## @priemskiyyy/simulcast-supabase Unreleased
+## @priemskiyyy/simulcast-supabase 0.4.3 - 2026-12-29
 
 - A session that ends when a channel says `subscribing` stays closed. Supabase opened its socket again to subscribe, and nobody closed it.
 
-## @priemskiyyy/simulcast-ably Unreleased
+## @priemskiyyy/simulcast-ably 0.4.3 - 2026-12-29
 
 - A channel demanded while the connection is suspended attaches once it is back, and a refused one is asked for again. With `attachOnSubscribe: false` both wait for the application.
 
-## @priemskiyyy/simulcast-socketio Unreleased
+## @priemskiyyy/simulcast-socketio 0.4.3 - 2026-12-29
 
 - A connection that Socket.IO has given up reports `disconnected` and `unsubscribed`.
 
-## @priemskiyyy/simulcast-websocket Unreleased
+## @priemskiyyy/simulcast-websocket 0.4.3 - 2026-12-29
 
 - A connection that is not opened again reports `disconnected` and `unsubscribed`.
 - A channel that is subscribed as soon as the connection says `connected` is asked for once. The server got the subscribe frame twice.
 - A session that ends inside of `reconnectDelay` or `url` opens no other socket. One was opened after the end and never closed.
 - `WebSocketLike` takes any number for `OPEN` and `readyState`, so the socket class of another runtime or a test needs no literal types.
 
-## @priemskiyyy/simulcast-partykit Unreleased
+## @priemskiyyy/simulcast-partykit 0.4.3 - 2026-12-29
 
 - A room that PartySocket has given up reports `unsubscribed`.
 
-## @priemskiyyy/simulcast-devtools Unreleased
+## @priemskiyyy/simulcast-devtools 0.4.3 - 2026-12-29
 
 - Payloads stay hidden while capture is off, whichever way a provider hands them over. A render of a React application does not reset the inspector, a dragged size survives a reload, and the attribute alone opens it in Vue. Errors with a text as their code show their message.
 
-## @priemskiyyy/simulcast-codegen Unreleased
+## @priemskiyyy/simulcast-codegen 0.4.3 - 2026-12-29
 
 - Takes TypeScript 6 as well as 5.8 and later.
 - Reads enum keys, files with CRLF and event maps in hidden folders. A hook may be named like its dispatcher, and a deleted configuration is noticed.
+
+## @priemskiyyy/simulcast-broadcast-channel 0.4.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-sse 0.4.3 - 2026-12-29
+
+- Nothing changes in what it does. It has the version of the others.
 
 ## @priemskiyyy/simulcast-codegen 0.4.2 - 2026-12-25
 
