@@ -3,13 +3,13 @@ import type { TanStackDevtoolsPlugin } from "@tanstack/devtools";
 import { simulcastDevtoolsPlugin } from "src/simulcastDevtoolsPlugin";
 import {
   createClient,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/testing/fixtures";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 
 beforeEach(() => {
-  stubResizeObserver();
+  prepareShell();
 });
 
 afterEach(() => {

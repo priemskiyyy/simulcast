@@ -14,7 +14,7 @@ import {
 import {
   createClient,
   getDevtoolsHost,
-  stubResizeObserver,
+  prepareShell,
   waitForPluginPane,
 } from "src/testing/fixtures";
 import { afterEach, expect, test, vi } from "vitest";
@@ -95,7 +95,7 @@ test("the panel keeps one host under StrictMode, restyles it in place, and remov
 });
 
 test("the plugin renders the panel in a TanStack Devtools pane with the shell's theme", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { client, publish } = createClient();
   const plugin: TanStackDevtoolsReactPlugin = simulcastDevtoolsPlugin({
     client,
@@ -118,7 +118,7 @@ test("the plugin renders the panel in a TanStack Devtools pane with the shell's 
 });
 
 test("a plugin created again on every render keeps its panel", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { client } = createClient();
   const Shell = ({ title }: { title: string }) =>
     createElement(
@@ -143,7 +143,7 @@ test("a plugin created again on every render keeps its panel", async () => {
 });
 
 test("a plugin for another client replaces the panel", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { client } = createClient();
   const { client: nextClient } = createClient();
   const Shell = ({ current }: { current: RealtimeClient }) =>
@@ -170,7 +170,7 @@ test("a plugin for another client replaces the panel", async () => {
 });
 
 test("closing the plugin's tab unmounts the panel and reopening it mounts it again", async () => {
-  stubResizeObserver();
+  prepareShell();
   const { client } = createClient();
 
   render(
