@@ -1,8 +1,76 @@
 # Changelog
 
-## Unreleased
+## @priemskiyyy/simulcast 0.4.4 - 2026-12-30
 
-- `@priemskiyyy/simulcast-react` and `@priemskiyyy/simulcast-devtools/react`: the type files no longer begin with `"use client"`. TypeScript refused them with TS1036 in an application that sets `skipLibCheck: false`. The JavaScript keeps the directive.
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-react 0.4.4 - 2026-12-30
+
+- The type files no longer begin with `"use client"`. TypeScript refused them with TS1036 in an application that sets `skipLibCheck: false`. The JavaScript keeps the directive.
+
+## @priemskiyyy/simulcast-vue 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-solid 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-svelte 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-mqtt 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-phoenix 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-pusher 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-centrifugo 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-supabase 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-ably 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-socketio 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-websocket 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-partykit 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-devtools 0.4.4 - 2026-12-30
+
+- The type files of `@priemskiyyy/simulcast-devtools/react` no longer begin with `"use client"`. TypeScript refused them with TS1036 in an application that sets `skipLibCheck: false`. The JavaScript keeps the directive.
+
+## @priemskiyyy/simulcast-codegen 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-broadcast-channel 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-sse 0.4.4 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
 
 ## @priemskiyyy/simulcast 0.4.3 - 2026-12-29
 
