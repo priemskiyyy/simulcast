@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/simulcast-centrifugo",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Centrifugo adapter for simulcast.",
   "type": "module",
   "license": "MIT",

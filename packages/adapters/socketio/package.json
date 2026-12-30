@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/simulcast-socketio",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "description": "Socket.IO adapter for simulcast.",
   "type": "module",
   "license": "MIT",
