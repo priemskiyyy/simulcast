@@ -16,6 +16,10 @@ test.each([
   ["$SYS/#", "$SYS/broker/uptime", true],
   ["$SYS/+/uptime", "$SYS/broker/uptime", true],
   ["rooms/+", "rooms/$system", true],
+  ["$share/workers/rooms/+", "rooms/one", true],
+  ["$share/workers/rooms/+", "halls/one", false],
+  ["$share/workers/#", "$SYS/broker/uptime", false],
+  ["$share/workers/$SYS/#", "$SYS/broker/uptime", true],
 ])("%s matches %s: %s", (filter, topic, expected) => {
   expect(matchesTopic(filter, topic)).toBe(expected);
 });

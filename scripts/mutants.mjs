@@ -584,6 +584,31 @@ const adapters = [
   },
   {
     file: adapter("mqtt"),
+    describes:
+      "MQTT hands every copy of a message to every channel that matches",
+    find: "if (!isMeantFor(options, packet)) {",
+    replace: "if (false) {",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "a broker that knows no identifiers is given one",
+    find: "properties?.subscriptionIdentifiersAvailable !== false",
+    replace: "true",
+  },
+  {
+    file: adapter("mqtt"),
+    describes: "a refusal of MQTT 5 is taken for a grant",
+    find: "grant.qos >= FIRST_REFUSAL",
+    replace: "grant.qos === FIRST_REFUSAL",
+  },
+  {
+    file: "packages/adapters/mqtt/src/utils/matchesTopic.ts",
+    describes: "a shared subscription hears nothing",
+    find: 'channel.replace(SHARED, "")',
+    replace: "channel",
+  },
+  {
+    file: adapter("mqtt"),
     describes: "MQTT hands every topic to every channel",
     find: "if (!matchesTopic(filter, topic)) {",
     replace: "if (false) {",

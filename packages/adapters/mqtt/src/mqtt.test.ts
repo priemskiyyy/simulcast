@@ -1,7 +1,7 @@
 import { RealtimeClient } from "@priemskiyyy/simulcast";
 import type { RealtimeChannel } from "@priemskiyyy/simulcast";
 import { MqttClient } from "mqtt";
-import type { IPublishPacket, ISubscriptionGrant } from "mqtt";
+import type { IConnackPacket, IPublishPacket, ISubscriptionGrant } from "mqtt";
 import { mqtt } from "src/mqtt";
 import { beforeEach, expect, expectTypeOf, test, vi } from "vitest";
 
@@ -39,9 +39,23 @@ const grantSubscription = (
 };
 
 // As mqtt.js does: the state first, then the event.
-const open = (client: MqttClient) => {
+const open = (
+  client: MqttClient,
+  properties: IConnackPacket["properties"] = {},
+) => {
   client.connected = true;
-  client.emit("connect", { cmd: "connack", sessionPresent: false });
+  client.emit("connect", { cmd: "connack", sessionPresent: false, properties });
+};
+
+/** The identifier that the adapter gave to its latest SUBSCRIBE. */
+const getIdentifier = (client: MqttClient) => {
+  const options = vi.mocked(client.subscribe).mock.lastCall?.[1];
+
+  if (typeof options !== "object") {
+    throw new Error("Expected the adapter to subscribe with options");
+  }
+
+  return options.properties?.subscriptionIdentifier;
 };
 
 const close = (client: MqttClient) => {
@@ -193,6 +207,119 @@ test("a rejected or failed subscription reports the reason and stops", () => {
   expect(rejected.state).toHaveBeenLastCalledWith("unsubscribed");
   expect(failed.error).toHaveBeenCalledExactlyOnceWith({ error });
   expect(failed.state).toHaveBeenLastCalledWith("unsubscribed");
+  connection.dispose();
+});
+
+test("every refusal of MQTT 5 is one, also when mqtt.js does not say so", () => {
+  const connection = mqtt(configuration).connect(connectionObserver());
+  const observer = subscriptionObserver();
+
+  open(connection.native);
+  connection.subscribe({ channel: "denied", observer });
+  // Not authorized. mqtt.js 5.7.0 and older passed it on without an error.
+  // @ts-expect-error The types of mqtt.js know only 128.
+  grantSubscription(connection.native, 135);
+
+  expect(observer.error).toHaveBeenCalledOnce();
+  expect(observer.state).toHaveBeenLastCalledWith("unsubscribed");
+  connection.dispose();
+});
+
+test("with MQTT 5 every copy of a message goes only to the filter it was sent for", () => {
+  const adapter = mqtt({ ...configuration, options: { protocolVersion: 5 } });
+  const connection = adapter.connect(connectionObserver());
+  const client = connection.native;
+  const one = subscriptionObserver();
+  const all = subscriptionObserver();
+  const payload = Buffer.from("hi");
+
+  const receive = (subscriptionIdentifier: number | number[]) => {
+    client.emit("message", "rooms/one", payload, {
+      ...publishPacket("rooms/one", payload),
+      properties: { subscriptionIdentifier },
+    });
+  };
+
+  open(client);
+  connection.subscribe({ channel: "rooms/+", observer: one });
+
+  const first = getIdentifier(client);
+
+  connection.subscribe({ channel: "rooms/#", observer: all });
+
+  const second = getIdentifier(client);
+
+  if (typeof first !== "number" || typeof second !== "number") {
+    throw new Error("Expected an identifier for each filter");
+  }
+
+  receive(first);
+  expect(one.publication).toHaveBeenCalledTimes(1);
+  expect(all.publication).toHaveBeenCalledTimes(0);
+
+  receive(second);
+  expect(one.publication).toHaveBeenCalledTimes(1);
+  expect(all.publication).toHaveBeenCalledTimes(1);
+
+  // A broker may also send one copy for all.
+  receive([first, second]);
+  expect(one.publication).toHaveBeenCalledTimes(2);
+  expect(all.publication).toHaveBeenCalledTimes(2);
+  connection.dispose();
+});
+
+test("a broker without identifiers is given none, and the topic decides", () => {
+  const adapter = mqtt({ ...configuration, options: { protocolVersion: 5 } });
+  const connection = adapter.connect(connectionObserver());
+  const client = connection.native;
+  const observer = subscriptionObserver();
+  const payload = Buffer.from("hi");
+
+  open(client, { subscriptionIdentifiersAvailable: false });
+  connection.subscribe({ channel: "rooms/+", observer });
+
+  expect(getIdentifier(client)).toBeUndefined();
+  client.emit(
+    "message",
+    "rooms/one",
+    payload,
+    publishPacket("rooms/one", payload),
+  );
+  expect(observer.publication).toHaveBeenCalledOnce();
+  connection.dispose();
+});
+
+test("an identifier and other properties of the application stay", () => {
+  const properties = { subscriptionIdentifier: 7, userProperties: { a: "b" } };
+
+  const adapter = mqtt({
+    ...configuration,
+    options: { protocolVersion: 5 },
+    getSubscribeOptions: () => ({ qos: 1, properties }),
+  });
+
+  const connection = adapter.connect(connectionObserver());
+  const client = connection.native;
+  const observer = subscriptionObserver();
+  const payload = Buffer.from("hi");
+
+  open(client);
+  connection.subscribe({ channel: "rooms/+", observer });
+  expect(client.subscribe).toHaveBeenLastCalledWith(
+    "rooms/+",
+    { qos: 1, properties },
+    expect.any(Function),
+  );
+
+  // Another filter can have the same one.
+  for (const topic of ["rooms/one", "halls/one"]) {
+    client.emit("message", topic, payload, {
+      ...publishPacket(topic, payload),
+      properties: { subscriptionIdentifier: 7 },
+    });
+  }
+
+  expect(observer.publication).toHaveBeenCalledOnce();
   connection.dispose();
 });
 
