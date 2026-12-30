@@ -1,5 +1,80 @@
 # Changelog
 
+## @priemskiyyy/simulcast 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-react 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-vue 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-solid 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-svelte 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-mqtt 0.4.5 - 2026-12-30
+
+- With MQTT 5, channels that overlap hear a message once. A broker may send a copy for each filter that matches, and Mosquitto and EMQX do, so `rooms/+` and `rooms/#` both heard it twice. Each filter has an identifier now, unless the broker knows none. MQTT 3.1.1 cannot tell the copies apart, and the README says so.
+- A shared subscription, `$share/<group>/<filter>`, hears its messages. It said `subscribed` and stayed silent.
+- Every refusal of MQTT 5 is one, also with mqtt.js 5.7.0 and older. Such a channel said `subscribed`.
+- The adapter ran on Mosquitto, over TCP and WebSocket, with MQTT 3.1.1 and 5.
+
+## @priemskiyyy/simulcast-phoenix 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-pusher 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-centrifugo 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-supabase 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-ably 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-socketio 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-websocket 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-partykit 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-devtools 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-codegen 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-broadcast-channel 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-sse 0.4.5 - 2026-12-30
+
+- Nothing changes in what it does. It has the version of the others.
+
 ## @priemskiyyy/simulcast 0.4.4 - 2026-12-30
 
 - Nothing changes in what it does. It has the version of the others.
