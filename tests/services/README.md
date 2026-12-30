@@ -1,6 +1,6 @@
-# Local Phoenix and Supabase tests
+# Local Phoenix, Supabase and Mosquitto tests
 
-Run the real JavaScript SDKs and built Simulcast adapters against a small Phoenix application and the official Supabase Realtime server. Everything runs locally. No provider account or hosted API key is needed.
+Run the real JavaScript SDKs and built Simulcast adapters against a small Phoenix application, the official Supabase Realtime server and the Mosquitto broker. Everything runs locally. No provider account or hosted API key is needed.
 
 ## Run
 
@@ -20,17 +20,18 @@ Always run `services:down` after testing, including after a failure. It removes 
 
 The services bind to loopback only:
 
-| Service           | Address                  | Implementation                                                        |
-| ----------------- | ------------------------ | --------------------------------------------------------------------- |
-| Phoenix           | `http://127.0.0.1:54331` | Phoenix 1.8.14 with Bandit; dependencies pinned in `phoenix/mix.lock` |
-| Supabase Realtime | `http://127.0.0.1:54332` | `supabase/realtime:v2.134.10`                                         |
-| Supabase Postgres | Docker network only      | `supabase/postgres:17.6.1.136`                                        |
+| Service           | Address                                          | Implementation                                                        |
+| ----------------- | ------------------------------------------------ | --------------------------------------------------------------------- |
+| Phoenix           | `http://127.0.0.1:54331`                         | Phoenix 1.8.14 with Bandit; dependencies pinned in `phoenix/mix.lock` |
+| Supabase Realtime | `http://127.0.0.1:54332`                         | `supabase/realtime:v2.134.10`                                         |
+| Supabase Postgres | Docker network only                              | `supabase/postgres:17.6.1.136`                                        |
+| Mosquitto         | `mqtt://127.0.0.1:54333`, `ws://127.0.0.1:54334` | `eclipse-mosquitto:2.1.4-alpine`                                      |
 
 These ports must be free. The test fixtures are intentionally local-only: their signing secret, socket tokens, and database password are public test values. Do not reuse this configuration for a deployed application.
 
 ## Coverage
 
-Both adapters run the same behavior checks:
+Phoenix and Supabase run the same behavior checks:
 
 - Disposing before the initial connection and channel join finish releases pending work.
 - Invalid connection credentials produce an error and never establish a connection.
@@ -45,6 +46,8 @@ Both adapters run the same behavior checks:
 Phoenix uses socket and channel tokens checked by the fixture application. Its reconnect tests ask the server to disconnect a specific socket through Phoenix's endpoint broadcast API. Publications use the endpoint's actual broadcast path, including normal join and reply frames.
 
 Supabase signs short-lived local JWTs. An `anon` client receives public broadcasts; a `service_role` publisher uses the server's HTTP broadcast API. Private-channel rejection uses the database's default-deny authorization rules. Reconnect tests interrupt the actual WebSocket transport. The fixture sets the local tenant's `Host` header because Realtime routes tenants by hostname.
+
+MQTT runs over TCP and over WebSocket, with MQTT 3.1.1 and 5: a channel before and after its connection breaks, one that is left and joined again, a shared subscription between two clients, and with MQTT 5 channels that overlap, with retained messages and topic aliases. Mosquitto sends a copy of a message for each filter that matches, which Aedes in `tests/providers` does not.
 
 ## Scope
 

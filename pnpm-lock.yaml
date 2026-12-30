@@ -693,6 +693,9 @@ importers:
       '@priemskiyyy/simulcast':
         specifier: workspace:*
         version: link:../../packages/core
+      '@priemskiyyy/simulcast-mqtt':
+        specifier: workspace:*
+        version: link:../../packages/adapters/mqtt
       '@priemskiyyy/simulcast-phoenix':
         specifier: workspace:*
         version: link:../../packages/adapters/phoenix
@@ -702,6 +705,9 @@ importers:
       '@types/ws':
         specifier: 8.18.1
         version: 8.18.1
+      mqtt:
+        specifier: 5.15.2
+        version: 5.15.2
       ws:
         specifier: 8.23.4
         version: 8.23.4
