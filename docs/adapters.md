@@ -234,7 +234,12 @@ const adapter = mqtt({
 
 A channel is a topic filter, including `+` and `#`. `data` is the raw payload
 buffer and `native` the publish packet. This also covers brokers such as AWS IoT
-Core.
+Core. A shared subscription, `$share/<group>/<filter>`, is a channel as well.
+
+Set `protocolVersion: 5` in `options` when channels overlap, as `rooms/+` and
+`rooms/#` do. A broker may send one copy of a message for each filter that matches,
+and only MQTT 5 says which copy is for which. With MQTT 3.1.1, the default of
+mqtt.js, both channels hear such a message twice.
 
 States: a granted subscription reports `subscribed`; a filter that the broker
 refuses reports an error and `unsubscribed`. That filter stops receiving publications,

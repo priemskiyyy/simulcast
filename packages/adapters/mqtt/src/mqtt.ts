@@ -7,6 +7,7 @@ import { connect } from "mqtt";
 import type {
   ClientSubscribeCallback,
   IClientSubscribeOptions,
+  IConnackPacket,
   IPublishPacket,
   ISubscriptionMap,
   MqttClient,
@@ -15,19 +16,35 @@ import type {
 import type { MqttAdapterOptions } from "src/types/MqttAdapterOptions";
 import { matchesTopic } from "src/utils/matchesTopic";
 
-// A suback grants QoS 128 for a rejected filter.
-const REJECTED_QOS = 128;
+// From here on a grant is a refusal: 128 in every version, and MQTT 5 has more to say why.
+const FIRST_REFUSAL = 128;
 
 // mqtt.js retries after every close unless `reconnectPeriod` is 0.
 const isReconnecting = (client: MqttClient) =>
   client.options.reconnectPeriod !== 0;
 
+// A broker may send a copy of a message for each filter that matches. Since MQTT 5 a copy names its filters.
+const isMeantFor = (
+  { properties: asked }: IClientSubscribeOptions,
+  { properties: sent }: IPublishPacket,
+) => {
+  const identifier = asked?.subscriptionIdentifier;
+  const named = sent?.subscriptionIdentifier;
+
+  if (identifier === undefined || named === undefined) {
+    return true;
+  }
+
+  return [named].flat().includes(identifier);
+};
+
 const createSubscription = (
   client: MqttClient,
   { channel: filter, observer }: AdapterSubscribeRequest<IPublishPacket>,
-  options: IClientSubscribeOptions,
+  getOptions: () => IClientSubscribeOptions,
 ): AdapterSubscription<MqttClient> => {
   let outcome: "waiting" | "pending" | "granted" | "rejected" = "waiting";
+  let options = getOptions();
 
   const reject = (error: unknown) => {
     outcome = "rejected";
@@ -47,7 +64,7 @@ const createSubscription = (
       return;
     }
 
-    const rejected = grants.find((grant) => grant.qos === REJECTED_QOS);
+    const rejected = grants.find((grant) => grant.qos >= FIRST_REFUSAL);
 
     if (rejected !== undefined) {
       reject(rejected);
@@ -68,10 +85,16 @@ const createSubscription = (
       return;
     }
 
+    if (!isMeantFor(options, packet)) {
+      return;
+    }
+
     observer.publication({ data: payload, native: packet });
   };
   const ask = () => {
     outcome = "pending";
+    // Only the broker of this connection says whether it knows identifiers.
+    options = getOptions();
     const filters: ISubscriptionMap = { [filter]: options };
 
     // mqtt.js asks for a filter that it knows only when it is told to.
@@ -151,7 +174,34 @@ export const mqtt = ({
     name: "mqtt",
     connect: (observer) => {
       const client = connect(url, { ...options, manualConnect: true });
-      const handleConnect = () => observer.state("connected");
+      let hasIdentifiers = false;
+      let lastIdentifier = 0;
+
+      const getOptions = (channel: string): IClientSubscribeOptions => {
+        const chosen = getSubscribeOptions?.(channel) ?? { qos: 0 };
+
+        if (!hasIdentifiers) {
+          return chosen;
+        }
+
+        lastIdentifier++;
+
+        return {
+          ...chosen,
+          properties: {
+            subscriptionIdentifier: lastIdentifier,
+            ...chosen.properties,
+          },
+        };
+      };
+
+      const handleConnect = ({ properties }: IConnackPacket) => {
+        // A broker without them, such as AWS IoT Core, says so and refuses who uses one.
+        hasIdentifiers =
+          client.options.protocolVersion === 5 &&
+          properties?.subscriptionIdentifiersAvailable !== false;
+        observer.state("connected");
+      };
       const handleRetry = () => observer.state("connecting");
       const handleClose = () =>
         observer.state(isReconnecting(client) ? "connecting" : "disconnected");
@@ -170,12 +220,8 @@ export const mqtt = ({
       return {
         native: client,
         subscribe: (request) =>
-          createSubscription(
-            client,
-            request,
-            typeof getSubscribeOptions === "function"
-              ? getSubscribeOptions(request.channel)
-              : { qos: 0 },
+          createSubscription(client, request, () =>
+            getOptions(request.channel),
           ),
         dispose: () => {
           client.off("connect", handleConnect);
