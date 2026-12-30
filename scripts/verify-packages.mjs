@@ -224,6 +224,13 @@ try {
     assert.doesNotMatch(bundle, /from ["']src\//);
     assert.doesNotMatch(bundle, /from ["']effect/);
     assert.equal(/^"use client";/.test(bundle), client, file);
+    // TypeScript refuses a directive in a type file, unless skipLibCheck is on.
+    const types = file.replace(/\.js$/, ".d.ts");
+    assert.doesNotMatch(
+      readFileSync(path.join(consumer, "node_modules", types), "utf8"),
+      /^"use client";/,
+      types,
+    );
   }
   // The core bundles its own Solid runtime, so a host without Solid still works.
   assert.doesNotMatch(
