@@ -50,4 +50,4 @@ Run `services:down` even when a test fails. The separate `providers-test` workfl
 - Local transport coverage does not establish production TLS/proxy behavior, load capacity, or long-running reliability.
 - Pusher tests use a compatible server, not hosted Pusher. Ably service behavior requires a separate hosted test app.
 - Browser coverage is currently provided by the Centrifugo suite. Node provider tests do not prove all SDK/browser combinations.
-- Aedes exercises MQTT 3.1.1. MQTT 5, retained/session-persistent delivery, and other brokers' ACL behavior need separate coverage.
+- Aedes exercises MQTT 3.1.1, and sends one copy of a message to filters that overlap. [Mosquitto](../services/README.md) covers MQTT 5, WebSocket, retained messages, and a copy for each filter. Persistent sessions and other brokers' ACL behavior need separate coverage.

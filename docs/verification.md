@@ -34,19 +34,19 @@ and whenever you call it.
 
 ## Where the adapters ran
 
-| Provider         | The real SDK against                                                                         | Never ran                                                         |
-| ---------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
-| Centrifugo       | a real server in Docker, three browsers                                                      | Centrifugo PRO, a cluster                                         |
-| Pusher           | Soketi in Docker, and a small server of our own                                              | hosted Pusher                                                     |
-| Ably             | a small server of our own that speaks the frames of attaching, written from the SDK's source | hosted Ably, delivery through it, continuity after a real gap     |
-| Supabase         | the official Realtime server in Docker                                                       | hosted Supabase, Postgres changes, presence                       |
-| Socket.IO        | a real server                                                                                | several servers behind one adapter, its own state recovery        |
-| Phoenix          | a real Phoenix application in Docker                                                         | a cluster, presence                                               |
-| MQTT             | Aedes over TCP                                                                               | WebSocket transport, MQTT 5, a hosted broker such as AWS IoT Core |
-| WebSocket        | a `ws` server                                                                                | a deployed Durable Object                                         |
-| SSE              | an HTTP server                                                                               | a proxy that buffers                                              |
-| PartyKit         | the official local runtime                                                                   | a deployed room                                                   |
-| BroadcastChannel | Node's own implementation                                                                    | several tabs of a browser                                         |
+| Provider         | The real SDK against                                                                         | Never ran                                                     |
+| ---------------- | -------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| Centrifugo       | a real server in Docker, three browsers                                                      | Centrifugo PRO, a cluster                                     |
+| Pusher           | Soketi in Docker, and a small server of our own                                              | hosted Pusher                                                 |
+| Ably             | a small server of our own that speaks the frames of attaching, written from the SDK's source | hosted Ably, delivery through it, continuity after a real gap |
+| Supabase         | the official Realtime server in Docker                                                       | hosted Supabase, Postgres changes, presence                   |
+| Socket.IO        | a real server                                                                                | several servers behind one adapter, its own state recovery    |
+| Phoenix          | a real Phoenix application in Docker                                                         | a cluster, presence                                           |
+| MQTT             | Aedes over TCP, Mosquitto in Docker over TCP and WebSocket, with MQTT 3.1.1 and 5            | a browser, a hosted broker such as AWS IoT Core               |
+| WebSocket        | a `ws` server                                                                                | a deployed Durable Object                                     |
+| SSE              | an HTTP server                                                                               | a proxy that buffers                                          |
+| PartyKit         | the official local runtime                                                                   | a deployed room                                               |
+| BroadcastChannel | Node's own implementation                                                                    | several tabs of a browser                                     |
 
 ## Never ran anywhere
 

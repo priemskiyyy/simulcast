@@ -9,10 +9,12 @@
     "lint:typescript": "tsc --noEmit && ../../tools/typescript-7/node_modules/.bin/tsc --noEmit"
   },
   "devDependencies": {
-    "@types/ws": "8.18.1",
     "@priemskiyyy/simulcast": "workspace:*",
+    "@priemskiyyy/simulcast-mqtt": "workspace:*",
     "@priemskiyyy/simulcast-phoenix": "workspace:*",
     "@priemskiyyy/simulcast-supabase": "workspace:*",
+    "@types/ws": "8.18.1",
+    "mqtt": "5.15.2",
     "ws": "8.23.4"
   }
 }

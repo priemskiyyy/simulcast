@@ -11,6 +11,19 @@ services:
       timeout: 5s
       retries: 30
 
+  mosquitto:
+    image: eclipse-mosquitto:2.1.4-alpine@sha256:fa12172a051310efe5bcb7a6a11b77bd5faacb82cbacd7742aa758bf024fd8e4
+    ports:
+      - "127.0.0.1:54333:1883"
+      - "127.0.0.1:54334:9001"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD", "nc", "-z", "127.0.0.1", "9001"]
+      interval: 1s
+      timeout: 5s
+      retries: 30
+
   database:
     image: supabase/postgres:17.6.1.136
     environment:
