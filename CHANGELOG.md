@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `@priemskiyyy/simulcast-react` and `@priemskiyyy/simulcast-devtools/react`: the type files no longer begin with `"use client"`. TypeScript refused them with TS1036 in an application that sets `skipLibCheck: false`. The JavaScript keeps the directive.
+
 ## @priemskiyyy/simulcast 0.4.3 - 2026-12-29
 
 - A session that starts while the old one closes keeps its connection state. A subscription that was closed while it opened is never exposed, and a consumer that arrives while a channel closes gets the next subscription. The snapshot of the diagnostics drops a removed channel.

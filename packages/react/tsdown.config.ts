@@ -8,5 +8,5 @@ export default defineConfig({
   dts: true,
   clean: true,
   sourcemap: true,
-  banner: '"use client";',
+  outputOptions: { banner: '"use client";' },
 });

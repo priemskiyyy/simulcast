@@ -19,7 +19,11 @@ export default defineConfig([
     dts: { dtsOnly: true },
     clean: false,
   },
-  { ...wrapper, entry: { react: "src/react.ts" }, banner: '"use client";' },
+  {
+    ...wrapper,
+    entry: { react: "src/react.ts" },
+    outputOptions: { banner: '"use client";' },
+  },
   {
     ...wrapper,
     entry: {
