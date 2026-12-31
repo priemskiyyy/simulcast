@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/simulcast-phoenix",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "Phoenix Channels adapter for simulcast.",
   "type": "module",
   "license": "MIT",
