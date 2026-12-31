@@ -24,8 +24,13 @@ minimumReleaseAgeExclude:
 
 # Known holes in what the examples and the tools bring along.
 overrides:
+  "@expo/cli>zod": ^4.6.7
+  babel-plugin-jsx-dom-expressions>parse5: ^8.1.1
   cross-spawn@7: ^7.1.1
+  css-select>domutils: ^4.1.2
+  miniflare>undici: ^6.29.2
   seroval@1: ^1.6.8
   shell-quote@1: ^1.11.0
   vite@8: ~8.3.8
   vitepress>vite: 6.4.6
+  ws@8: ^8.23.4
