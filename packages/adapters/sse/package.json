@@ -1,6 +1,6 @@
 {
   "name": "@priemskiyyy/simulcast-sse",
-  "version": "0.4.5",
+  "version": "0.4.6",
   "description": "Server-Sent Events adapter for simulcast: one EventSource per channel.",
   "type": "module",
   "license": "MIT",

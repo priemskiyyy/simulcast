@@ -1,5 +1,79 @@
 # Changelog
 
+## @priemskiyyy/simulcast 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-react 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-vue 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-solid 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-svelte 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-mqtt 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-phoenix 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-pusher 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-centrifugo 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-supabase 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-ably 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-socketio 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-websocket 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-partykit 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-devtools 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-codegen 0.4.6 - 2026-12-31
+
+- An npm install of it with TypeScript brings 6 packages instead of 39. The command line reads its arguments with Node now, so `@effect/cli` and `@effect/platform-node` are gone, and with them `toml`, which `npm audit` reported as high. The generator never read a TOML file.
+- `generate`, `check`, `watch`, `--config`, `--help` and `--version` work as before. `--config` counts before the command too: until now, `simulcast-codegen --config other.json check` read `realtime.config.json`.
+- The flags that `@effect/cli` added by itself, `--wizard`, `--completions` and `--log-level`, are gone. No page here ever named them.
+
+## @priemskiyyy/simulcast-broadcast-channel 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
+## @priemskiyyy/simulcast-sse 0.4.6 - 2026-12-31
+
+- Nothing changes in what it does. It has the version of the others.
+
 ## @priemskiyyy/simulcast 0.4.5 - 2026-12-30
 
 - Nothing changes in what it does. It has the version of the others.
