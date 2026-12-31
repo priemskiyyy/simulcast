@@ -18,6 +18,6 @@
     "@priemskiyyy/simulcast-broadcast-channel": "workspace:*",
     "@priemskiyyy/simulcast-centrifugo": "workspace:*",
     "ts-pattern": "5.9.0",
-    "zod": "4.6.5"
+    "zod": "4.6.7"
   }
 }
